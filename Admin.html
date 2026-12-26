@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -76,7 +75,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
   background:linear-gradient(120deg,#ff6500,#ff9d22);
   color:#111;font-weight:800;font-size:11px;padding:11px 17px;border-radius:10px;
 }
-.btn:disabled{opacity:.5;cursor:not-allowed}
 .connection{display:flex;align-items:center;gap:7px;font-size:10px;color:#aaa;margin-top:9px}
 .connection-dot{width:7px;height:7px;border-radius:50%;background:#888}
 .connection-dot.online{background:var(--green);box-shadow:0 0 8px var(--green)}
@@ -146,7 +144,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .actions button{flex:1;border-radius:9px;padding:11px 5px;font-size:10px;font-weight:800}
 .approve{background:#153b27;color:#51e28b;border:1px solid #246b43}
 .reject{background:#3c1919;color:#ff6666;border:1px solid #733030}
-.message{font-size:11px;color:#aaa;margin:10px 0;min-height:15px;line-height:1.6}
+.message{font-size:11px;color:#aaa;margin:10px 0;min-height:15px;line-height:1.6;overflow-wrap:anywhere}
 .footer{text-align:center;color:#555;font-size:10px;margin-top:30px}
 
 @media(max-width:1000px){
@@ -290,16 +288,13 @@ function normalizeStatus(value){
   return "Pending";
 }
 
-/* Handles both short squad names and the longer names sent by index.html */
 function normalizeSquad(value){
   const name = String(value || "").trim().toUpperCase();
-
   if(name.includes("VXD MAIN")) return "VXD MAIN";
   if(name.includes("VXD V2")) return "VXD V2";
   if(name.includes("TNS MAIN")) return "TNS MAIN";
   if(name.includes("TNS V2")) return "TNS V2";
   if(name.includes("CUSTOM SQUAD")) return "CUSTOM SQUAD";
-
   return name;
 }
 
@@ -310,16 +305,19 @@ function formatDate(value){
   return date.toLocaleString();
 }
 
+/* JSONP CONNECTION */
 function jsonp(url){
   return new Promise((resolve,reject) => {
-    const callbackName = "vxdCallback_" + Date.now() + "_" + Math.floor(Math.random()*100000);
+    const callbackName = "vxdCallback_" + Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
+
     const script = document.createElement("script");
     let finished = false;
 
     const timeout = setTimeout(() => {
       finish();
-      reject(new Error("Connection timed out. Check Apps Script deployment."));
-    },15000);
+      reject(new Error("JSONP timeout: No response from Apps Script."));
+    },20000);
 
     function finish(){
       if(finished) return;
@@ -329,20 +327,23 @@ function jsonp(url){
       script.remove();
     }
 
-    window[callbackName] = data => {
+    window[callbackName] = function(data){
       finish();
       resolve(data);
     };
 
-    script.onerror = () => {
+    script.onerror = function(){
       finish();
-      reject(new Error("Could not connect to Google Sheets."));
+      reject(new Error(
+        "Script loading blocked. Check browser console or network restrictions."
+      ));
     };
 
     script.src = url + (url.includes("?") ? "&" : "?") +
-      "callback=" + callbackName + "&_=" + Date.now();
+      "callback=" + encodeURIComponent(callbackName) +
+      "&_=" + Date.now();
 
-    document.body.appendChild(script);
+    document.head.appendChild(script);
   });
 }
 
@@ -385,8 +386,7 @@ async function loadApplications(){
   refreshButton.textContent = "LOADING...";
 
   try{
-    const newApplications = await fetchApplications();
-    applications = newApplications;
+    applications = await fetchApplications();
 
     updateStats();
     renderSquads();
@@ -430,9 +430,7 @@ function renderSquads(){
   const container = document.getElementById("squadContainer");
 
   container.innerHTML = squadNames.map(squad => {
-    const count = applications.filter(
-      app => app.squad === squad
-    ).length;
+    const count = applications.filter(app => app.squad === squad).length;
 
     return `
       <div class="squad-card ${selectedSquad === squad ? "active" : ""}"
@@ -479,9 +477,7 @@ function renderApplicants(){
   const search = document.getElementById("searchInput").value.trim().toLowerCase();
 
   const filtered = applications.filter(app => {
-    const matchesSquad = selectedSquad === "ALL" ||
-      app.squad === selectedSquad;
-
+    const matchesSquad = selectedSquad === "ALL" || app.squad === selectedSquad;
     const matchesStatus = selectedFilter === "All" || app.status === selectedFilter;
     const matchesSearch = app.ign.toLowerCase().includes(search) ||
       app.gameId.toLowerCase().includes(search);
@@ -521,7 +517,6 @@ function viewApplicant(id){
 
   document.getElementById("details").innerHTML = `
     <h2 class="detail-title">APPLICANT DETAILS</h2>
-
     <div class="detail-row"><small>APPLICATION ID</small><strong>${escapeHTML(app.id)}</strong></div>
     <div class="detail-row"><small>IN-GAME NAME</small><strong>${escapeHTML(app.ign)}</strong></div>
     <div class="detail-row"><small>REILM ID</small><strong>${escapeHTML(app.gameId)}</strong></div>
@@ -529,7 +524,6 @@ function viewApplicant(id){
     <div class="detail-row"><small>SQUAD APPLIED FOR</small><strong>${escapeHTML(app.squad)}</strong></div>
     <div class="detail-row"><small>APPLICATION STATUS</small><span class="status ${app.status}">${app.status}</span></div>
     <div class="detail-row"><small>DATE APPLIED</small><strong>${escapeHTML(formatDate(app.date))}</strong></div>
-
     <div class="actions">
       <button class="approve"
         onclick="changeStatus('${escapeHTML(app.id)}','Approved')"
@@ -555,7 +549,6 @@ async function changeStatus(id,status){
 
   isUpdating = true;
   showMessage("Sending status update to Google Sheets...");
-
   viewApplicant(id);
 
   try{
@@ -580,7 +573,6 @@ async function changeStatus(id,status){
       latestApplications = await fetchApplications();
 
       const updated = latestApplications.find(item => item.id === String(id));
-
       if(updated && updated.status === status){
         verified = true;
         break;
@@ -593,12 +585,8 @@ async function changeStatus(id,status){
     renderApplicants();
 
     const updatedApp = applications.find(item => item.id === String(id));
-
-    if(updatedApp){
-      viewApplicant(id);
-    }else{
-      resetSelection();
-    }
+    if(updatedApp) viewApplicant(id);
+    else resetSelection();
 
     if(verified){
       setConnection(true,"CONNECTED TO GOOGLE SHEETS");
@@ -624,7 +612,6 @@ async function changeStatus(id,status){
 
   }finally{
     isUpdating = false;
-
     if(selectedApplicant){
       const current = applications.find(a => a.id === selectedApplicant);
       if(current) viewApplicant(current.id);
