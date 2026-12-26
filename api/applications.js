@@ -1,57 +1,59 @@
 
-const GAS_URL = "https://script.google.com/macros/s/AKfycbw_p-4UQLs6y9bH-CvPr8E4PR7aZq3bazH7aQQYU11j2SkyByg2yjenm-eZE1HSAeao-w/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyN3uNLMVa0h8TMQwjMNlmgF1hgwJ4-Wg7MWsV47pxDFJkkbTn6AynwzSLU9O5N2PFu0A/exec";
 
 module.exports = async (req, res) => {
-  try {
-    if (req.method !== "GET" && req.method !== "POST") {
-      return res.status(405).json({
-        success: false,
-        message: "Method not allowed"
-      });
-    }
+  res.setHeader("Cache-Control", "no-store");
 
-    let response;
+  if (req.method !== "GET" && req.method !== "POST") {
+    return res.status(405).json({
+      success: false,
+      message: "Method not allowed"
+    });
+  }
+
+  try {
+    let url = GAS_URL;
+    const options = {
+      method: req.method,
+      redirect: "follow"
+    };
 
     if (req.method === "GET") {
-      const url = new URL(GAS_URL);
-      url.searchParams.set(
-        "action",
-        req.query.action || "list"
-      );
+      const endpoint = new URL(GAS_URL);
+      endpoint.searchParams.set("action", req.query.action || "list");
+      url = endpoint.toString();
+    }
 
-      response = await fetch(url.toString(), {
-        method: "GET",
-        redirect: "follow"
-      });
-    } else {
+    if (req.method === "POST") {
       const body = typeof req.body === "string"
         ? req.body
         : JSON.stringify(req.body || {});
 
-      response = await fetch(GAS_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body,
-        redirect: "follow"
+      options.headers = {
+        "Content-Type": "text/plain;charset=utf-8"
+      };
+      options.body = body;
+    }
+
+    const response = await fetch(url, options);
+    const result = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(result);
+    } catch {
+      return res.status(502).json({
+        success: false,
+        message: "Google Apps Script returned an invalid response.",
+        response: result
       });
     }
 
-    const result = await response.text();
-
-    res.setHeader("Cache-Control", "no-store");
-
-    try {
-      return res.status(response.ok ? 200 : response.status)
-        .json(JSON.parse(result));
-    } catch {
-      return res.status(response.ok ? 200 : response.status)
-        .send(result);
-    }
+    return res.status(response.ok ? 200 : response.status).json(data);
 
   } catch (error) {
-    console.error("Google Apps Script proxy error:", error);
+    console.error("VEXORA API ERROR:", error);
 
     return res.status(500).json({
       success: false,
