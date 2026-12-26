@@ -12,41 +12,49 @@ module.exports = async (req, res) => {
   }
 
   try {
-    let url = GAS_URL;
-    const options = {
-      method: req.method,
-      redirect: "follow"
-    };
+    const url = new URL(GAS_URL);
 
     if (req.method === "GET") {
-      const endpoint = new URL(GAS_URL);
-      endpoint.searchParams.set("action", req.query.action || "list");
-      url = endpoint.toString();
+      url.searchParams.set(
+        "action",
+        req.query?.action || "list"
+      );
     }
+
+    const options = {
+      method: req.method,
+      redirect: "follow",
+      headers: {
+        "Accept": "application/json"
+      }
+    };
 
     if (req.method === "POST") {
-      const body = typeof req.body === "string"
+      options.headers["Content-Type"] =
+        "text/plain;charset=utf-8";
+
+      options.body = typeof req.body === "string"
         ? req.body
         : JSON.stringify(req.body || {});
-
-      options.headers = {
-        "Content-Type": "text/plain;charset=utf-8"
-      };
-      options.body = body;
     }
 
-    const response = await fetch(url, options);
+    const response = await fetch(url.toString(), options);
     const result = await response.text();
 
     let data;
 
     try {
       data = JSON.parse(result);
-    } catch {
+    } catch (error) {
+      console.error("GAS INVALID RESPONSE:", result);
+
       return res.status(502).json({
         success: false,
-        message: "Google Apps Script returned an invalid response.",
-        response: result
+        message: "Google Apps Script returned invalid JSON.",
+        httpStatus: response.status,
+        contentType: response.headers.get("content-type"),
+        finalUrl: response.url,
+        response: result.slice(0, 1500)
       });
     }
 
@@ -57,7 +65,7 @@ module.exports = async (req, res) => {
 
     return res.status(500).json({
       success: false,
-      message: "Vercel could not connect to Google Apps Script.",
+      message: "Could not connect to Google Apps Script.",
       error: error.message
     });
   }
