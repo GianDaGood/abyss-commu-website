@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -156,10 +157,6 @@ border:1px solid rgba(255,140,0,.35);border-radius:25px;backdrop-filter:blur(5px
 .form-group input::placeholder{color:#999}
 .form-group select{appearance:auto;color:#eee}
 .form-group select option{background:#111;color:white}
-.upload-box{padding:28px 25px;background:rgba(255,120,0,.045);border:2px dashed rgba(255,140,0,.6);border-radius:20px}
-.upload-box input{width:100%;min-height:auto;padding:10px 0;border:0;background:transparent;border-radius:0;font-size:14px}
-.upload-box p{font-size:13px;line-height:1.9;color:#999;margin-top:22px}
-.file-status{color:#ffb347!important;margin-top:18px!important}
 .submit-btn{width:100%;min-height:82px;padding:18px;border:0;border-radius:50px;background:linear-gradient(90deg,#ff4b00,#ff7800,#ffb347);color:#080808;font-family:var(--heading-font);font-size:clamp(15px,3vw,22px);font-weight:900;letter-spacing:1px;cursor:pointer;transition:.3s}
 .submit-btn:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(255,120,0,.4)}
 .submit-btn:disabled{opacity:.6;cursor:wait;transform:none}
@@ -277,8 +274,6 @@ font-weight:800;letter-spacing:1px;box-shadow:0 0 10px rgba(255,120,0,.35),inset
 .form-group{margin-bottom:27px}
 .form-group label{font-size:13px}
 .form-group input,.form-group select{min-height:65px;padding:15px 17px;font-size:14px}
-.upload-box{padding:22px 17px}
-.upload-box p{font-size:12px}
 .submit-btn{min-height:72px;font-size:16px}
 .page:not(#homePage){padding-top:50px}
 .status-form{padding:25px 20px}
@@ -423,9 +418,6 @@ We’re looking for players with teamwork, discipline, loyalty, and the passion 
 
 const API_URL = "https://script.google.com/macros/s/AKfycbw_p-4UQLs6y9bH-CvPr8E4PR7aZq3bazH7aQQYU11j2SkyByg2yjenm-eZE1HSAeao-w/exec";
 
-const CLOUDINARY_CLOUD_NAME = "l2pncg1a";
-const CLOUDINARY_UPLOAD_PRESET = "vxd_upload";
-
 /* ==========================================
    HELPERS
 ========================================== */
@@ -440,12 +432,16 @@ function jsonp(url){
 return new Promise((resolve,reject)=>{
 const callbackName = "vxdJsonp_" + Date.now() + "_" + Math.floor(Math.random()*100000);
 const script = document.createElement("script");
+let finished = false;
+
 const timeout = setTimeout(()=>{
 cleanup();
 reject(new Error("Request timed out. Please try again."));
 },15000);
 
 function cleanup(){
+if(finished)return;
+finished = true;
 clearTimeout(timeout);
 delete window[callbackName];
 script.remove();
@@ -475,7 +471,6 @@ ign:item.ign ?? item.IGN ?? "",
 reilmId:String(item.gameId ?? item.ReiLM_ID ?? item.reilmId ?? ""),
 rank:item.rank ?? item.Rank ?? "",
 squad:item.squad ?? item.Squad ?? "",
-screenshot:item.screenshot ?? item.Screenshot ?? "",
 status:item.status ?? item.Status ?? "Pending",
 date:item.date ?? item.DateApplied ?? ""
 };
@@ -638,112 +633,49 @@ ${rankHTML}
 </select>
 </div>
 
-<div class="form-group">
-<label>UPLOAD REILM ACCOUNT SCREENSHOT</label>
-<div class="upload-box">
-<input type="file" class="account-screenshot" accept="image/png,image/jpeg,image/webp" required>
-<p>Upload a clear screenshot showing your REILM account details. Accepted formats: JPG, PNG, and WEBP. Maximum file size: 5MB.</p>
-<p class="file-status">No screenshot selected.</p>
-</div>
-</div>
-
 <button type="submit" class="submit-btn">SUBMIT APPLICATION</button>
-<p class="form-note">Please make sure your IGN, REILM ID, rank, and screenshot are correct before submitting.</p>
+<p class="form-note">Please make sure your IGN, REILM ID, and rank are correct before submitting.</p>
 </form>
 </div>
 `;
 
 const form = page.querySelector(".squad-application-form");
-const fileInput = form.querySelector(".account-screenshot");
-const fileStatus = form.querySelector(".file-status");
 const submitButton = form.querySelector(".submit-btn");
-
-fileInput.addEventListener("change",()=>{
-const file = fileInput.files[0];
-
-if(!file){
-fileStatus.textContent = "No screenshot selected.";
-return;
-}
-
-if(file.size > 5 * 1024 * 1024){
-fileInput.value = "";
-fileStatus.textContent = "File is too large. Maximum size is 5MB.";
-return;
-}
-
-fileStatus.textContent = "Selected: " + file.name;
-});
 
 form.addEventListener("submit",async(event)=>{
 event.preventDefault();
 
-const file = fileInput.files[0];
 const ign = form.elements.ign.value.trim();
 const gameId = form.elements.gameId.value.trim();
 const rank = form.elements.rank.value;
-
-if(!file){
-alert("Please upload your REILM account screenshot.");
-return;
-}
-
-if(file.size > 5 * 1024 * 1024){
-alert("Your screenshot must not exceed 5MB.");
-return;
-}
 
 if(!ign || !gameId || !rank){
 alert("Please complete all application fields.");
 return;
 }
 
-if(!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET || !API_URL){
+if(!API_URL){
 alert("Application settings are incomplete. Please contact the website administrator.");
 return;
 }
 
 submitButton.disabled = true;
-submitButton.textContent = "UPLOADING SCREENSHOT...";
-fileStatus.textContent = "Uploading your screenshot. Please wait...";
+submitButton.textContent = "SUBMITTING APPLICATION...";
 
 try{
 
-/* STEP 1: UPLOAD SCREENSHOT TO CLOUDINARY */
-const uploadData = new FormData();
-uploadData.append("file",file);
-uploadData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-uploadData.append("folder","vxd-applications");
-
-const uploadResponse = await fetch(
-`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-{method:"POST",body:uploadData}
-);
-
-const uploadedImage = await uploadResponse.json();
-
-if(!uploadResponse.ok || !uploadedImage.secure_url){
-throw new Error(uploadedImage.error?.message || "Screenshot upload failed.");
-}
-
-const screenshotURL = uploadedImage.secure_url;
-fileStatus.textContent = "Screenshot uploaded successfully!";
-
-/* STEP 2: SEND APPLICATION TO GOOGLE SHEETS */
-submitButton.textContent = "SUBMITTING APPLICATION...";
-
+/* SEND APPLICATION TO GOOGLE SHEETS */
 const applicationData = {
 action:"submit",
 ign:ign,
 gameId:gameId,
 rank:rank,
-squad:squad.subtitle,
-screenshot:screenshotURL
+squad:squad.subtitle
 };
 
 /*
-  text/plain is used to avoid a browser CORS preflight.
-  Apps Script receives this JSON in doPost(e).
+  text/plain avoids a browser CORS preflight.
+  The Apps Script doPost(e) receives this JSON.
   The no-cors response cannot be read by the browser.
 */
 await fetch(API_URL,{
@@ -753,9 +685,8 @@ headers:{"Content-Type":"text/plain;charset=utf-8"},
 body:JSON.stringify(applicationData)
 });
 
-/* STEP 3: VERIFY THAT GOOGLE SHEETS RECEIVED IT */
+/* VERIFY THAT GOOGLE SHEETS RECEIVED THE APPLICATION */
 submitButton.textContent = "VERIFYING APPLICATION...";
-fileStatus.textContent = "Saving your application to the database...";
 
 await new Promise(resolve=>setTimeout(resolve,2200));
 
@@ -765,6 +696,7 @@ try{
 const checkData = await jsonp(
 API_URL + "?action=status&gameId=" + encodeURIComponent(gameId)
 );
+
 const savedApplication = getApplicationFromResponse(checkData);
 
 if(savedApplication &&
@@ -793,11 +725,6 @@ You can check your application status using your REILM ID on the Application Sta
 </div>
 `;
 }else{
-/*
-  A no-cors POST response is unreadable. If the verification
-  request has not returned a matching row yet, do not tell the
-  applicant that the application definitely failed.
-*/
 form.innerHTML = `
 <div style="text-align:center;padding:25px 10px">
 <h2 style="font-family:var(--heading-font);color:#ffb347;font-size:22px;margin-bottom:18px">APPLICATION SENT</h2>
@@ -817,7 +744,6 @@ console.error(error);
 alert("Submission failed: " + error.message + ". Please try again.");
 submitButton.disabled = false;
 submitButton.textContent = "SUBMIT APPLICATION";
-fileStatus.textContent = "Something went wrong. Please try again.";
 }
 });
 }
