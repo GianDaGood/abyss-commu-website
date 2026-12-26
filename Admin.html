@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,10 +202,10 @@ tr:hover td{background:rgba(255,255,255,.02)}
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbyN3uNLMVa0h8TMQwjMNlmgF1hgwJ4-Wg7MWsV47pxDFJkkbTn6AynwzSLU9O5N2PFu0A/exec";
+const API_URL = "/api/application";
 
 let applications = [];
-let requestNumber = 0;
+let loading = false;
 
 function showNotice(message,type="success"){
   const notice=document.getElementById("notice");
@@ -242,76 +241,57 @@ function normalizeApplication(item){
   };
 }
 
-
-function loadJSONP(){
-  return new Promise((resolve,reject)=>{
-    const callbackName = "vxdCallback_" + Date.now() + "_" + (++requestNumber);
-    const script = document.createElement("script");
-    let finished = false;
-
-    const timeout = setTimeout(()=>{
-      finish(new Error("API request timed out."));
-    },20000);
-
-    function finish(error,data){
-      if(finished)return;
-      finished = true;
-
-      clearTimeout(timeout);
-      delete window[callbackName];
-
-      if(script.parentNode){
-        script.parentNode.removeChild(script);
-      }
-
-      if(error) reject(error);
-      else resolve(data);
-    }
-
-    window[callbackName] = function(data){
-      finish(null,data);
-    };
-
-    script.async = true;
-    script.referrerPolicy = "no-referrer";
-
-    script.onerror = function(){
-      finish(new Error("Google Apps Script could not be loaded."));
-    };
-
-    script.src = API_URL +
-      "?action=list&callback=" +
-      callbackName +
-      "&_=" + Date.now();
-
-    document.head.appendChild(script);
+async function loadApplications(){
+  const response=await fetch(API_URL+"?action=list&_="+Date.now(),{
+    method:"GET",
+    cache:"no-store"
   });
+
+  const result=await response.json();
+
+  if(!response.ok || result.success!==true){
+    throw new Error(result.message||"Could not load applications.");
+  }
+
+  return result;
 }
 
-
 async function refreshApplications(showMessage=false){
-  try{
-    const result=await loadJSONP();
-    if(!result||result.success!==true)throw new Error(result?.message||"API returned an error.");
+  if(loading)return;
+  loading=true;
 
-    applications=(result.applications||[]).map(normalizeApplication).filter(item=>item.id);
+  try{
+    const result=await loadApplications();
+
+    applications=(result.applications||[])
+      .map(normalizeApplication)
+      .filter(item=>item.id);
+
     setConnection(true);
     renderAllSections();
-    document.getElementById("lastUpdated").textContent="Updated: "+new Date().toLocaleTimeString();
+
+    document.getElementById("lastUpdated").textContent=
+      "Updated: "+new Date().toLocaleTimeString();
+
     if(showMessage)showNotice("Applications refreshed successfully.");
   }catch(error){
-    console.error(error);
+    console.error("VEXORA LOAD ERROR:",error);
     setConnection(false);
     showNotice(error.message||"Connection failed.","error");
+  }finally{
+    loading=false;
   }
 }
 
 function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[char]));
 }
 
 function statusBadge(status){
-  return '<span class="status '+status.toLowerCase()+'">'+escapeHTML(status.toUpperCase())+'</span>';
+  return '<span class="status '+status.toLowerCase()+'">'+
+    escapeHTML(status.toUpperCase())+'</span>';
 }
 
 function actionButtons(app){
@@ -339,6 +319,7 @@ function renderStats(){
   const pending=applications.filter(a=>a.status==="Pending").length;
   const approved=applications.filter(a=>a.status==="Approved").length;
   const rejected=applications.filter(a=>a.status==="Rejected").length;
+
   document.getElementById("totalCount").textContent=applications.length;
   document.getElementById("pendingCount").textContent=pending;
   document.getElementById("approvedCount").textContent=approved;
@@ -349,6 +330,7 @@ function renderStats(){
 
 function renderDashboard(){
   const rows=applications.slice(-5).reverse();
+
   document.getElementById("recentRows").innerHTML=rows.length?rows.map(app=>`
     <tr>
       <td><strong>${escapeHTML(app.ign)}</strong></td>
@@ -361,6 +343,7 @@ function renderDashboard(){
 
 function renderAll(){
   const query=(document.getElementById("searchAll")?.value||"").toLowerCase();
+
   const filtered=applications.filter(app=>
     app.ign.toLowerCase().includes(query)||
     app.mlbbId.toLowerCase().includes(query)||
@@ -380,16 +363,28 @@ function renderAll(){
 
 function renderApproved(){
   const list=applications.filter(a=>a.status==="Approved").slice().reverse();
+
   document.getElementById("approvedRows").innerHTML=list.length?list.map(app=>`
-    <tr><td><strong>${escapeHTML(app.ign)}</strong></td><td>${escapeHTML(app.mlbbId)}</td><td>${escapeHTML(app.rank)}</td><td>${escapeHTML(app.role)}</td><td>${actionButtons(app)}</td></tr>
-  `).join(""):emptyRow(5);
+    <tr>
+      <td><strong>${escapeHTML(app.ign)}</strong></td>
+      <td>${escapeHTML(app.mlbbId)}</td>
+      <td>${escapeHTML(app.rank)}</td>
+      <td>${escapeHTML(app.role)}</td>
+      <td>${actionButtons(app)}</td>
+    </tr>`).join(""):emptyRow(5);
 }
 
 function renderRejected(){
   const list=applications.filter(a=>a.status==="Rejected").slice().reverse();
+
   document.getElementById("rejectedRows").innerHTML=list.length?list.map(app=>`
-    <tr><td><strong>${escapeHTML(app.ign)}</strong></td><td>${escapeHTML(app.mlbbId)}</td><td>${escapeHTML(app.rank)}</td><td>${escapeHTML(app.role)}</td><td>${actionButtons(app)}</td></tr>
-  `).join(""):emptyRow(5);
+    <tr>
+      <td><strong>${escapeHTML(app.ign)}</strong></td>
+      <td>${escapeHTML(app.mlbbId)}</td>
+      <td>${escapeHTML(app.rank)}</td>
+      <td>${escapeHTML(app.role)}</td>
+      <td>${actionButtons(app)}</td>
+    </tr>`).join(""):emptyRow(5);
 }
 
 function showPage(pageId,button){
@@ -410,8 +405,10 @@ function viewDetails(id){
   ];
 
   document.getElementById("detailContent").innerHTML=fields.map(([label,value])=>`
-    <div class="detail-item"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value||"Not provided")}</strong></div>
-  `).join("");
+    <div class="detail-item">
+      <small>${escapeHTML(label)}</small>
+      <strong>${escapeHTML(value||"Not provided")}</strong>
+    </div>`).join("");
 
   document.getElementById("detailActions").innerHTML=`
     ${app.status!=="Approved"?`<button class="action-btn approve-btn" onclick="changeStatus('${escapeHTML(app.id)}','Approved')">APPROVE</button>`:""}
@@ -426,40 +423,47 @@ function closeDetails(){
 }
 
 async function sendAction(data){
-  await fetch(API_URL,{
+  const response=await fetch(API_URL,{
     method:"POST",
-    mode:"no-cors",
-    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    headers:{"Content-Type":"application/json"},
     body:JSON.stringify(data)
   });
 
-  await new Promise(resolve=>setTimeout(resolve,1800));
+  const result=await response.json();
+
+  if(!response.ok || result.success!==true){
+    throw new Error(result.message||"Action failed.");
+  }
+
   await refreshApplications();
+  return result;
 }
 
 async function changeStatus(id,status){
   if(!confirm("Change application status to "+status+"?"))return;
+
   try{
     showNotice("Updating application...");
     await sendAction({action:"update",id:id,status:status});
     closeDetails();
-    showNotice("Update request sent. Check the application status.");
+    showNotice("Application status updated successfully.");
   }catch(error){
     console.error(error);
-    showNotice("Could not send update. Please try again.","error");
+    showNotice(error.message||"Could not update application.","error");
   }
 }
 
 async function deleteApplication(id){
   if(!confirm("Permanently delete this application?"))return;
+
   try{
     showNotice("Deleting application...");
     await sendAction({action:"delete",id:id});
     closeDetails();
-    showNotice("Delete request sent. Refresh to verify.");
+    showNotice("Application deleted successfully.");
   }catch(error){
     console.error(error);
-    showNotice("Could not delete application. Please try again.","error");
+    showNotice(error.message||"Could not delete application.","error");
   }
 }
 
