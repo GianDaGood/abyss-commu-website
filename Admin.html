@@ -83,7 +83,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .modal-head h3{font-family:Orbitron,sans-serif;font-size:13px}
 .close{background:none;border:0;color:white;font-size:23px}
 .modal-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 20px}
-.notice{display:none;margin-bottom:18px;padding:12px 15px;border-radius:8px;font-size:11px}
+.notice{display:none;margin-bottom:18px;padding:12px 15px;border-radius:8px;font-size:11px;overflow-wrap:anywhere}
 .notice.show{display:block}
 .notice.error{color:#ff7777;background:rgba(255,69,69,.1)}
 .notice.success{color:var(--green);background:rgba(39,217,128,.1)}
@@ -202,17 +202,20 @@ tr:hover td{background:rgba(255,255,255,.02)}
 </div>
 
 <script>
-const API_URL = "/api/application";
+"use strict";
+
+const API_URL = "https://vexora-ph.vercel.app/api/application";
 
 let applications = [];
 let loading = false;
+let noticeTimer = null;
 
 function showNotice(message,type="success"){
   const notice=document.getElementById("notice");
   notice.textContent=message;
   notice.className="notice show "+type;
-  clearTimeout(window.noticeTimer);
-  window.noticeTimer=setTimeout(()=>notice.className="notice",4500);
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>notice.className="notice",5000);
 }
 
 function setConnection(online){
@@ -229,10 +232,10 @@ function normalizeStatus(value){
 
 function normalizeApplication(item){
   return {
-    id:String(item.ID??item.id??""),
+    id:String(item.ID??item.id??item.ApplicationID??item.applicationId??""),
     date:item.Date??item.date??"",
     ign:String(item.IGN??item.ign??"Unknown"),
-    mlbbId:String(item["MLBB ID"]??item.mlbbId??""),
+    mlbbId:String(item["MLBB ID"]??item.mlbbId??item.MLBBID??""),
     rank:String(item.Rank??item.rank??""),
     role:String(item.Role??item.role??""),
     hero:String(item["Main Hero"]??item.hero??""),
@@ -242,15 +245,29 @@ function normalizeApplication(item){
 }
 
 async function loadApplications(){
-  const response=await fetch(API_URL+"?action=list&_="+Date.now(),{
+  const url=API_URL+"?action=list&_="+Date.now();
+
+  const response=await fetch(url,{
     method:"GET",
-    cache:"no-store"
+    cache:"no-store",
+    headers:{"Accept":"application/json"}
   });
 
-  const result=await response.json();
+  const text=await response.text();
+  let result;
 
-  if(!response.ok || result.success!==true){
-    throw new Error(result.message||"Could not load applications.");
+  try{
+    result=JSON.parse(text);
+  }catch(error){
+    throw new Error("Invalid API response: "+text.slice(0,200));
+  }
+
+  if(!response.ok||result.success!==true){
+    throw new Error(result.message||"API request failed. HTTP "+response.status);
+  }
+
+  if(!Array.isArray(result.applications)){
+    throw new Error("API response is missing the applications array.");
   }
 
   return result;
@@ -263,7 +280,7 @@ async function refreshApplications(showMessage=false){
   try{
     const result=await loadApplications();
 
-    applications=(result.applications||[])
+    applications=result.applications
       .map(normalizeApplication)
       .filter(item=>item.id);
 
@@ -429,10 +446,17 @@ async function sendAction(data){
     body:JSON.stringify(data)
   });
 
-  const result=await response.json();
+  const text=await response.text();
+  let result;
 
-  if(!response.ok || result.success!==true){
-    throw new Error(result.message||"Action failed.");
+  try{
+    result=JSON.parse(text);
+  }catch(error){
+    throw new Error("Invalid API response: "+text.slice(0,200));
+  }
+
+  if(!response.ok||result.success!==true){
+    throw new Error(result.message||"Action failed. HTTP "+response.status);
   }
 
   await refreshApplications();
@@ -448,7 +472,7 @@ async function changeStatus(id,status){
     closeDetails();
     showNotice("Application status updated successfully.");
   }catch(error){
-    console.error(error);
+    console.error("UPDATE ERROR:",error);
     showNotice(error.message||"Could not update application.","error");
   }
 }
@@ -462,7 +486,7 @@ async function deleteApplication(id){
     closeDetails();
     showNotice("Application deleted successfully.");
   }catch(error){
-    console.error(error);
+    console.error("DELETE ERROR:",error);
     showNotice(error.message||"Could not delete application.","error");
   }
 }
