@@ -1,6 +1,6 @@
 
 
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyN3uNLMVa0h8TMQwjMNlmgF1hgwJ4-Wg7MWsV47pxDFJkkbTn6AynwzSLU9O5N2PFu0A/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzs6Lk9XKlSUWFDKyU3nb-SACX6Qgeiv-BLt8iKZNuL9dUthyYzJiVx5lz7PaOKL9VE2w/exec";
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
