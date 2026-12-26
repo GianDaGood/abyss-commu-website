@@ -679,7 +679,10 @@ function normalizeApplications(data){
 =================================== */
 
 async function fetchApplications(){
-  const data = await jsonp(API_URL + "?action=list");
+  const url = new URL(API_URL);
+  url.searchParams.set("action","list");
+
+  const data = await jsonp(url.toString());
   return normalizeApplications(data);
 }
 
