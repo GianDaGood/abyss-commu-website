@@ -4,842 +4,1339 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABYSS | Admin Control Panel</title>
+<title>VEXORA DYNASTY | Admin Panel</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
- --orange:#ff7800;
- --gold:#ffb347;
- --bg:#080808;
- --panel:#111;
- --panel2:#171717;
- --text:#f5f5f5;
- --muted:#888;
+:root{
+--orange:#ff7800;
+--gold:#ffb347;
+--heading-font:'Orbitron',sans-serif;
+--body-font:'Poppins',sans-serif;
+--border:rgba(255,140,0,.3);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Poppins,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:245px;flex-shrink:0;background:#0d0d0d;border-right:1px solid #242424;padding:25px 15px;position:fixed;top:0;bottom:0;overflow-y:auto;z-index:10}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 10px 30px}
-.brand-logo{width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--orange);border-radius:12px;color:var(--orange);font-family:Orbitron,sans-serif;font-weight:900;font-size:22px;box-shadow:0 0 18px #ff780044}
-.brand h2{font-family:Orbitron,sans-serif;font-size:15px}
-.brand p{color:var(--orange);font-size:9px;letter-spacing:2px}
-.nav-label{color:#666;font-size:9px;letter-spacing:2px;margin:18px 10px 10px}
-.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;margin:4px 0;border:1px solid transparent;background:transparent;color:#999;border-radius:9px;text-align:left;font-size:12px;transition:.25s}
-.nav-btn:hover,.nav-btn.active{color:white;background:#ff780015;border-color:#ff780044}
-.nav-btn.active{color:var(--orange)}
-.nav-icon{width:20px;text-align:center;font-size:16px}
-.main{margin-left:245px;width:calc(100% - 245px);padding:25px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px;flex-wrap:wrap}
-.topbar h1{font-family:Orbitron,sans-serif;font-size:20px}
-.topbar p{color:var(--muted);font-size:11px;margin-top:5px}
-.top-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid #333;background:#191919;color:white;padding:10px 15px;border-radius:8px;font-size:11px;transition:.2s}
-.btn:hover{border-color:var(--orange);color:var(--orange)}
-.btn.primary{background:var(--orange);border-color:var(--orange);color:#080808;font-weight:800}
-.btn.primary:hover{background:var(--gold)}
-.btn.danger{color:#ff6868;border-color:#662c2c}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.section{display:none}
-.section.active{display:block;animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.section-heading{margin-bottom:20px}
-.section-heading h2{font-family:Orbitron,sans-serif;font-size:17px}
-.section-heading p{color:var(--muted);font-size:11px;margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:25px}
-.stat-card,.card{background:var(--panel);border:1px solid #262626;border-radius:12px;padding:19px}
-.stat-card p{color:#888;font-size:10px;letter-spacing:1px}
-.stat-card h2{font-family:Orbitron,sans-serif;color:var(--orange);font-size:25px;margin-top:12px}
-.card{margin-bottom:17px}
-.card-title{font-size:13px;font-weight:700;margin-bottom:16px}
-.card-subtitle{font-size:10px;color:var(--muted);margin-top:-10px;margin-bottom:15px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-.field label{color:#aaa;font-size:10px;letter-spacing:.6px}
-.field input,.field select,.field textarea{width:100%;background:#090909;color:white;border:1px solid #303030;border-radius:7px;padding:11px;outline:none;font-size:12px}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
-.field textarea{min-height:85px;resize:vertical}
-.field input[type="color"]{height:43px;padding:4px}
-.field input[type="checkbox"]{width:17px;height:17px;accent-color:var(--orange)}
-.field input[type="range"]{accent-color:var(--orange)}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #252525}
-.toggle-row:last-child{border-bottom:0}
-.toggle-row strong{font-size:11px;display:block}
-.toggle-row small{color:#777;font-size:9px}
-.toggle-row input{width:18px;height:18px;accent-color:var(--orange)}
-.member-row,.rule-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:#0b0b0b;border:1px solid #292929;border-radius:8px;margin-bottom:9px}
-.member-row strong,.rule-row strong{font-size:11px;display:block;overflow-wrap:anywhere}
-.member-row small,.rule-row small{color:var(--orange);font-size:9px}
-.row-actions{display:flex;gap:6px;flex-shrink:0}
-.row-actions button{background:#1b1b1b;border:1px solid #333;color:white;padding:7px 9px;border-radius:6px;font-size:10px}
-.row-actions button:hover{border-color:var(--orange);color:var(--orange)}
-.preview{min-height:260px;background:#090909;border:1px solid #333;border-radius:12px;padding:25px;text-align:center;overflow:hidden}
-.preview-logo{font-family:Orbitron,sans-serif;font-size:35px;font-weight:900;color:var(--orange);text-shadow:0 0 20px #ff780066}
-.preview h2{font-family:Orbitron,sans-serif;font-size:19px;margin:15px 0}
-.preview p{font-size:11px;color:#aaa;line-height:1.8}
-.preview button{background:var(--orange);border:0;border-radius:8px;padding:11px 20px;margin-top:18px;font-size:10px;font-weight:800}
-.status{display:inline-block;color:#6dff9c;background:#14351f;border:1px solid #245e36;padding:6px 10px;border-radius:20px;font-size:9px}
-.toast{position:fixed;bottom:20px;right:20px;max-width:calc(100% - 40px);background:#171717;color:white;border:1px solid var(--orange);border-radius:9px;padding:13px 18px;font-size:11px;z-index:100000;opacity:0;transform:translateY(15px);pointer-events:none;transition:.3s}
-.toast.show{opacity:1;transform:translateY(0)}
-.empty{color:#777;font-size:11px;text-align:center;padding:20px}
-#loginScreen{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.97)}
-.login-card{width:100%;max-width:380px;padding:30px 25px;background:#111;border:1px solid #ff780066;border-radius:16px;box-shadow:0 0 40px #ff780022}
-.login-logo{width:55px;height:55px;display:grid;place-items:center;margin:0 auto 18px;border:2px solid var(--orange);border-radius:13px;color:var(--orange);font-family:Orbitron,sans-serif;font-size:28px;font-weight:900}
-.login-card h2{text-align:center;font-family:Orbitron,sans-serif;font-size:21px}
-.login-card>p{text-align:center;color:var(--orange);font-size:9px;letter-spacing:2px;margin:9px 0 25px}
-#loginError{color:#ff7777;font-size:10px;margin-top:12px;text-align:center}
-.mobile-menu{display:none}
 
-@media(max-width:800px){
- .sidebar{width:220px;transform:translateX(-100%);transition:.3s}
- .sidebar.open{transform:translateX(0)}
- .main{width:100%;margin-left:0;padding:17px}
- .mobile-menu{display:inline-block}
- .stats{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr}
- .topbar h1{font-size:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:var(--body-font);
+background:
+linear-gradient(to bottom,rgba(0,0,0,.96),rgba(0,0,0,.90) 45%,rgba(0,0,0,.88)),
+url("abyss-home-bg.jpeg") center top/cover fixed;
+background-color:#080808;
+color:white;
+min-height:100vh;
+}
+
+#ambientGlow{
+position:fixed;
+inset:-30%;
+z-index:0;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 20% 30%,rgba(255,90,0,.13),transparent 35%),
+radial-gradient(ellipse at 80% 65%,rgba(255,160,0,.10),transparent 35%);
+animation:ambientMove 13s ease-in-out infinite alternate;
+}
+
+@keyframes ambientMove{
+0%{transform:translate(-4%,-2%) scale(1)}
+100%{transform:translate(5%,4%) scale(1.12)}
+}
+
+#particleLayer{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:1;
+pointer-events:none;
+}
+
+.particle{
+position:absolute;
+bottom:-15px;
+width:3px;
+height:3px;
+border-radius:50%;
+background:#ff8a24;
+box-shadow:0 0 9px 2px rgba(255,110,0,.55);
+opacity:0;
+animation:floatParticle linear infinite;
+}
+
+@keyframes floatParticle{
+0%{transform:translate3d(0,0,0) scale(.5);opacity:0}
+15%{opacity:.8}
+80%{opacity:.55}
+100%{transform:translate3d(35px,-110vh,0) scale(1.4);opacity:0}
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+#app{
+position:relative;
+z-index:2;
+min-height:100vh;
+}
+
+/* TOP NAVBAR */
+.navbar{
+position:sticky;
+top:8px;
+z-index:1000;
+width:calc(100% - 35px);
+max-width:1450px;
+min-height:74px;
+margin:15px auto;
+padding:8px 20px;
+border-radius:50px;
+background:linear-gradient(100deg,#ff4b00 0%,var(--orange) 48%,#ffb000 100%);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+box-shadow:0 5px 25px rgba(255,100,0,.18);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+min-width:0;
+}
+
+.brand img{
+width:48px;
+height:48px;
+object-fit:contain;
+background:white;
+border-radius:50%;
+padding:5px;
+animation:logoGlow 2.8s ease-in-out infinite;
+flex-shrink:0;
+}
+
+@keyframes logoGlow{
+0%,100%{
+filter:drop-shadow(0 0 2px rgba(255,255,255,.3));
+box-shadow:0 0 4px rgba(255,255,255,.2);
+}
+50%{
+filter:drop-shadow(0 0 11px white);
+box-shadow:0 0 17px rgba(255,255,255,.9);
+}
+}
+
+.brand-text strong{
+display:block;
+font-family:var(--heading-font);
+font-size:17px;
+font-weight:900;
+}
+
+.brand-text small{
+font-size:8px;
+font-weight:800;
+letter-spacing:.5px;
+}
+
+.admin-badge{
+background:rgba(0,0,0,.2);
+border:1px solid rgba(255,255,255,.35);
+padding:10px 17px;
+border-radius:30px;
+font-size:10px;
+font-weight:800;
+white-space:nowrap;
+}
+
+/* MAIN LAYOUT */
+.layout{
+width:100%;
+max-width:1450px;
+margin:auto;
+padding:10px 20px 60px;
+display:grid;
+grid-template-columns:220px minmax(0,1fr);
+gap:20px;
+}
+
+/* PREMIUM SIDEBAR */
+.sidebar{
+background:linear-gradient(160deg,rgba(23,17,12,.97),rgba(8,8,8,.96));
+border:1px solid rgba(255,140,0,.28);
+border-radius:24px;
+padding:18px 12px;
+height:max-content;
+position:sticky;
+top:105px;
+backdrop-filter:blur(12px);
+box-shadow:0 12px 35px rgba(0,0,0,.3);
+}
+
+.side-heading{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+font-family:var(--heading-font);
+font-size:9px;
+font-weight:800;
+letter-spacing:2px;
+color:#a77a45;
+margin:8px 5px 23px;
+}
+
+.side-line{
+height:1px;
+flex:1;
+background:linear-gradient(90deg,transparent,rgba(255,140,0,.5));
+}
+
+.side-line:last-child{
+transform:rotate(180deg);
+}
+
+.sidebar-nav{
+display:flex;
+flex-direction:column;
+gap:9px;
+}
+
+.nav{
+position:relative;
+display:flex;
+align-items:center;
+gap:12px;
+width:100%;
+min-height:49px;
+padding:10px 13px;
+border:1px solid transparent;
+border-radius:14px;
+background:rgba(255,255,255,.025);
+color:#999;
+text-align:left;
+font-size:11px;
+font-weight:700;
+transition:.3s ease;
+overflow:hidden;
+}
+
+.nav::before{
+content:"";
+position:absolute;
+left:0;
+top:20%;
+height:60%;
+width:3px;
+border-radius:5px;
+background:var(--orange);
+opacity:0;
+transform:scaleY(.3);
+transition:.3s;
+}
+
+.nav-icon{
+width:29px;
+height:29px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+border-radius:10px;
+background:rgba(255,120,0,.08);
+color:#ff922e;
+font-size:17px;
+transition:.3s;
+}
+
+.nav-label{flex:1}
+
+.nav-arrow{
+font-size:19px;
+color:#555;
+opacity:0;
+transform:translateX(-5px);
+transition:.3s;
+}
+
+.nav:hover{
+color:white;
+background:rgba(255,120,0,.09);
+border-color:rgba(255,140,0,.18);
+transform:translateX(3px);
+}
+
+.nav:hover .nav-icon{
+background:rgba(255,120,0,.2);
+color:var(--gold);
+}
+
+.nav.active{
+color:white;
+background:linear-gradient(100deg,rgba(255,100,0,.25),rgba(255,120,0,.07));
+border-color:rgba(255,140,0,.4);
+box-shadow:inset 0 0 20px rgba(255,120,0,.06),0 4px 15px rgba(255,100,0,.08);
+}
+
+.nav.active::before{
+opacity:1;
+transform:scaleY(1);
+}
+
+.nav.active .nav-icon{
+background:linear-gradient(135deg,#ff7800,#ffb347);
+color:#160b03;
+box-shadow:0 0 13px rgba(255,120,0,.3);
+}
+
+.nav.active .nav-arrow{
+opacity:1;
+transform:translateX(0);
+color:var(--gold);
+}
+
+.sidebar-footer{
+margin-top:25px;
+padding:15px 8px 5px;
+border-top:1px solid rgba(255,140,0,.15);
+font-family:var(--heading-font);
+font-size:9px;
+font-weight:800;
+letter-spacing:1px;
+color:#aaa;
+text-align:center;
+}
+
+.sidebar-footer small{
+display:block;
+font-family:var(--body-font);
+font-size:8px;
+color:#75502c;
+letter-spacing:2px;
+margin-top:5px;
+}
+
+.footer-dot{
+display:inline-block;
+width:6px;
+height:6px;
+border-radius:50%;
+background:#ff8a24;
+box-shadow:0 0 9px #ff7800;
+margin-right:5px;
+}
+
+/* MAIN CONTENT */
+main{min-width:0}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin:10px 0 24px;
+}
+
+.topbar h1{
+font-family:var(--heading-font);
+font-size:clamp(17px,2.5vw,25px);
+font-weight:900;
+}
+
+.topbar p{
+font-size:10px;
+color:#aaa;
+margin-top:8px;
+letter-spacing:.5px;
+}
+
+/* STATISTICS */
+.stats{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px;
+}
+
+.stat{
+position:relative;
+overflow:hidden;
+padding:19px 15px;
+background:rgba(15,12,9,.88);
+border:1px solid var(--border);
+border-radius:18px;
+backdrop-filter:blur(5px);
+transition:.3s;
+}
+
+.stat:hover{
+border-color:var(--gold);
+transform:translateY(-4px);
+box-shadow:0 0 20px rgba(255,120,0,.13);
+}
+
+.stat::after{
+content:"";
+position:absolute;
+width:80px;
+height:80px;
+right:-30px;
+bottom:-40px;
+background:rgba(255,120,0,.08);
+border-radius:50%;
+}
+
+.stat small{
+display:block;
+font-size:9px;
+color:#aaa;
+font-weight:700;
+letter-spacing:.6px;
+}
+
+.stat h2{
+font-family:var(--heading-font);
+font-size:26px;
+margin-top:12px;
+}
+
+.orange{color:var(--orange)}
+.yellow{color:#ffc15c}
+.green{color:#4bd68b}
+.red{color:#ff6565}
+
+/* SECTION TITLES */
+.section-title{
+font-family:var(--heading-font);
+font-size:14px;
+font-weight:900;
+letter-spacing:1px;
+margin:30px 0 15px;
+}
+
+.section-title span{color:var(--orange)}
+
+/* SQUAD CARDS */
+.squads{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:12px;
+}
+
+.squad{
+position:relative;
+overflow:hidden;
+min-height:135px;
+padding:15px 8px;
+border:1px solid rgba(255,140,0,.3);
+border-radius:20px;
+background:rgba(15,12,9,.88);
+color:white;
+text-align:center;
+backdrop-filter:blur(5px);
+transition:.3s;
+}
+
+.squad::before{
+content:"";
+position:absolute;
+width:100%;
+height:2px;
+top:0;
+left:-100%;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+transition:.5s;
+}
+
+.squad:hover::before,.squad.active::before{left:100%}
+
+.squad:hover,.squad.active{
+border-color:var(--orange);
+background:linear-gradient(145deg,rgba(65,32,9,.9),rgba(10,10,10,.95));
+transform:translateY(-4px);
+box-shadow:0 0 22px rgba(255,120,0,.18);
+}
+
+.squad-icon{
+font-size:27px;
+color:var(--orange);
+text-shadow:0 0 12px rgba(255,120,0,.6);
+}
+
+.squad h3{
+font-family:var(--heading-font);
+font-size:10px;
+margin:12px 0 7px;
+}
+
+.squad small{
+color:#aaa;
+font-size:9px;
+}
+
+/* APPLICATION SECTION */
+.application-area{
+display:grid;
+grid-template-columns:minmax(220px,.85fr) minmax(0,1.4fr);
+gap:15px;
+margin-top:18px;
+align-items:start;
+}
+
+.panel{
+background:rgba(12,12,12,.90);
+border:1px solid var(--border);
+border-radius:20px;
+padding:18px;
+min-width:0;
+backdrop-filter:blur(7px);
+}
+
+.panel-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:16px;
+}
+
+.panel-heading h2{
+font-family:var(--heading-font);
+font-size:11px;
+}
+
+.count{
+color:var(--orange);
+font-size:10px;
+font-weight:800;
+}
+
+/* SEARCH */
+.search{
+width:100%;
+background:#080808;
+border:1px solid rgba(255,140,0,.35);
+border-radius:25px;
+padding:12px 15px;
+color:white;
+outline:none;
+margin-bottom:13px;
+font-size:11px;
+transition:.3s;
+}
+
+.search:focus{
+border-color:var(--orange);
+box-shadow:0 0 15px rgba(255,120,0,.15);
+}
+
+/* APPLICANTS */
+.applicant{
+padding:14px;
+border:1px solid rgba(255,140,0,.18);
+background:rgba(20,15,10,.7);
+border-radius:13px;
+margin-bottom:9px;
+cursor:pointer;
+transition:.3s;
+}
+
+.applicant:hover,.applicant.active{
+border-color:var(--orange);
+background:rgba(65,32,9,.45);
+box-shadow:0 0 15px rgba(255,120,0,.12);
+transform:translateY(-2px);
+}
+
+.applicant-top{
+display:flex;
+justify-content:space-between;
+gap:6px;
+align-items:center;
+}
+
+.applicant strong{font-size:11px}
+
+.applicant small{
+display:block;
+color:#999;
+font-size:9px;
+margin-top:7px;
+}
+
+.status{
+font-size:8px;
+padding:5px 9px;
+border-radius:20px;
+background:#3c2d14;
+color:#ffc15c;
+font-weight:800;
+}
+
+.status.approved{background:#123b27;color:#4bd68b}
+.status.rejected{background:#401b1b;color:#ff7777}
+
+/* DETAILS */
+.empty{
+text-align:center;
+padding:55px 10px;
+color:#888;
+font-size:11px;
+line-height:1.8;
+}
+
+.details h2{
+font-family:var(--heading-font);
+color:var(--orange);
+font-size:17px;
+margin-bottom:7px;
+}
+
+.details .sub{
+font-size:10px;
+color:#999;
+margin-bottom:20px;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.info{
+background:rgba(0,0,0,.5);
+border:1px solid rgba(255,140,0,.2);
+padding:13px;
+border-radius:12px;
+min-width:0;
+}
+
+.info small{
+display:block;
+color:#999;
+font-size:9px;
+margin-bottom:7px;
+}
+
+.info strong{
+font-size:11px;
+overflow-wrap:anywhere;
+}
+
+.screenshot{margin-top:18px}
+
+.screenshot p{
+font-family:var(--heading-font);
+font-size:10px;
+color:var(--gold);
+margin-bottom:12px;
+}
+
+.screenshot img{
+width:100%;
+max-height:280px;
+object-fit:contain;
+background:#080808;
+border:1px solid rgba(255,140,0,.3);
+border-radius:12px;
+display:block;
+}
+
+.no-image{
+background:#090909;
+border:1px dashed #65401c;
+border-radius:12px;
+padding:30px 10px;
+text-align:center;
+font-size:10px;
+color:#888;
+}
+
+.actions{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+.action{
+flex:1;
+padding:13px;
+border:1px solid transparent;
+border-radius:30px;
+font-family:var(--heading-font);
+font-size:10px;
+font-weight:900;
+transition:.3s;
+}
+
+.approve{
+background:linear-gradient(90deg,#167b43,#27a75c);
+color:white;
+}
+
+.reject{
+background:linear-gradient(90deg,#8b2424,#d13a3a);
+color:white;
+}
+
+.approve:hover,.reject:hover{
+transform:translateY(-3px);
+filter:brightness(1.2);
+box-shadow:0 0 17px rgba(255,255,255,.12);
+}
+
+.notice{
+color:#777;
+font-size:9px;
+margin-top:15px;
+line-height:1.8;
+}
+
+.no-results{
+padding:30px 10px;
+text-align:center;
+font-size:11px;
+color:#777;
+}
+
+/* ANIMATIONS */
+.panel,.stat,.squad{
+animation:cardReveal .65s ease both;
+}
+
+@keyframes cardReveal{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* TABLET */
+@media(max-width:1050px){
+.layout{grid-template-columns:190px minmax(0,1fr)}
+.squads{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* MOBILE */
+@media(max-width:700px){
+.navbar{
+width:calc(100% - 25px);
+min-height:68px;
+padding:8px 14px;
+}
+
+.brand img{width:43px;height:43px}
+.brand-text strong{font-size:14px}
+.brand-text small{font-size:7px}
+
+.layout{
+display:block;
+padding:5px 12px 45px;
+}
+
+.sidebar{
+position:relative;
+top:auto;
+width:100%;
+padding:12px;
+margin-bottom:20px;
+border-radius:18px;
+}
+
+.side-heading,.sidebar-footer{display:none}
+
+.sidebar-nav{
+flex-direction:row;
+gap:7px;
+overflow-x:auto;
+padding-bottom:3px;
+}
+
+.nav{
+flex:1 0 auto;
+width:auto;
+min-height:43px;
+padding:8px 12px;
+justify-content:center;
+gap:7px;
+font-size:9px;
+}
+
+.nav-icon{
+width:25px;
+height:25px;
+font-size:15px;
+}
+
+.nav-arrow{display:none}
+
+.nav:hover{transform:translateY(-2px)}
+
+.topbar{margin:8px 0 20px}
+.topbar h1{font-size:17px}
+.topbar p{font-size:8px}
+
+.admin-badge{font-size:8px;padding:9px 11px}
+
+.stats{gap:9px}
+.stat{padding:14px 12px}
+.stat h2{font-size:22px}
+.stat small{font-size:8px}
+
+.squads{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+
+.squad{min-height:120px}
+.squad:last-child{grid-column:span 2}
+
+.application-area{
+grid-template-columns:1fr;
+gap:13px;
+}
+
+.panel{padding:15px}
+
+.info-grid{gap:8px}
+.info{padding:11px}
+.info strong{font-size:10px}
+
+.empty{padding:35px 10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important;
+}
 }
 </style>
 </head>
 
 <body>
 
-<div id="loginScreen">
- <div class="login-card">
-  <div class="login-logo">A</div>
-  <h2>THE ABYSS</h2>
-  <p>ADMIN CONTROL PANEL</p>
-  <div class="field">
-   <label>ADMIN EMAIL</label>
-   <input id="adminEmail" type="email" placeholder="Enter your email">
-  </div>
-  <div class="field">
-   <label>PASSWORD</label>
-   <input id="adminPassword" type="password" placeholder="Enter your password">
-  </div>
-  <button class="btn primary" id="loginButton" style="width:100%" onclick="loginAdmin()">LOGIN TO ADMIN PANEL</button>
-  <div id="loginError"></div>
- </div>
-</div>
+<div id="ambientGlow"></div>
+<div id="particleLayer"></div>
 
-<div class="layout" id="adminLayout" style="display:none">
-<aside class="sidebar" id="sidebar">
+<div id="app">
+
+<!-- HEADER -->
+<header class="navbar">
  <div class="brand">
-  <div class="brand-logo">A</div>
-  <div><h2>THE ABYSS</h2><p>ADMIN CONTROL</p></div>
+  <img src="VXD.png" alt="VXD Logo">
+  <div class="brand-text">
+   <strong>VEXORA DYNASTY</strong>
+   <small>ADMIN CONTROL PANEL</small>
+  </div>
  </div>
 
- <div class="nav-label">MAIN MENU</div>
- <button class="nav-btn active" onclick="showSection('dashboard',this)"><span class="nav-icon">⌂</span> Dashboard</button>
- <button class="nav-btn" onclick="showSection('design',this)"><span class="nav-icon">◈</span> Design Editor</button>
- <button class="nav-btn" onclick="showSection('effects',this)"><span class="nav-icon">✦</span> Effects & Animations</button>
-
- <div class="nav-label">WEBSITE MANAGEMENT</div>
- <button class="nav-btn" onclick="showSection('team',this)"><span class="nav-icon">♟</span> Team Manager</button>
- <button class="nav-btn" onclick="showSection('rules',this)"><span class="nav-icon">☷</span> Rules Manager</button>
- <button class="nav-btn" onclick="showSection('content',this)"><span class="nav-icon">✎</span> Content Editor</button>
- <button class="nav-btn" onclick="showSection('preview',this)"><span class="nav-icon">◉</span> Live Preview</button>
-</aside>
-
-<main class="main">
-<header class="topbar">
- <div>
-  <button class="btn mobile-menu" onclick="toggleSidebar()">☰</button>
-  <h1>ADMIN DASHBOARD</h1>
-  <p>Manage your THE ABYSS community website.</p>
- </div>
- <div class="top-actions">
-  <span class="status" id="connectionStatus">CONNECTING...</span>
-  <button class="btn primary" onclick="saveData()">SAVE CHANGES</button>
-  <button class="btn danger" onclick="logoutAdmin()">LOGOUT</button>
- </div>
+ <div class="admin-badge">● ADMIN ACCESS</div>
 </header>
 
-<section class="section active" id="dashboard">
- <div class="section-heading"><h2>WELCOME BACK, ADMIN</h2><p>Your website management overview.</p></div>
+<div class="layout">
+
+<!-- PREMIUM NAVIGATION -->
+<aside class="sidebar">
+
+ <div class="side-heading">
+  <span class="side-line"></span>
+  NAVIGATION
+  <span class="side-line"></span>
+ </div>
+
+ <nav class="sidebar-nav">
+
+  <button class="nav active" onclick="goDashboard(this)">
+   <span class="nav-icon">⌂</span>
+   <span class="nav-label">Dashboard</span>
+   <span class="nav-arrow">›</span>
+  </button>
+
+  <button class="nav" onclick="goApplications(this)">
+   <span class="nav-icon">▤</span>
+   <span class="nav-label">Applications</span>
+   <span class="nav-arrow">›</span>
+  </button>
+
+  <button class="nav" onclick="showAllApproved(this)">
+   <span class="nav-icon">✓</span>
+   <span class="nav-label">Approved</span>
+   <span class="nav-arrow">›</span>
+  </button>
+
+  <button class="nav" onclick="showAllRejected(this)">
+   <span class="nav-icon">✕</span>
+   <span class="nav-label">Rejected</span>
+   <span class="nav-arrow">›</span>
+  </button>
+
+ </nav>
+
+ <div class="sidebar-footer">
+  <span class="footer-dot"></span>
+  VEXORA DYNASTY
+  <small>ADMIN PANEL</small>
+ </div>
+
+</aside>
+
+<!-- MAIN -->
+<main>
+
+ <div class="topbar">
+  <div>
+   <h1>ADMIN DASHBOARD</h1>
+   <p>WELCOME TO VEXORA DYNASTY CONTROL CENTER</p>
+  </div>
+ </div>
+
+ <!-- STATISTICS -->
  <div class="stats">
-  <div class="stat-card"><p>TEAM MEMBERS</p><h2 id="teamCount">7</h2></div>
-  <div class="stat-card"><p>WEBSITE RULES</p><h2 id="ruleCount">7</h2></div>
-  <div class="stat-card"><p>SAVED SETTINGS</p><h2 id="saveStatus">READY</h2></div>
- </div>
- <div class="card">
-  <div class="card-title">QUICK ACTIONS</div>
-  <button class="btn" onclick="showSection('design')">Edit Website Design</button>
-  <button class="btn" onclick="showSection('team')">Manage Team</button>
-  <button class="btn" onclick="showSection('content')">Edit Homepage</button>
-  <button class="btn" onclick="showSection('preview')">Preview Changes</button>
- </div>
- <div class="card">
-  <div class="card-title">IMPORTANT</div>
-  <p style="font-size:11px;color:#999;line-height:1.9">Changes are saved to Firebase Firestore when you press SAVE CHANGES. Your public website must also be configured to read these saved settings from Firebase.</p>
- </div>
-</section>
 
-<section class="section" id="design">
- <div class="section-heading"><h2>DESIGN EDITOR</h2><p>Customize the appearance of your website.</p></div>
- <div class="card">
-  <div class="card-title">COLOR SETTINGS</div>
-  <div class="form-grid">
-   <div class="field"><label>PRIMARY COLOR</label><input type="color" id="primaryColor" value="#ff7800"></div>
-   <div class="field"><label>SECONDARY COLOR</label><input type="color" id="secondaryColor" value="#ffb347"></div>
-   <div class="field"><label>BACKGROUND COLOR</label><input type="color" id="backgroundColor" value="#080808"></div>
-   <div class="field"><label>TEXT COLOR</label><input type="color" id="textColor" value="#f5f5f5"></div>
+  <div class="stat">
+   <small>TOTAL APPLICATIONS</small>
+   <h2 class="orange" id="totalCount">0</h2>
   </div>
- </div>
- <div class="card">
-  <div class="card-title">TYPOGRAPHY</div>
-  <div class="form-grid">
-   <div class="field"><label>HEADING FONT</label><select id="headingFont"><option value="Orbitron">Orbitron</option><option value="Poppins">Poppins</option><option value="Arial">Arial</option><option value="Montserrat">Montserrat</option></select></div>
-   <div class="field"><label>BODY FONT</label><select id="bodyFont"><option value="Poppins">Poppins</option><option value="Arial">Arial</option><option value="Montserrat">Montserrat</option><option value="Orbitron">Orbitron</option></select></div>
-   <div class="field"><label>HEADING SIZE</label><select id="headingSize"><option value="32px">Small</option><option value="42px" selected>Medium</option><option value="52px">Large</option><option value="62px">Extra Large</option></select></div>
+
+  <div class="stat">
+   <small>PENDING</small>
+   <h2 class="yellow" id="pendingCount">0</h2>
   </div>
- </div>
- <div class="card">
-  <div class="card-title">BACKGROUND & BUTTONS</div>
-  <div class="field"><label>BACKGROUND IMAGE (TEMPORARY PREVIEW)</label><input type="file" id="backgroundUpload" accept="image/*"></div>
-  <div class="field"><label>BACKGROUND OVERLAY OPACITY</label><input type="range" id="overlayOpacity" min="0" max="100" value="65"></div>
-  <div class="form-grid">
-   <div class="field"><label>BUTTON CORNER RADIUS</label><select id="buttonRadius"><option value="0px">Square</option><option value="8px" selected>Rounded</option><option value="20px">Very Rounded</option><option value="50px">Pill</option></select></div>
-   <div class="field"><label>BUTTON STYLE</label><select id="buttonStyle"><option value="solid">Solid</option><option value="outline">Outline</option><option value="glow">Glow</option></select></div>
+
+  <div class="stat">
+   <small>APPROVED</small>
+   <h2 class="green" id="approvedCount">0</h2>
   </div>
- </div>
-</section>
 
-<section class="section" id="effects">
- <div class="section-heading"><h2>EFFECTS & ANIMATIONS</h2><p>Control the motion and visual effects.</p></div>
- <div class="card">
-  <div class="card-title">BACKGROUND EFFECTS</div>
-  <div class="toggle-row"><div><strong>Ambient Glow</strong><small>Moving background glow</small></div><input type="checkbox" id="ambientToggle" checked></div>
-  <div class="toggle-row"><div><strong>Floating Particles</strong><small>Background particle effect</small></div><input type="checkbox" id="particlesToggle" checked></div>
-  <div class="toggle-row"><div><strong>Gradient Background</strong><small>Enable gradient background</small></div><input type="checkbox" id="gradientToggle" checked></div>
- </div>
- <div class="card">
-  <div class="card-title">LOGO ANIMATION</div>
-  <div class="field"><label>LOGO ANIMATION STYLE</label><select id="logoAnimation"><option value="glow">Glow Pulse</option><option value="rotate">Rotate</option><option value="bounce">Bounce</option><option value="none">None</option></select></div>
-  <div class="toggle-row"><div><strong>Logo Glow</strong><small>Orange logo glow effect</small></div><input type="checkbox" id="logoGlow" checked></div>
- </div>
- <div class="card">
-  <div class="card-title">PAGE ANIMATION</div>
-  <div class="field"><label>PAGE TRANSITION</label><select id="pageAnimation"><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="none">None</option></select></div>
-  <div class="field"><label>ANIMATION SPEED</label><select id="animationSpeed"><option value="0.2s">Fast</option><option value="0.5s" selected>Normal</option><option value="0.9s">Slow</option><option value="1.5s">Very Slow</option></select></div>
-  <div class="toggle-row"><div><strong>Hover Glow</strong><small>Glow when hovering over elements</small></div><input type="checkbox" id="hoverGlow" checked></div>
-  <div class="toggle-row"><div><strong>Card Hover</strong><small>Card hover animation</small></div><input type="checkbox" id="cardHover" checked></div>
-  <div class="toggle-row"><div><strong>Click Sound</strong><small>Enable website click sound</small></div><input type="checkbox" id="clickSound" checked></div>
- </div>
-</section>
-
-<section class="section" id="team">
- <div class="section-heading"><h2>TEAM MANAGER</h2><p>Add, edit, and remove your team members.</p></div>
- <div class="card">
-  <div class="card-title" id="teamFormTitle">ADD TEAM MEMBER</div>
-  <input type="hidden" id="editTeamIndex" value="-1">
-  <div class="form-grid">
-   <div class="field"><label>MEMBER NAME</label><input id="memberName" placeholder="Enter member name"></div>
-   <div class="field"><label>ROLE</label><select id="memberRole"><option value="Founder">Founder</option><option value="Co-Founder | Creatives">Co-Founder | Creatives</option><option value="Co-Founder">Co-Founder</option><option value="Head Admin">Head Admin</option><option value="Admin">Admin</option><option value="Creatives">Creatives</option><option value="Member">Member</option></select></div>
+  <div class="stat">
+   <small>REJECTED</small>
+   <h2 class="red" id="rejectedCount">0</h2>
   </div>
-  <div class="field"><label>DESCRIPTION</label><input id="memberDescription" placeholder="Optional description"></div>
-  <button class="btn primary" onclick="addTeamMember()">SAVE MEMBER</button>
-  <button class="btn" onclick="cancelTeamEdit()">CANCEL</button>
- </div>
- <div class="card"><div class="card-title">CURRENT TEAM MEMBERS</div><div id="teamList"></div></div>
-</section>
 
-<section class="section" id="rules">
- <div class="section-heading"><h2>RULES MANAGER</h2><p>Manage your community rules.</p></div>
- <div class="card">
-  <div class="card-title" id="ruleFormTitle">ADD NEW RULE</div>
-  <input type="hidden" id="editRuleIndex" value="-1">
-  <div class="field"><label>RULE DESCRIPTION</label><textarea id="ruleText" placeholder="Enter community rule"></textarea></div>
-  <button class="btn primary" onclick="addRule()">SAVE RULE</button>
-  <button class="btn" onclick="cancelRuleEdit()">CANCEL</button>
  </div>
- <div class="card"><div class="card-title">CURRENT RULES</div><div id="rulesList"></div></div>
-</section>
 
-<section class="section" id="content">
- <div class="section-heading"><h2>CONTENT EDITOR</h2><p>Edit the text and links displayed on your website.</p></div>
- <div class="card">
-  <div class="card-title">HOMEPAGE CONTENT</div>
-  <div class="field"><label>HOMEPAGE TAGLINE</label><input id="homeTagline" value="WELCOME TO THE ABYSS"></div>
-  <div class="field"><label>FIRST DESCRIPTION</label><textarea id="homeDescription"></textarea></div>
-  <div class="field"><label>SECOND DESCRIPTION</label><textarea id="homeDescription2"></textarea></div>
-  <div class="field"><label>HOMEPAGE SLOGAN</label><input id="homeSlogan"></div>
-  <div class="field"><label>JOIN BUTTON TEXT</label><input id="joinText" value="JOIN THE ABYSS"></div>
- </div>
- <div class="card">
-  <div class="card-title">WEBSITE IDENTITY</div>
-  <div class="field"><label>WEBSITE NAME</label><input id="websiteName" value="THE ABYSS"></div>
-  <div class="field"><label>COMMUNITY LABEL</label><input id="communityLabel" value="CLAN COMMUNITY"></div>
-  <div class="field"><label>INSTAGRAM LINK</label><input id="instagramLink" placeholder="https://instagram.com/..."></div>
-  <div class="field"><label>FOOTER TEXT</label><input id="footerText"></div>
- </div>
-</section>
+ <!-- SQUADS -->
+ <h2 class="section-title">SQUAD <span>MANAGEMENT</span></h2>
+ <div class="squads" id="squadContainer"></div>
 
-<section class="section" id="preview">
- <div class="section-heading"><h2>LIVE PREVIEW</h2><p>Preview the settings currently loaded in the editor.</p></div>
- <div class="card">
-  <div class="preview" id="previewScreen">
-   <div class="preview-logo">THE ABYSS</div>
-   <h2 id="previewTagline">WELCOME TO THE ABYSS</h2>
-   <p id="previewDescription">Your community website preview.</p>
-   <button id="previewButton">JOIN THE ABYSS</button>
-  </div>
- </div>
- <div class="card"><p style="font-size:11px;color:#aaa;line-height:1.8">This preview shows the editor's current settings. To apply changes to the public website, press SAVE CHANGES. Your public website must also be coded to apply the saved Firebase settings.</p></div>
-</section>
+ <!-- APPLICATIONS -->
+ <div class="application-area">
 
+  <section class="panel">
+
+   <div class="panel-heading">
+    <h2 id="listTitle">APPLICANTS</h2>
+    <span class="count" id="listCount">0 FOUND</span>
+   </div>
+
+   <input
+    class="search"
+    id="searchInput"
+    placeholder="Search applicant..."
+    oninput="renderApplicants()"
+   >
+
+   <div id="applicantList"></div>
+
+  </section>
+
+  <section class="panel">
+
+   <div class="panel-heading">
+    <h2>APPLICATION DETAILS</h2>
+    <span class="count">VIEW PROFILE</span>
+   </div>
+
+   <div id="details" class="empty">
+    <div style="font-size:30px;color:#ff7800;margin-bottom:12px">⬡</div>
+    SELECT AN APPLICANT TO VIEW THEIR APPLICATION DETAILS.
+   </div>
+
+  </section>
+
+ </div>
 </main>
 </div>
-
-<div class="toast" id="toast"></div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+</div>
 
 <script>
-/* FIREBASE */
 
-const firebaseConfig = {
- apiKey: "AIzaSyDTtgY7zeFGv7QQhk-nRYHSlGGQCr-DYrk",
- authDomain: "abyss-commu-45e25.firebaseapp.com",
- projectId: "abyss-commu-45e25",
- storageBucket: "abyss-commu-45e25.firebasestorage.app",
- messagingSenderId: "822968951842",
- appId: "1:822968951842:web:c543c32f622e50b045d67b"
-};
+/* PARTICLES */
+const particleLayer=document.getElementById("particleLayer");
 
-if (!firebase.apps.length) {
- firebase.initializeApp(firebaseConfig);
+for(let i=0;i<25;i++){
+ const particle=document.createElement("span");
+ particle.className="particle";
+ particle.style.left=Math.random()*100+"%";
+ particle.style.animationDuration=(8+Math.random()*13)+"s";
+ particle.style.animationDelay=(Math.random()*15)+"s";
+
+ const size=(2+Math.random()*3)+"px";
+ particle.style.width=size;
+ particle.style.height=size;
+
+ particleLayer.appendChild(particle);
 }
 
-const auth = firebase.auth();
-const db = firebase.firestore();
-const publicSettingsRef = db.collection("siteSettings").doc("public");
-const $ = id => document.getElementById(id);
-
-/* DEFAULT WEBSITE DATA */
-
-const defaultTeam = [
- {name:"REI | LANCE",role:"Founder",description:""},
- {name:"JUSTINE",role:"Co-Founder | Creatives",description:""},
- {name:"JE",role:"Head Admin",description:""},
- {name:"ICY",role:"Admin",description:""},
- {name:"MITZ",role:"Admin",description:""},
- {name:"AICA",role:"Admin",description:""},
- {name:"GIAN",role:"Creatives",description:""}
+/* SQUADS */
+const squadNames=[
+ "VXD MAIN",
+ "VXD V2",
+ "TNS MAIN",
+ "TNS V2",
+ "CUSTOM SQUAD"
 ];
 
-const defaultRules = [
- "Respect all members of THE ABYSS.",
- "No unnecessary drama or toxic behavior.",
- "No spamming in community chats.",
- "Respect the admins and moderators.",
- "Do not share private information.",
- "Be active and participate in the community.",
- "Follow all community announcements."
+/* DEMO APPLICATIONS */
+let applications=[
+ {
+  id:1,
+  squad:"VXD MAIN",
+  ign:"ShadowX",
+  gameId:"123456789",
+  rank:"Mythical Glory",
+  status:"Pending",
+  screenshot:"",
+  date:"December 26, 2026"
+ },
+ {
+  id:2,
+  squad:"VXD MAIN",
+  ign:"NightWolf",
+  gameId:"987654321",
+  rank:"Mythic",
+  status:"Pending",
+  screenshot:"",
+  date:"December 26, 2026"
+ },
+ {
+  id:3,
+  squad:"VXD V2",
+  ign:"DarkAce",
+  gameId:"456789123",
+  rank:"Legend",
+  status:"Approved",
+  screenshot:"",
+  date:"December 25, 2026"
+ },
+ {
+  id:4,
+  squad:"TNS MAIN",
+  ign:"Venom",
+  gameId:"111222333",
+  rank:"Mythical Honor",
+  status:"Pending",
+  screenshot:"",
+  date:"December 25, 2026"
+ },
+ {
+  id:5,
+  squad:"CUSTOM SQUAD",
+  ign:"Raven",
+  gameId:"555666777",
+  rank:"Epic",
+  status:"Rejected",
+  screenshot:"",
+  date:"December 24, 2026"
+ }
 ];
 
-let data = {
- team: JSON.parse(JSON.stringify(defaultTeam)),
- rules: [...defaultRules]
-};
+let selectedSquad="VXD MAIN";
+let selectedApplicant=null;
+let filterStatus="All";
 
-let backgroundPreview = null;
+const squadContainer=document.getElementById("squadContainer");
 
-/* NOTIFICATIONS */
+/* RENDER SQUADS */
+function renderSquads(){
+ squadContainer.innerHTML="";
 
-function notify(message) {
- const toast = $("toast");
- toast.textContent = message;
- toast.classList.add("show");
- setTimeout(() => toast.classList.remove("show"),2500);
+ squadNames.forEach(name=>{
+  const count=applications.filter(a=>a.squad===name).length;
+
+  const card=document.createElement("button");
+  card.className="squad "+(selectedSquad===name?"active":"");
+
+  const icon=document.createElement("div");
+  icon.className="squad-icon";
+  icon.textContent="⬡";
+
+  const title=document.createElement("h3");
+  title.textContent=name;
+
+  const number=document.createElement("small");
+  number.textContent=count+" APPLICATION(S)";
+
+  card.append(icon,title,number);
+  card.onclick=()=>selectSquad(name);
+
+  squadContainer.appendChild(card);
+ });
+}
+
+/* SELECT SQUAD */
+function selectSquad(name){
+ selectedSquad=name;
+ filterStatus="All";
+ selectedApplicant=null;
+
+ document.getElementById("searchInput").value="";
+
+ renderSquads();
+ renderApplicants();
+ showEmpty();
+
+ document.getElementById("listTitle").textContent=name+" APPLICANTS";
+}
+
+/* STATISTICS */
+function updateStats(){
+ document.getElementById("totalCount").textContent=applications.length;
+
+ document.getElementById("pendingCount").textContent=
+ applications.filter(a=>a.status==="Pending").length;
+
+ document.getElementById("approvedCount").textContent=
+ applications.filter(a=>a.status==="Approved").length;
+
+ document.getElementById("rejectedCount").textContent=
+ applications.filter(a=>a.status==="Rejected").length;
+}
+
+/* RENDER APPLICANTS */
+function renderApplicants(){
+ const list=document.getElementById("applicantList");
+ const search=document.getElementById("searchInput").value.toLowerCase().trim();
+
+ const filtered=applications.filter(a=>
+  (filterStatus==="All"||a.status===filterStatus)&&
+  (selectedSquad==="ALL"||a.squad===selectedSquad)&&
+  (
+   a.ign.toLowerCase().includes(search)||
+   a.rank.toLowerCase().includes(search)||
+   a.gameId.toLowerCase().includes(search)
+  )
+ );
+
+ document.getElementById("listCount").textContent=filtered.length+" FOUND";
+ list.innerHTML="";
+
+ if(!filtered.length){
+  const empty=document.createElement("div");
+  empty.className="no-results";
+  empty.textContent="NO APPLICATIONS FOUND.";
+  list.appendChild(empty);
+  return;
+ }
+
+ filtered.forEach(a=>{
+  const item=document.createElement("div");
+  item.className="applicant "+(selectedApplicant===a.id?"active":"");
+
+  const top=document.createElement("div");
+  top.className="applicant-top";
+
+  const name=document.createElement("strong");
+  name.textContent=a.ign;
+
+  const status=document.createElement("span");
+  status.className="status "+a.status.toLowerCase();
+  status.textContent=a.status;
+
+  top.append(name,status);
+
+  const meta=document.createElement("small");
+  meta.textContent=a.squad+" • "+a.rank;
+
+  item.append(top,meta);
+  item.onclick=()=>viewApplicant(a.id);
+
+  list.appendChild(item);
+ });
+}
+
+/* EMPTY DETAILS */
+function showEmpty(){
+ const details=document.getElementById("details");
+ details.className="empty";
+
+ details.innerHTML=`
+  <div style="font-size:30px;color:#ff7800;margin-bottom:12px">⬡</div>
+  SELECT AN APPLICANT TO VIEW THEIR APPLICATION DETAILS.
+ `;
+}
+
+/* ESCAPE HTML */
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+}
+
+/* VIEW APPLICATION */
+function viewApplicant(id){
+ const a=applications.find(x=>x.id===id);
+ if(!a)return;
+
+ selectedApplicant=id;
+ renderApplicants();
+
+ const details=document.getElementById("details");
+ details.className="details";
+
+ details.innerHTML=`
+  <h2>${escapeHTML(a.ign)}</h2>
+
+  <div class="sub">
+   APPLICATION #${a.id} • ${escapeHTML(a.date)}
+  </div>
+
+  <div class="info-grid">
+
+   <div class="info">
+    <small>REILM IGN</small>
+    <strong>${escapeHTML(a.ign)}</strong>
+   </div>
+
+   <div class="info">
+    <small>REILM ID</small>
+    <strong>${escapeHTML(a.gameId)}</strong>
+   </div>
+
+   <div class="info">
+    <small>CURRENT RANK</small>
+    <strong>${escapeHTML(a.rank)}</strong>
+   </div>
+
+   <div class="info">
+    <small>APPLIED SQUAD</small>
+    <strong>${escapeHTML(a.squad)}</strong>
+   </div>
+
+   <div class="info">
+    <small>STATUS</small>
+    <strong>${escapeHTML(a.status)}</strong>
+   </div>
+
+  </div>
+
+  <div class="screenshot">
+   <p>UPLOADED ACCOUNT SCREENSHOT</p>
+
+   ${
+    a.screenshot
+    ? `<img src="${escapeHTML(a.screenshot)}" alt="Applicant screenshot">`
+    : `<div class="no-image">NO SCREENSHOT ATTACHED IN THIS DEMO</div>`
+   }
+  </div>
+
+  <div class="actions">
+
+   <button class="action approve"
+    onclick="changeStatus(${a.id},'Approved')">
+    ✓ APPROVE
+   </button>
+
+   <button class="action reject"
+    onclick="changeStatus(${a.id},'Rejected')">
+    ✕ REJECT
+   </button>
+
+  </div>
+
+  <p class="notice">
+   Demo version: changes are temporary and will reset when the page reloads.
+   Connect Firebase to save real applications and admin decisions.
+  </p>
+ `;
+}
+
+/* APPROVE / REJECT */
+function changeStatus(id,status){
+ const a=applications.find(x=>x.id===id);
+ if(!a)return;
+
+ a.status=status;
+
+ updateStats();
+ renderSquads();
+ viewApplicant(id);
 }
 
 /* NAVIGATION */
-
-function showSection(id,button) {
- document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
-
- const target = $(id);
- if (target) target.classList.add("active");
-
- document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-
- if (button) {
-  button.classList.add("active");
- } else {
-  const matchingButton = [...document.querySelectorAll(".nav-btn")]
-   .find(btn => btn.getAttribute("onclick")?.includes("'" + id + "'"));
-  if (matchingButton) matchingButton.classList.add("active");
- }
-
- $("sidebar").classList.remove("open");
- updatePreview();
-}
-
-function toggleSidebar() {
- $("sidebar").classList.toggle("open");
-}
-
-/* AUTHENTICATION */
-
-async function loginAdmin() {
- const email = $("adminEmail").value.trim();
- const password = $("adminPassword").value;
-
- $("loginError").textContent = "";
-
- if (!email || !password) {
-  $("loginError").textContent = "Enter your email and password.";
-  return;
- }
-
- const button = $("loginButton");
- button.disabled = true;
- button.textContent = "LOGGING IN...";
-
- try {
-  await auth.signInWithEmailAndPassword(email,password);
- } catch(error) {
-  $("loginError").textContent = error.message;
-  button.disabled = false;
-  button.textContent = "LOGIN TO ADMIN PANEL";
- }
-}
-
-async function logoutAdmin() {
- try {
-  await auth.signOut();
-  notify("Logged out.");
- } catch(error) {
-  notify("Logout failed: " + error.message);
- }
-}
-
-auth.onAuthStateChanged(async user => {
- if (!user) {
-  $("loginScreen").style.display = "flex";
-  $("adminLayout").style.display = "none";
-  $("loginButton").disabled = false;
-  $("loginButton").textContent = "LOGIN TO ADMIN PANEL";
-  return;
- }
-
- $("loginScreen").style.display = "none";
- $("adminLayout").style.display = "flex";
-
- await loadCloudData();
-});
-
-/* SETTINGS COLLECTION */
-
-function collectSettings() {
- const settings = {};
-
- document.querySelectorAll("input[id],select[id],textarea[id]").forEach(el => {
-  if (el.type === "file") return;
-
-  settings[el.id] = el.type === "checkbox" ? el.checked : el.value;
+function setActiveNav(button){
+ document.querySelectorAll(".nav").forEach(nav=>{
+  nav.classList.remove("active");
  });
 
- return {
-  team:data.team,
-  rules:data.rules,
-  settings:settings
- };
+ if(button)button.classList.add("active");
 }
 
-/* APPLY REMOTE SETTINGS */
-
-function applySavedData(saved) {
- if (!saved) return;
-
- if (Array.isArray(saved.team)) data.team = saved.team;
- if (Array.isArray(saved.rules)) data.rules = saved.rules;
-
- if (saved.settings) {
-  Object.entries(saved.settings).forEach(([id,value]) => {
-   const element = $(id);
-   if (!element || element.type === "file") return;
-
-   if (element.type === "checkbox") {
-    element.checked = Boolean(value);
-   } else {
-    element.value = value ?? "";
-   }
-  });
- }
-
- renderTeam();
- renderRules();
- updateStats();
- updatePreview();
+function resetSelection(){
+ selectedApplicant=null;
+ document.getElementById("searchInput").value="";
+ showEmpty();
 }
 
-/* LOAD FROM FIREBASE */
+function goDashboard(button){
+ selectedSquad="VXD MAIN";
+ filterStatus="All";
 
-async function loadCloudData() {
- $("connectionStatus").textContent = "CONNECTING...";
+ resetSelection();
+ setActiveNav(button);
+ renderSquads();
+ renderApplicants();
 
- try {
-  const snapshot = await publicSettingsRef.get();
-
-  if (snapshot.exists) {
-   applySavedData(snapshot.data());
-   $("saveStatus").textContent = "SYNCED";
-   notify("Website settings loaded.");
-  } else {
-   renderTeam();
-   renderRules();
-   updateStats();
-   updatePreview();
-   $("saveStatus").textContent = "READY";
-   notify("Ready for your first save.");
-  }
-
-  $("connectionStatus").textContent = "FIREBASE CONNECTED";
- } catch(error) {
-  console.error(error);
-  $("connectionStatus").textContent = "LOAD ERROR";
-  notify("Could not load settings: " + error.message);
- }
+ document.getElementById("listTitle").textContent="APPLICANTS";
 }
 
-/* SAVE TO FIREBASE */
+function goApplications(button){
+ selectedSquad="ALL";
+ filterStatus="All";
 
-async function saveData() {
- if (!auth.currentUser) {
-  notify("Please login first.");
-  return;
- }
+ resetSelection();
+ setActiveNav(button);
+ renderSquads();
+ renderApplicants();
 
- const saveButton = document.querySelector(".top-actions .btn.primary");
-
- if (saveButton) {
-  saveButton.disabled = true;
-  saveButton.textContent = "SAVING...";
- }
-
- try {
-  const payload = collectSettings();
-
-  await publicSettingsRef.set({
-   team:payload.team,
-   rules:payload.rules,
-   settings:payload.settings,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
-
-  localStorage.setItem("abyssAdminBackup",JSON.stringify(payload));
-
-  $("saveStatus").textContent = "SAVED";
-  $("connectionStatus").textContent = "FIREBASE CONNECTED";
-  notify("Changes saved to Firebase!");
-
- } catch(error) {
-  console.error(error);
-  $("connectionStatus").textContent = "SAVE ERROR";
-
-  if (error.code === "permission-denied") {
-   notify("Permission denied. Check your admin UID in Firestore rules.");
-  } else {
-   notify("Save failed: " + error.message);
-  }
-
- } finally {
-  if (saveButton) {
-   saveButton.disabled = false;
-   saveButton.textContent = "SAVE CHANGES";
-  }
- }
+ document.getElementById("listTitle").textContent="ALL APPLICATIONS";
 }
 
-/* TEAM MANAGER */
+function showAllApproved(button){
+ selectedSquad="ALL";
+ filterStatus="Approved";
 
-function renderTeam() {
- const container = $("teamList");
- container.innerHTML = "";
+ resetSelection();
+ setActiveNav(button);
+ renderSquads();
+ renderApplicants();
 
- if (!data.team.length) {
-  container.innerHTML = '<div class="empty">No team members yet.</div>';
- }
-
- data.team.forEach((member,index) => {
-  const row = document.createElement("div");
-  row.className = "member-row";
-
-  const info = document.createElement("div");
-  const name = document.createElement("strong");
-  const role = document.createElement("small");
-
-  name.textContent = member.name;
-  role.textContent = member.role;
-
-  info.append(name,role);
-
-  const actions = document.createElement("div");
-  actions.className = "row-actions";
-
-  const edit = document.createElement("button");
-  edit.textContent = "EDIT";
-  edit.onclick = () => editTeamMember(index);
-
-  const remove = document.createElement("button");
-  remove.textContent = "DELETE";
-  remove.onclick = () => deleteTeamMember(index);
-
-  actions.append(edit,remove);
-  row.append(info,actions);
-  container.appendChild(row);
- });
-
- updateStats();
+ document.getElementById("listTitle").textContent="APPROVED MEMBERS";
 }
 
-function addTeamMember() {
- const name = $("memberName").value.trim();
- const role = $("memberRole").value;
- const description = $("memberDescription").value.trim();
- const editIndex = Number($("editTeamIndex").value);
+function showAllRejected(button){
+ selectedSquad="ALL";
+ filterStatus="Rejected";
 
- if (!name) {
-  notify("Enter a member name.");
-  return;
- }
+ resetSelection();
+ setActiveNav(button);
+ renderSquads();
+ renderApplicants();
 
- const member = {name,role,description};
-
- if (editIndex >= 0 && editIndex < data.team.length) {
-  data.team[editIndex] = member;
-  notify("Team member updated.");
- } else {
-  data.team.push(member);
-  notify("Team member added.");
- }
-
- cancelTeamEdit();
- renderTeam();
- updatePreview();
+ document.getElementById("listTitle").textContent="REJECTED APPLICATIONS";
 }
 
-function editTeamMember(index) {
- const member = data.team[index];
-
- $("memberName").value = member.name;
- $("memberRole").value = member.role;
- $("memberDescription").value = member.description || "";
- $("editTeamIndex").value = index;
- $("teamFormTitle").textContent = "EDIT TEAM MEMBER";
-
- showSection("team");
-}
-
-function deleteTeamMember(index) {
- if (!confirm("Delete this team member?")) return;
-
- data.team.splice(index,1);
- renderTeam();
- updatePreview();
- notify("Team member deleted.");
-}
-
-function cancelTeamEdit() {
- $("memberName").value = "";
- $("memberDescription").value = "";
- $("editTeamIndex").value = "-1";
- $("memberRole").value = "Founder";
- $("teamFormTitle").textContent = "ADD TEAM MEMBER";
-}
-
-/* RULES MANAGER */
-
-function renderRules() {
- const container = $("rulesList");
- container.innerHTML = "";
-
- if (!data.rules.length) {
-  container.innerHTML = '<div class="empty">No rules added yet.</div>';
- }
-
- data.rules.forEach((rule,index) => {
-  const row = document.createElement("div");
-  row.className = "rule-row";
-
-  const info = document.createElement("div");
-  const title = document.createElement("strong");
-  const number = document.createElement("small");
-
-  title.textContent = rule;
-  number.textContent = "RULE " + (index + 1);
-
-  info.append(title,number);
-
-  const actions = document.createElement("div");
-  actions.className = "row-actions";
-
-  const edit = document.createElement("button");
-  edit.textContent = "EDIT";
-  edit.onclick = () => editRule(index);
-
-  const remove = document.createElement("button");
-  remove.textContent = "DELETE";
-  remove.onclick = () => deleteRule(index);
-
-  actions.append(edit,remove);
-  row.append(info,actions);
-  container.appendChild(row);
- });
-
- updateStats();
-}
-
-function addRule() {
- const text = $("ruleText").value.trim();
- const editIndex = Number($("editRuleIndex").value);
-
- if (!text) {
-  notify("Enter a rule.");
-  return;
- }
-
- if (editIndex >= 0 && editIndex < data.rules.length) {
-  data.rules[editIndex] = text;
-  notify("Rule updated.");
- } else {
-  data.rules.push(text);
-  notify("Rule added.");
- }
-
- cancelRuleEdit();
- renderRules();
- updatePreview();
-}
-
-function editRule(index) {
- $("ruleText").value = data.rules[index];
- $("editRuleIndex").value = index;
- $("ruleFormTitle").textContent = "EDIT RULE";
-}
-
-function deleteRule(index) {
- if (!confirm("Delete this rule?")) return;
-
- data.rules.splice(index,1);
- renderRules();
- updatePreview();
- notify("Rule deleted.");
-}
-
-function cancelRuleEdit() {
- $("ruleText").value = "";
- $("editRuleIndex").value = "-1";
- $("ruleFormTitle").textContent = "ADD NEW RULE";
-}
-
-/* DASHBOARD COUNTS */
-
-function updateStats() {
- $("teamCount").textContent = data.team.length;
- $("ruleCount").textContent = data.rules.length;
-}
-
-/* BACKGROUND IMAGE PREVIEW */
-
-$("backgroundUpload").addEventListener("change",event => {
- const file = event.target.files[0];
- if (!file) return;
-
- if (!file.type.startsWith("image/")) {
-  notify("Please select an image file.");
-  return;
- }
-
- const reader = new FileReader();
-
- reader.onload = () => {
-  backgroundPreview = reader.result;
-
-  $("previewScreen").style.backgroundImage =
-   "linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),url('" +
-   backgroundPreview + "')";
-
-  $("previewScreen").style.backgroundSize = "cover";
-  $("previewScreen").style.backgroundPosition = "center";
-
-  notify("Image preview updated. Storage upload is not configured.");
- };
-
- reader.readAsDataURL(file);
-});
-
-/* LIVE PREVIEW - FIXED */
-
-function updatePreview() {
- const primary = $("primaryColor").value;
- const secondary = $("secondaryColor").value;
- const bg = $("backgroundColor").value;
- const text = $("textColor").value;
-
- const preview = $("previewScreen");
-
- // FIX: Use querySelector for nested CSS selectors.
- const logo = document.querySelector("#previewScreen .preview-logo");
- const heading = document.querySelector("#previewScreen h2");
- const previewButton = $("previewButton");
-
- if (!preview || !logo || !heading || !previewButton) return;
-
- preview.style.backgroundColor = bg;
- preview.style.color = text;
-
- logo.style.color = primary;
- logo.style.textShadow = "0 0 20px " + primary;
-
- heading.style.color = secondary;
-
- previewButton.style.background = primary;
- previewButton.style.borderRadius = $("buttonRadius").value;
-
- $("previewTagline").textContent =
-  $("homeTagline").value || "WELCOME TO THE ABYSS";
-
- $("previewDescription").textContent =
-  $("homeDescription").value || "Your community website preview.";
-
- previewButton.textContent =
-  $("joinText").value || "JOIN THE ABYSS";
-
- preview.style.fontFamily = $("bodyFont").value;
-
- updateStats();
-}
-
-/* COLOR AND SETTINGS PREVIEW LISTENERS */
-
-document.querySelectorAll(
- "#design input,#design select,#effects input,#effects select,#content input,#content textarea"
-).forEach(element => {
- element.addEventListener("input",updatePreview);
- element.addEventListener("change",updatePreview);
-});
-
-/* ENTER KEY LOGIN */
-
-$("adminPassword").addEventListener("keydown",event => {
- if (event.key === "Enter") loginAdmin();
-});
-
-/* INITIAL RENDER */
-
-renderTeam();
-renderRules();
+/* INITIALIZE */
 updateStats();
-updatePreview();
+renderSquads();
+renderApplicants();
 
 </script>
 </body>
