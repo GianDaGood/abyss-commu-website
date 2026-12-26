@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
       method: req.method,
       redirect: "follow",
       headers: {
-        Accept: "applications/json"
+        Accept: "application/json"
       }
     };
 
