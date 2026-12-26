@@ -235,7 +235,7 @@ function normalizeApplication(item){
     id:String(item.ID??item.id??item.ApplicationID??item.applicationId??""),
     date:item.Date??item.date??"",
     ign:String(item.IGN??item.ign??"Unknown"),
-    mlbbId:String(item["MLBB ID"]??item.mlbbId??item.MLBBID??""),
+    mlbbId:String(item["MLBB ID"] ?? item.mlbbId ?? item.MLBBID ?? item.ReiLM_ID ?? item.reilmId ?? item.gameId ?? ""),
     rank:String(item.Rank??item.rank??""),
     role:String(item.Role??item.role??""),
     hero:String(item["Main Hero"]??item.hero??""),
