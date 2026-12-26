@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,15 +10,9 @@
 
 <style>
 :root {
-  --orange:#ff6500;
-  --gold:#ffb000;
-  --bg:#080808;
-  --panel:#121212;
-  --text:#f5f5f5;
-  --muted:#888;
-  --border:rgba(255,255,255,.08);
-  --green:#27d980;
-  --red:#ff4545;
+  --orange:#ff6500;--gold:#ffb000;--bg:#080808;--panel:#121212;
+  --text:#f5f5f5;--muted:#888;--border:rgba(255,255,255,.08);
+  --green:#27d980;--red:#ff4545;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Poppins,sans-serif}
@@ -142,7 +137,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <div class="panel-head"><h3>RECENT APPLICATIONS</h3><span id="lastUpdated">Not loaded yet</span></div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>PLAYER</th><th>MLBB ID</th><th>RANK</th><th>STATUS</th><th>ACTION</th></tr></thead>
+        <thead><tr><th>PLAYER</th><th>MLBB ID</th><th>RANK</th><th>SQUAD</th><th>STATUS</th><th>ACTION</th></tr></thead>
         <tbody id="recentRows"></tbody>
       </table>
     </div>
@@ -158,13 +153,13 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <div class="panel-head">
       <h3>APPLICATION RECORDS</h3>
       <div class="toolbar">
-        <input class="search" id="searchAll" placeholder="Search player..." oninput="renderAll()">
+        <input class="search" id="searchAll" placeholder="Search player or squad..." oninput="renderAll()">
         <button class="refresh" onclick="refreshApplications(true)">REFRESH</button>
       </div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>IGN</th><th>MLBB ID</th><th>RANK</th><th>ROLE</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+        <thead><tr><th>IGN</th><th>MLBB ID</th><th>RANK</th><th>SQUAD</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
         <tbody id="allRows"></tbody>
       </table>
     </div>
@@ -176,7 +171,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
   <div class="panel">
     <div class="panel-head"><h3>APPROVED APPLICATIONS</h3><span id="approvedTotal">0 players</span></div>
     <div class="table-wrap">
-      <table><thead><tr><th>IGN</th><th>MLBB ID</th><th>RANK</th><th>ROLE</th><th>ACTION</th></tr></thead><tbody id="approvedRows"></tbody></table>
+      <table><thead><tr><th>IGN</th><th>MLBB ID</th><th>RANK</th><th>SQUAD</th><th>ACTION</th></tr></thead><tbody id="approvedRows"></tbody></table>
     </div>
   </div>
 </section>
@@ -186,7 +181,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
   <div class="panel">
     <div class="panel-head"><h3>REJECTED APPLICATIONS</h3><span id="rejectedTotal">0 applications</span></div>
     <div class="table-wrap">
-      <table><thead><tr><th>IGN</th><th>MLBB ID</th><th>RANK</th><th>ROLE</th><th>ACTION</th></tr></thead><tbody id="rejectedRows"></tbody></table>
+      <table><thead><tr><th>IGN</th><th>MLBB ID</th><th>RANK</th><th>SQUAD</th><th>ACTION</th></tr></thead><tbody id="rejectedRows"></tbody></table>
     </div>
   </div>
 </section>
@@ -235,9 +230,9 @@ function normalizeApplication(item){
     id:String(item.ID??item.id??item.ApplicationID??item.applicationId??""),
     date:item.Date??item.date??"",
     ign:String(item.IGN??item.ign??"Unknown"),
-    mlbbId:String(item["MLBB ID"] ?? item.mlbbId ?? item.MLBBID ?? item.ReiLM_ID ?? item.reilmId ?? item.gameId ?? ""),
+    mlbbId:String(item["MLBB ID"]??item.mlbbId??item.MLBBID??item.ReiLM_ID??item.reilmId??item.gameId??""),
     rank:String(item.Rank??item.rank??""),
-    role:String(item.Role??item.role??""),
+    squad:String(item.Squad??item.squad??item["Squad"]??""),
     hero:String(item["Main Hero"]??item.hero??""),
     winRate:String(item["Win Rate"]??item.winRate??""),
     status:normalizeStatus(item.Status??item.status)
@@ -246,21 +241,16 @@ function normalizeApplication(item){
 
 async function loadApplications(){
   const url=API_URL+"?action=list&_="+Date.now();
-
   const response=await fetch(url,{
-    method:"GET",
-    cache:"no-store",
+    method:"GET",cache:"no-store",
     headers:{"Accept":"application/json"}
   });
 
   const text=await response.text();
   let result;
 
-  try{
-    result=JSON.parse(text);
-  }catch(error){
-    throw new Error("Invalid API response: "+text.slice(0,200));
-  }
+  try{result=JSON.parse(text);}
+  catch(error){throw new Error("Invalid API response: "+text.slice(0,200));}
 
   if(!response.ok||result.success!==true){
     throw new Error(result.message||"API request failed. HTTP "+response.status);
@@ -279,11 +269,7 @@ async function refreshApplications(showMessage=false){
 
   try{
     const result=await loadApplications();
-
-    applications=result.applications
-      .map(normalizeApplication)
-      .filter(item=>item.id);
-
+    applications=result.applications.map(normalizeApplication).filter(item=>item.id);
     setConnection(true);
     renderAllSections();
 
@@ -353,9 +339,10 @@ function renderDashboard(){
       <td><strong>${escapeHTML(app.ign)}</strong></td>
       <td>${escapeHTML(app.mlbbId)}</td>
       <td>${escapeHTML(app.rank)}</td>
+      <td>${escapeHTML(app.squad||"Not provided")}</td>
       <td>${statusBadge(app.status)}</td>
       <td><button class="action-btn view-btn" onclick="viewDetails('${escapeHTML(app.id)}')">VIEW</button></td>
-    </tr>`).join(""):emptyRow(5);
+    </tr>`).join(""):emptyRow(6);
 }
 
 function renderAll(){
@@ -364,7 +351,8 @@ function renderAll(){
   const filtered=applications.filter(app=>
     app.ign.toLowerCase().includes(query)||
     app.mlbbId.toLowerCase().includes(query)||
-    app.rank.toLowerCase().includes(query)
+    app.rank.toLowerCase().includes(query)||
+    app.squad.toLowerCase().includes(query)
   ).slice().reverse();
 
   document.getElementById("allRows").innerHTML=filtered.length?filtered.map(app=>`
@@ -372,7 +360,7 @@ function renderAll(){
       <td><strong>${escapeHTML(app.ign)}</strong></td>
       <td>${escapeHTML(app.mlbbId)}</td>
       <td>${escapeHTML(app.rank)}</td>
-      <td>${escapeHTML(app.role)}</td>
+      <td>${escapeHTML(app.squad||"Not provided")}</td>
       <td>${statusBadge(app.status)}</td>
       <td>${actionButtons(app)}</td>
     </tr>`).join(""):emptyRow(6);
@@ -386,7 +374,7 @@ function renderApproved(){
       <td><strong>${escapeHTML(app.ign)}</strong></td>
       <td>${escapeHTML(app.mlbbId)}</td>
       <td>${escapeHTML(app.rank)}</td>
-      <td>${escapeHTML(app.role)}</td>
+      <td>${escapeHTML(app.squad||"Not provided")}</td>
       <td>${actionButtons(app)}</td>
     </tr>`).join(""):emptyRow(5);
 }
@@ -399,7 +387,7 @@ function renderRejected(){
       <td><strong>${escapeHTML(app.ign)}</strong></td>
       <td>${escapeHTML(app.mlbbId)}</td>
       <td>${escapeHTML(app.rank)}</td>
-      <td>${escapeHTML(app.role)}</td>
+      <td>${escapeHTML(app.squad||"Not provided")}</td>
       <td>${actionButtons(app)}</td>
     </tr>`).join(""):emptyRow(5);
 }
@@ -417,7 +405,7 @@ function viewDetails(id){
 
   const fields=[
     ["IGN",app.ign],["MLBB ID",app.mlbbId],["Rank",app.rank],
-    ["Role",app.role],["Main Hero",app.hero],["Win Rate",app.winRate],
+    ["Squad",app.squad],["Main Hero",app.hero],["Win Rate",app.winRate],
     ["Date Applied",app.date],["Status",app.status]
   ];
 
@@ -449,11 +437,8 @@ async function sendAction(data){
   const text=await response.text();
   let result;
 
-  try{
-    result=JSON.parse(text);
-  }catch(error){
-    throw new Error("Invalid API response: "+text.slice(0,200));
-  }
+  try{result=JSON.parse(text);}
+  catch(error){throw new Error("Invalid API response: "+text.slice(0,200));}
 
   if(!response.ok||result.success!==true){
     throw new Error(result.message||"Action failed. HTTP "+response.status);
