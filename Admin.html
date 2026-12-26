@@ -9,12 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --orange:#ff6500;
   --gold:#ffb347;
   --bg:#090909;
   --panel:#141414;
-  --panel2:#1b1b1b;
   --text:#fff;
   --muted:#999;
   --border:rgba(255,255,255,.08);
@@ -30,18 +29,26 @@ body{
 }
 button,input{font-family:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+
 .ambient{
-  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
   background:
     radial-gradient(circle at 10% 10%,rgba(255,100,0,.12),transparent 30%),
     radial-gradient(circle at 90% 90%,rgba(255,179,71,.08),transparent 30%);
 }
+
 .navbar{
   height:75px;
   margin:15px auto;
   width:calc(100% - 30px);
   padding:0 25px;
-  display:flex;align-items:center;justify-content:space-between;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   border:1px solid rgba(255,150,30,.25);
   border-radius:18px;
   background:linear-gradient(100deg,#251306,#17110c,#211306);
@@ -54,7 +61,12 @@ button{cursor:pointer}
   font-size:17px;
 }
 .brand span{color:var(--orange)}
-.nav-right{font-size:11px;color:var(--gold);letter-spacing:2px}
+.nav-right{
+  font-size:11px;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
 .layout{
   width:min(1450px,95%);
   margin:25px auto 50px;
@@ -68,16 +80,26 @@ button{cursor:pointer}
   border-radius:20px;
   padding:20px 14px;
   height:max-content;
-  position:sticky;top:15px;
+  position:sticky;
+  top:15px;
 }
 .side-label{
-  font-size:10px;color:#777;letter-spacing:2px;
+  font-size:10px;
+  color:#777;
+  letter-spacing:2px;
   padding:8px 12px 14px;
 }
 .side-btn{
-  width:100%;border:0;background:transparent;color:#aaa;
-  text-align:left;padding:13px 14px;border-radius:11px;
-  margin-bottom:5px;font-size:12px;font-weight:600;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#aaa;
+  text-align:left;
+  padding:13px 14px;
+  border-radius:11px;
+  margin-bottom:5px;
+  font-size:12px;
+  font-weight:600;
   transition:.2s;
 }
 .side-btn:hover,.side-btn.active{
@@ -85,52 +107,105 @@ button{cursor:pointer}
   color:var(--gold);
 }
 .side-btn.active{border-left:3px solid var(--orange)}
+
 .main{min-width:0}
 .page-heading{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;margin-bottom:22px;flex-wrap:wrap;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:22px;
+  flex-wrap:wrap;
 }
 .page-heading h1{
-  font-family:Orbitron,sans-serif;font-size:23px;
+  font-family:Orbitron,sans-serif;
+  font-size:23px;
 }
-.page-heading p{font-size:11px;color:var(--muted);margin-top:7px}
+.page-heading p{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:7px;
+}
 .btn{
   border:1px solid rgba(255,150,30,.3);
   background:linear-gradient(120deg,#ff6500,#ff9d22);
-  color:#111;font-weight:800;font-size:11px;
-  padding:11px 17px;border-radius:10px;
+  color:#111;
+  font-weight:800;
+  font-size:11px;
+  padding:11px 17px;
+  border-radius:10px;
 }
-.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn.secondary{
-  background:#202020;color:#ddd;border-color:var(--border);
+  background:#202020;
+  color:#ddd;
+  border-color:var(--border);
 }
+
+.connection{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:10px;
+  color:#aaa;
+  margin-top:9px;
+}
+.connection-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#888;
+}
+.connection-dot.online{
+  background:var(--green);
+  box-shadow:0 0 8px var(--green);
+}
+.connection-dot.offline{background:var(--red)}
+
 .stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:13px;margin-bottom:25px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin-bottom:25px;
 }
 .stat{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;padding:19px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:19px;
 }
-.stat small{color:#999;font-size:10px;letter-spacing:1px}
+.stat small{
+  color:#999;
+  font-size:10px;
+  letter-spacing:1px;
+}
 .stat h2{
-  font-family:Orbitron,sans-serif;font-size:26px;margin-top:12px;
+  font-family:Orbitron,sans-serif;
+  font-size:26px;
+  margin-top:12px;
 }
 .stat.total h2{color:var(--gold)}
 .stat.pending h2{color:#ffb347}
 .stat.approved h2{color:var(--green)}
 .stat.rejected h2{color:var(--red)}
+
 .section-title{
-  font-family:Orbitron,sans-serif;font-size:15px;
+  font-family:Orbitron,sans-serif;
+  font-size:15px;
   margin:27px 0 14px;
 }
 .squads{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
 }
 .squad-card{
   background:linear-gradient(145deg,#1d1d1d,#111);
-  border:1px solid var(--border);border-radius:15px;
-  padding:17px 12px;text-align:center;transition:.2s;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px 12px;
+  text-align:center;
+  transition:.2s;
+  cursor:pointer;
 }
 .squad-card:hover,.squad-card.active{
   border-color:var(--orange);
@@ -138,100 +213,224 @@ button{cursor:pointer}
   transform:translateY(-2px);
 }
 .squad-card h3{
-  font-family:Orbitron,sans-serif;font-size:11px;
+  font-family:Orbitron,sans-serif;
+  font-size:11px;
   line-height:1.6;
 }
-.squad-card p{font-size:10px;color:#999;margin-top:7px}
-.squad-card .number{
-  color:var(--gold);font-size:20px;font-weight:800;margin-top:12px;
+.squad-card p{
+  font-size:10px;
+  color:#999;
+  margin-top:7px;
 }
+.squad-card .number{
+  color:var(--gold);
+  font-size:20px;
+  font-weight:800;
+  margin-top:12px;
+}
+
 .list-panel,.details-panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:18px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px;
+  min-width:0;
 }
 .list-header{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;flex-wrap:wrap;margin-bottom:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
 }
-.list-header h2{font-family:Orbitron,sans-serif;font-size:14px}
-.list-header span{font-size:11px;color:#999}
+.list-header h2{
+  font-family:Orbitron,sans-serif;
+  font-size:14px;
+}
+.list-header span{
+  font-size:11px;
+  color:#999;
+}
 .search{
-  width:100%;background:#0d0d0d;border:1px solid var(--border);
-  padding:13px 14px;border-radius:10px;color:white;
-  outline:none;margin-bottom:13px;font-size:12px;
+  width:100%;
+  background:#0d0d0d;
+  border:1px solid var(--border);
+  padding:13px 14px;
+  border-radius:10px;
+  color:white;
+  outline:none;
+  margin-bottom:13px;
+  font-size:12px;
 }
 .search:focus{border-color:var(--orange)}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
-.filter{
-  background:#222;color:#aaa;border:1px solid var(--border);
-  padding:8px 13px;border-radius:20px;font-size:10px;
+.filters{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
 }
-.filter.active{background:rgba(255,101,0,.16);color:var(--gold);border-color:var(--orange)}
+.filter{
+  background:#222;
+  color:#aaa;
+  border:1px solid var(--border);
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:10px;
+}
+.filter.active{
+  background:rgba(255,101,0,.16);
+  color:var(--gold);
+  border-color:var(--orange);
+}
 .content-grid{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);
-  gap:15px;align-items:start;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);
+  gap:15px;
+  align-items:start;
 }
 .applicant{
-  background:#101010;border:1px solid var(--border);
-  padding:14px;border-radius:12px;margin-bottom:9px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;cursor:pointer;transition:.2s;
+  background:#101010;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:9px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  cursor:pointer;
+  transition:.2s;
 }
 .applicant:hover,.applicant.selected{border-color:var(--orange)}
-.applicant h3{font-size:12px}
-.applicant p{font-size:10px;color:#999;margin-top:5px}
-.status{
-  font-size:9px;font-weight:800;padding:6px 9px;
-  border-radius:20px;white-space:nowrap;
+.applicant h3{
+  font-size:12px;
+  overflow-wrap:anywhere;
 }
-.status.Pending{background:rgba(255,179,71,.13);color:#ffb347}
-.status.Approved{background:rgba(37,211,102,.12);color:#25d366}
-.status.Rejected{background:rgba(255,69,69,.12);color:#ff5555}
+.applicant p{
+  font-size:10px;
+  color:#999;
+  margin-top:5px;
+}
+.status{
+  font-size:9px;
+  font-weight:800;
+  padding:6px 9px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+.status.Pending{
+  background:rgba(255,179,71,.13);
+  color:#ffb347;
+}
+.status.Approved{
+  background:rgba(37,211,102,.12);
+  color:#25d366;
+}
+.status.Rejected{
+  background:rgba(255,69,69,.12);
+  color:#ff5555;
+}
 .empty{
-  text-align:center;color:#777;font-size:12px;
+  text-align:center;
+  color:#777;
+  font-size:12px;
   padding:35px 10px;
+  line-height:1.8;
 }
 .detail-title{
-  font-family:Orbitron,sans-serif;font-size:13px;
+  font-family:Orbitron,sans-serif;
+  font-size:13px;
   margin-bottom:17px;
 }
 .detail-row{
-  padding:11px 0;border-bottom:1px solid var(--border);
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
 }
-.detail-row small{display:block;color:#888;font-size:9px;margin-bottom:5px}
-.detail-row strong{font-size:12px;overflow-wrap:anywhere}
+.detail-row small{
+  display:block;
+  color:#888;
+  font-size:9px;
+  margin-bottom:5px;
+}
+.detail-row strong{
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
 .screenshot{
-  width:100%;border-radius:10px;margin-top:13px;
-  border:1px solid var(--border);cursor:pointer;
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+  background:#080808;
+  border-radius:10px;
+  margin-top:13px;
+  border:1px solid var(--border);
+  cursor:pointer;
 }
-.actions{display:flex;gap:8px;margin-top:17px}
+.actions{
+  display:flex;
+  gap:8px;
+  margin-top:17px;
+}
 .actions button{flex:1}
-.approve{background:#153b27;color:#51e28b;border:1px solid #246b43}
-.reject{background:#3c1919;color:#ff6666;border:1px solid #733030}
+.approve{
+  background:#153b27;
+  color:#51e28b;
+  border:1px solid #246b43;
+}
+.reject{
+  background:#3c1919;
+  color:#ff6666;
+  border:1px solid #733030;
+}
 .actions button{
-  border-radius:9px;padding:11px 5px;font-size:10px;font-weight:800;
+  border-radius:9px;
+  padding:11px 5px;
+  font-size:10px;
+  font-weight:800;
 }
 .message{
-  font-size:11px;color:#aaa;margin:10px 0;
+  font-size:11px;
+  color:#aaa;
+  margin:10px 0;
   min-height:15px;
+  line-height:1.6;
 }
-.loading{opacity:.6;pointer-events:none}
-.footer{text-align:center;color:#555;font-size:10px;margin-top:30px}
+.footer{
+  text-align:center;
+  color:#555;
+  font-size:10px;
+  margin-top:30px;
+}
+
 @media(max-width:1000px){
   .squads{grid-template-columns:repeat(3,1fr)}
   .content-grid{grid-template-columns:1fr}
 }
 @media(max-width:650px){
   .layout{grid-template-columns:1fr}
-  .sidebar{position:static;display:flex;gap:5px;overflow-x:auto;padding:10px}
+  .sidebar{
+    position:static;
+    display:flex;
+    gap:5px;
+    overflow-x:auto;
+    padding:10px;
+  }
   .side-label{display:none}
-  .side-btn{white-space:nowrap;width:auto;margin:0;padding:11px}
+  .side-btn{
+    white-space:nowrap;
+    width:auto;
+    margin:0;
+    padding:11px;
+  }
   .stats{grid-template-columns:repeat(2,1fr)}
   .squads{grid-template-columns:repeat(2,1fr)}
   .navbar{padding:0 15px}
   .brand{font-size:13px}
   .nav-right{font-size:8px}
   .page-heading h1{font-size:19px}
+  .stat{padding:14px}
+  .stat h2{font-size:22px}
 }
 </style>
 </head>
@@ -260,6 +459,10 @@ button{cursor:pointer}
       <div>
         <h1 id="pageTitle">DASHBOARD</h1>
         <p>Manage your VEXORA DYNASTY squad applications.</p>
+        <div class="connection">
+          <span class="connection-dot" id="connectionDot"></span>
+          <span id="connectionText">CONNECTING TO GOOGLE SHEETS...</span>
+        </div>
       </div>
       <button class="btn" id="refreshBtn" onclick="loadApplications()">↻ REFRESH</button>
     </div>
@@ -288,14 +491,14 @@ button{cursor:pointer}
         <input class="search" id="searchInput" placeholder="Search IGN or ReiLM ID..." oninput="renderApplicants()">
 
         <div class="filters">
-          <button class="filter active" data-filter="All" onclick="setFilter('All',this)">All</button>
-          <button class="filter" data-filter="Pending" onclick="setFilter('Pending',this)">Pending</button>
-          <button class="filter" data-filter="Approved" onclick="setFilter('Approved',this)">Approved</button>
-          <button class="filter" data-filter="Rejected" onclick="setFilter('Rejected',this)">Rejected</button>
+          <button class="filter active" data-filter="All" onclick="setFilter('All')">All</button>
+          <button class="filter" data-filter="Pending" onclick="setFilter('Pending')">Pending</button>
+          <button class="filter" data-filter="Approved" onclick="setFilter('Approved')">Approved</button>
+          <button class="filter" data-filter="Rejected" onclick="setFilter('Rejected')">Rejected</button>
         </div>
 
         <div id="applicantList">
-          <div class="empty">Loading applications...</div>
+          <div class="empty">Connecting to Google Sheets...</div>
         </div>
       </section>
 
@@ -331,12 +534,13 @@ let selectedFilter = "All";
 let selectedApplicant = null;
 let currentView = "dashboard";
 let isLoading = false;
+let isUpdating = false;
 
 /* ===================================
    HELPERS
 =================================== */
 
-function escapeHTML(value) {
+function escapeHTML(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;",
     "<":"&lt;",
@@ -346,101 +550,201 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function showMessage(message) {
+function showMessage(message){
   document.getElementById("message").textContent = message;
 }
 
-function formatDate(value) {
-  if (!value) return "Not available";
+function setConnection(online,message){
+  const dot = document.getElementById("connectionDot");
+  const text = document.getElementById("connectionText");
+
+  dot.className = "connection-dot " + (online ? "online" : "offline");
+  text.textContent = message;
+}
+
+function delay(ms){
+  return new Promise(resolve => setTimeout(resolve,ms));
+}
+
+function normalizeStatus(value){
+  const status = String(value || "Pending").trim().toLowerCase();
+
+  if(status === "approved") return "Approved";
+  if(status === "rejected") return "Rejected";
+
+  return "Pending";
+}
+
+function formatDate(value){
+  if(!value) return "Not available";
+
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
+
+  if(Number.isNaN(date.getTime())) return String(value);
+
   return date.toLocaleString();
 }
 
-function jsonp(url) {
+/* ===================================
+   JSONP CONNECTION
+=================================== */
+
+function jsonp(url){
   return new Promise((resolve,reject) => {
-    const callbackName = "vxdCallback_" + Date.now() + "_" + Math.floor(Math.random()*10000);
+
+    const callbackName =
+      "vxdCallback_" + Date.now() + "_" +
+      Math.floor(Math.random()*100000);
+
     const script = document.createElement("script");
+
+    let finished = false;
+
     const timeout = setTimeout(() => {
-      cleanup();
-      reject(new Error("Connection timed out. Please refresh."));
+      finish();
+      reject(new Error("Connection timed out. Check Apps Script deployment."));
     },15000);
 
-    function cleanup() {
+    function finish(){
+      if(finished) return;
+
+      finished = true;
       clearTimeout(timeout);
-      delete window[callbackName];
+
+      try{
+        delete window[callbackName];
+      }catch(e){
+        window[callbackName] = undefined;
+      }
+
       script.remove();
     }
 
     window[callbackName] = data => {
-      cleanup();
+      finish();
       resolve(data);
     };
 
     script.onerror = () => {
-      cleanup();
+      finish();
       reject(new Error("Could not connect to Google Sheets."));
     };
 
-    script.src = url + (url.includes("?") ? "&" : "?") +
-      "callback=" + callbackName + "&_=" + Date.now();
+    script.src =
+      url +
+      (url.includes("?") ? "&" : "?") +
+      "callback=" + callbackName +
+      "&_=" + Date.now();
 
     document.body.appendChild(script);
   });
 }
 
 /* ===================================
-   LOAD APPLICATIONS FROM GOOGLE SHEETS
+   NORMALIZE GOOGLE SHEETS DATA
 =================================== */
 
-async function loadApplications() {
-  if (isLoading) return;
+function normalizeApplications(data){
+
+  if(!data){
+    throw new Error("Empty response from Apps Script.");
+  }
+
+  if(data.success === false){
+    throw new Error(data.message || "Apps Script returned an error.");
+  }
+
+  const rows = Array.isArray(data)
+    ? data
+    : (data.applications || data.data || []);
+
+  if(!Array.isArray(rows)){
+    throw new Error("Invalid application data returned by Apps Script.");
+  }
+
+  return rows.map(item => ({
+    id:String(item.id ?? item.ApplicationID ?? ""),
+    ign:String(item.ign ?? item.IGN ?? ""),
+    gameId:String(item.gameId ?? item.ReiLM_ID ?? ""),
+    rank:String(item.rank ?? item.Rank ?? ""),
+    squad:String(item.squad ?? item.Squad ?? ""),
+    screenshot:String(item.screenshot ?? item.Screenshot ?? ""),
+    status:normalizeStatus(item.status ?? item.Status),
+    date:item.date ?? item.DateApplied ?? ""
+  })).filter(item => item.id);
+}
+
+/* ===================================
+   FETCH APPLICATIONS
+=================================== */
+
+async function fetchApplications(){
+  const data = await jsonp(API_URL + "?action=list");
+  return normalizeApplications(data);
+}
+
+/* ===================================
+   LOAD APPLICATIONS
+=================================== */
+
+async function loadApplications(){
+
+  if(isLoading || isUpdating) return;
 
   isLoading = true;
-  document.getElementById("refreshBtn").disabled = true;
+
+  const refreshButton = document.getElementById("refreshBtn");
+
+  refreshButton.disabled = true;
+  refreshButton.textContent = "LOADING...";
+
   document.getElementById("applicantList").innerHTML =
     '<div class="empty">Loading applications...</div>';
 
-  try {
-    const data = await jsonp(API_URL + "?action=list");
+  try{
 
-    if (!data || data.success === false) {
-      throw new Error(data?.message || "Unable to load applications.");
-    }
+    const newApplications = await fetchApplications();
 
-    const rows = Array.isArray(data) ? data : (data.applications || data.data || []);
-
-    applications = rows.map(item => ({
-      id: String(item.id ?? item.ApplicationID ?? ""),
-      ign: item.ign ?? item.IGN ?? "",
-      gameId: String(item.gameId ?? item.ReiLM_ID ?? ""),
-      rank: item.rank ?? item.Rank ?? "",
-      squad: item.squad ?? item.Squad ?? "",
-      screenshot: item.screenshot ?? item.Screenshot ?? "",
-      status: item.status ?? item.Status ?? "Pending",
-      date: item.date ?? item.DateApplied ?? ""
-    }));
+    applications = newApplications;
 
     updateStats();
     renderSquads();
     renderApplicants();
 
-    if (selectedApplicant) {
-      const updated = applications.find(a => a.id === selectedApplicant);
-      if (updated) viewApplicant(updated.id);
-      else resetSelection();
+    if(selectedApplicant){
+      const selected = applications.find(
+        app => app.id === selectedApplicant
+      );
+
+      if(selected){
+        viewApplicant(selected.id);
+      }else{
+        resetSelection();
+      }
     }
 
-    showMessage("Applications successfully refreshed.");
-  } catch (error) {
-    console.error(error);
+    setConnection(true,"CONNECTED TO GOOGLE SHEETS");
+    showMessage("Applications successfully loaded.");
+
+  }catch(error){
+
+    console.error("Loading error:",error);
+
+    setConnection(false,"GOOGLE SHEETS CONNECTION FAILED");
+
     document.getElementById("applicantList").innerHTML =
       '<div class="empty">Unable to load applications.<br>' +
-      escapeHTML(error.message) + '</div>';
-    showMessage("Connection error. Check your Apps Script deployment.");
-  } finally {
+      escapeHTML(error.message) +
+      '</div>';
+
+    showMessage("Connection error: " + error.message);
+
+  }finally{
+
     isLoading = false;
-    document.getElementById("refreshBtn").disabled = false;
+    refreshButton.disabled = false;
+    refreshButton.textContent = "↻ REFRESH";
+
   }
 }
 
@@ -448,12 +752,17 @@ async function loadApplications() {
    DASHBOARD STATISTICS
 =================================== */
 
-function updateStats() {
-  document.getElementById("totalCount").textContent = applications.length;
+function updateStats(){
+
+  document.getElementById("totalCount").textContent =
+    applications.length;
+
   document.getElementById("pendingCount").textContent =
     applications.filter(a => a.status === "Pending").length;
+
   document.getElementById("approvedCount").textContent =
     applications.filter(a => a.status === "Approved").length;
+
   document.getElementById("rejectedCount").textContent =
     applications.filter(a => a.status === "Rejected").length;
 }
@@ -462,31 +771,42 @@ function updateStats() {
    SQUAD CARDS
 =================================== */
 
-function renderSquads() {
+function renderSquads(){
+
   const container = document.getElementById("squadContainer");
 
   container.innerHTML = squadNames.map(squad => {
-    const count = applications.filter(a => a.squad === squad).length;
+
+    const count = applications.filter(
+      app => app.squad.trim().toLowerCase() === squad.toLowerCase()
+    ).length;
 
     return `
       <div class="squad-card ${selectedSquad === squad ? "active" : ""}"
            onclick="selectSquad('${squad}')">
+
         <h3>${escapeHTML(squad)}</h3>
         <p>APPLICATIONS</p>
         <div class="number">${count}</div>
+
       </div>
     `;
+
   }).join("");
 }
 
-function selectSquad(squad) {
+function selectSquad(squad){
+
   selectedSquad = squad;
   currentView = "squad";
   selectedFilter = "All";
+  selectedApplicant = null;
+
   document.getElementById("pageTitle").textContent = squad;
   document.getElementById("dashboardContent").style.display = "none";
   document.getElementById("listTitle").textContent = squad + " APPLICATIONS";
   document.getElementById("searchInput").value = "";
+
   updateFilterButtons();
   renderSquads();
   renderApplicants();
@@ -494,55 +814,89 @@ function selectSquad(squad) {
 }
 
 /* ===================================
-   APPLICATION LIST
+   FILTERS
 =================================== */
 
-function setFilter(filter, button) {
+function setFilter(filter){
+
   selectedFilter = filter;
+
   updateFilterButtons();
   renderApplicants();
 }
 
-function updateFilterButtons() {
+function updateFilterButtons(){
+
   document.querySelectorAll(".filter").forEach(button => {
-    button.classList.toggle("active", button.dataset.filter === selectedFilter);
+    button.classList.toggle(
+      "active",
+      button.dataset.filter === selectedFilter
+    );
   });
 }
 
-function renderApplicants() {
+/* ===================================
+   APPLICATION LIST
+=================================== */
+
+function renderApplicants(){
+
   const container = document.getElementById("applicantList");
-  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  const search = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
 
   let filtered = applications.filter(app => {
-    const matchesSquad = selectedSquad === "ALL" || app.squad === selectedSquad;
-    const matchesStatus = selectedFilter === "All" || app.status === selectedFilter;
+
+    const matchesSquad =
+      selectedSquad === "ALL" ||
+      app.squad.trim().toLowerCase() === selectedSquad.toLowerCase();
+
+    const matchesStatus =
+      selectedFilter === "All" ||
+      app.status === selectedFilter;
+
     const matchesSearch =
-      String(app.ign).toLowerCase().includes(search) ||
-      String(app.gameId).toLowerCase().includes(search);
+      app.ign.toLowerCase().includes(search) ||
+      app.gameId.toLowerCase().includes(search);
 
     return matchesSquad && matchesStatus && matchesSearch;
+
   });
 
-  filtered.sort((a,b) => new Date(b.date) - new Date(a.date));
+  filtered.sort((a,b) => {
+    return new Date(b.date || 0) - new Date(a.date || 0);
+  });
 
   document.getElementById("listCount").textContent =
-    filtered.length + (filtered.length === 1 ? " applicant" : " applicants");
+    filtered.length +
+    (filtered.length === 1 ? " applicant" : " applicants");
 
-  if (!filtered.length) {
-    container.innerHTML = '<div class="empty">No applications found.</div>';
+  if(!filtered.length){
+
+    container.innerHTML =
+      '<div class="empty">No applications found.</div>';
+
     return;
   }
 
   container.innerHTML = filtered.map(app => `
+
     <div class="applicant ${selectedApplicant === app.id ? "selected" : ""}"
          onclick="viewApplicant('${escapeHTML(app.id)}')">
+
       <div>
         <h3>${escapeHTML(app.ign || "Unknown Player")}</h3>
         <p>${escapeHTML(app.squad)} • ${escapeHTML(app.rank)}</p>
         <p>ID: ${escapeHTML(app.gameId)}</p>
       </div>
-      <span class="status ${escapeHTML(app.status)}">${escapeHTML(app.status)}</span>
+
+      <span class="status ${app.status}">
+        ${app.status}
+      </span>
+
     </div>
+
   `).join("");
 }
 
@@ -550,21 +904,40 @@ function renderApplicants() {
    APPLICANT DETAILS
 =================================== */
 
-function viewApplicant(id) {
+function viewApplicant(id){
+
   const app = applications.find(a => a.id === String(id));
-  if (!app) return;
+
+  if(!app) return;
 
   selectedApplicant = app.id;
+
   renderApplicants();
 
   const screenshot = app.screenshot
-    ? `<a href="${escapeHTML(app.screenshot)}" target="_blank" rel="noopener">
-         <img class="screenshot" src="${escapeHTML(app.screenshot)}" alt="Player screenshot">
-       </a>`
+    ? `
+      <a href="${escapeHTML(app.screenshot)}"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <img class="screenshot"
+             src="${escapeHTML(app.screenshot)}"
+             alt="Player account screenshot"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+
+      </a>
+      <p class="message" style="display:none">Screenshot could not be loaded.</p>
+    `
     : '<p class="message">No screenshot uploaded.</p>';
 
   document.getElementById("details").innerHTML = `
+
     <h2 class="detail-title">APPLICANT DETAILS</h2>
+
+    <div class="detail-row">
+      <small>APPLICATION ID</small>
+      <strong>${escapeHTML(app.id)}</strong>
+    </div>
 
     <div class="detail-row">
       <small>IN-GAME NAME</small>
@@ -588,7 +961,7 @@ function viewApplicant(id) {
 
     <div class="detail-row">
       <small>APPLICATION STATUS</small>
-      <span class="status ${escapeHTML(app.status)}">${escapeHTML(app.status)}</span>
+      <span class="status ${app.status}">${app.status}</span>
     </div>
 
     <div class="detail-row">
@@ -602,10 +975,19 @@ function viewApplicant(id) {
     </div>
 
     <div class="actions">
-      <button class="approve" onclick="changeStatus('${escapeHTML(app.id)}','Approved')"
-        ${app.status === "Approved" ? "disabled" : ""}>✓ APPROVE</button>
-      <button class="reject" onclick="changeStatus('${escapeHTML(app.id)}','Rejected')"
-        ${app.status === "Rejected" ? "disabled" : ""}>✕ REJECT</button>
+
+      <button class="approve"
+        onclick="changeStatus('${escapeHTML(app.id)}','Approved')"
+        ${app.status === "Approved" ? "disabled" : ""}>
+        ✓ APPROVE
+      </button>
+
+      <button class="reject"
+        onclick="changeStatus('${escapeHTML(app.id)}','Rejected')"
+        ${app.status === "Rejected" ? "disabled" : ""}>
+        ✕ REJECT
+      </button>
+
     </div>
   `;
 }
@@ -614,24 +996,43 @@ function viewApplicant(id) {
    UPDATE STATUS IN GOOGLE SHEETS
 =================================== */
 
-async function changeStatus(id, status) {
+async function changeStatus(id,status){
+
   const app = applications.find(a => a.id === String(id));
-  if (!app) return;
 
-  if (!confirm(`Are you sure you want to mark ${app.ign} as ${status}?`)) return;
+  if(!app || isUpdating) return;
 
-  showMessage("Updating application status...");
+  if(status !== "Approved" && status !== "Rejected") return;
 
-  try {
+  if(!confirm(
+    `Are you sure you want to mark ${app.ign} as ${status}?`
+  )){
+    return;
+  }
+
+  isUpdating = true;
+
+  showMessage("Sending status update to Google Sheets...");
+
+  document.querySelectorAll(".actions button").forEach(button => {
+    button.disabled = true;
+  });
+
+  try{
+
     /*
-      Apps Script POST accepts JSON.
-      text/plain avoids a browser CORS preflight.
-      no-cors response is opaque, so we verify by reloading the sheet.
+      The Apps Script endpoint accepts JSON through POST.
+      text/plain prevents a browser CORS preflight.
+      no-cors means the response cannot be read directly.
+      We verify the result by reading the Sheet again.
     */
-    await fetch(API_URL, {
+
+    await fetch(API_URL,{
       method:"POST",
       mode:"no-cors",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
       body:JSON.stringify({
         action:"update",
         id:String(id),
@@ -639,20 +1040,93 @@ async function changeStatus(id, status) {
       })
     });
 
-    showMessage("Update sent. Checking Google Sheets...");
-    await new Promise(resolve => setTimeout(resolve,1800));
-    await loadApplications();
+    showMessage("Update sent. Verifying Google Sheets...");
 
-    const updated = applications.find(a => a.id === String(id));
+    let verified = false;
+    let latestApplications = [];
 
-    if (updated && updated.status === status) {
-      showMessage("Application status updated successfully!");
-    } else {
-      showMessage("Could not verify the update. Check Apps Script and refresh.");
+    for(let attempt = 1; attempt <= 6; attempt++){
+
+      await delay(1500);
+
+      latestApplications = await fetchApplications();
+
+      const updated = latestApplications.find(
+        item => item.id === String(id)
+      );
+
+      if(updated && updated.status === status){
+        verified = true;
+        break;
+      }
     }
-  } catch (error) {
-    console.error(error);
-    showMessage("Status update failed. Please try again.");
+
+    applications = latestApplications;
+
+    updateStats();
+    renderSquads();
+    renderApplicants();
+
+    const updatedApp = applications.find(
+      item => item.id === String(id)
+    );
+
+    if(updatedApp){
+
+      if(selectedApplicant === String(id)){
+        viewApplicant(id);
+      }
+
+    }else{
+
+      resetSelection();
+
+    }
+
+    if(verified){
+
+      setConnection(true,"CONNECTED TO GOOGLE SHEETS");
+
+      showMessage(
+        "SUCCESS! " + app.ign +
+        " has been marked as " + status + "."
+      );
+
+    }else{
+
+      showMessage(
+        "Update was sent, but the new status could not be verified. " +
+        "Please check the Google Sheet."
+      );
+
+    }
+
+  }catch(error){
+
+    console.error("Status update error:",error);
+
+    showMessage(
+      "Status update error: " + error.message
+    );
+
+  }finally{
+
+    isUpdating = false;
+
+    document.querySelectorAll(".actions button").forEach(button => {
+      button.disabled = false;
+    });
+
+    if(selectedApplicant){
+
+      const current = applications.find(
+        a => a.id === selectedApplicant
+      );
+
+      if(current) viewApplicant(current.id);
+
+    }
+
   }
 }
 
@@ -660,27 +1134,36 @@ async function changeStatus(id, status) {
    NAVIGATION
 =================================== */
 
-function setActiveNav(id) {
+function setActiveNav(id){
+
   document.querySelectorAll(".side-btn").forEach(button => {
     button.classList.remove("active");
   });
+
   document.getElementById(id).classList.add("active");
 }
 
-function resetSelection() {
+function resetSelection(){
+
   selectedApplicant = null;
+
   document.getElementById("details").innerHTML =
     '<div class="empty">Select an applicant to view their information.</div>';
+
+  renderApplicants();
 }
 
-function goDashboard() {
+function goDashboard(){
+
   currentView = "dashboard";
   selectedSquad = "ALL";
   selectedFilter = "All";
+
   document.getElementById("pageTitle").textContent = "DASHBOARD";
   document.getElementById("dashboardContent").style.display = "block";
   document.getElementById("listTitle").textContent = "ALL APPLICATIONS";
   document.getElementById("searchInput").value = "";
+
   setActiveNav("navDashboard");
   updateFilterButtons();
   renderSquads();
@@ -688,14 +1171,17 @@ function goDashboard() {
   resetSelection();
 }
 
-function goApplications() {
+function goApplications(){
+
   currentView = "applications";
   selectedSquad = "ALL";
   selectedFilter = "All";
+
   document.getElementById("pageTitle").textContent = "APPLICATIONS";
   document.getElementById("dashboardContent").style.display = "block";
   document.getElementById("listTitle").textContent = "ALL APPLICATIONS";
   document.getElementById("searchInput").value = "";
+
   setActiveNav("navApplications");
   updateFilterButtons();
   renderSquads();
@@ -703,28 +1189,34 @@ function goApplications() {
   resetSelection();
 }
 
-function showAllApproved() {
+function showAllApproved(){
+
   selectedSquad = "ALL";
   selectedFilter = "Approved";
   currentView = "approved";
+
   document.getElementById("pageTitle").textContent = "APPROVED PLAYERS";
   document.getElementById("dashboardContent").style.display = "none";
   document.getElementById("listTitle").textContent = "APPROVED APPLICATIONS";
   document.getElementById("searchInput").value = "";
+
   setActiveNav("navApproved");
   updateFilterButtons();
   renderApplicants();
   resetSelection();
 }
 
-function showAllRejected() {
+function showAllRejected(){
+
   selectedSquad = "ALL";
   selectedFilter = "Rejected";
   currentView = "rejected";
+
   document.getElementById("pageTitle").textContent = "REJECTED APPLICATIONS";
   document.getElementById("dashboardContent").style.display = "none";
   document.getElementById("listTitle").textContent = "REJECTED APPLICATIONS";
   document.getElementById("searchInput").value = "";
+
   setActiveNav("navRejected");
   updateFilterButtons();
   renderApplicants();
@@ -732,10 +1224,25 @@ function showAllRejected() {
 }
 
 /* ===================================
-   START
+   INITIALIZE ADMIN PANEL
 =================================== */
 
-loadApplications();
+document.addEventListener("DOMContentLoaded",function(){
+
+  loadApplications();
+
+});
+
+/* Auto refresh every 30 seconds */
+
+setInterval(function(){
+
+  if(!isLoading && !isUpdating && document.visibilityState === "visible"){
+    loadApplications();
+  }
+
+},30000);
+
 </script>
 </body>
 </html>
