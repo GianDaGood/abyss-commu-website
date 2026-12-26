@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,51 +10,27 @@
 
 <style>
 :root{
---orange:#ff7800;
---gold:#ffb347;
---site-bg:#080808;
---site-text:#fff;
---heading-font:'Orbitron',sans-serif;
---body-font:'Poppins',sans-serif;
---heading-size:clamp(14px,3vw,22px);
---button-radius:40px;
---animation-speed:.65s;
---overlay-opacity:.90;
+--orange:#ff7800;--gold:#ffb347;--site-bg:#080808;--site-text:#fff;
+--heading-font:'Orbitron',sans-serif;--body-font:'Poppins',sans-serif;
+--heading-size:clamp(14px,3vw,22px);--button-radius:40px;
+--animation-speed:.65s;--overlay-opacity:.90;
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 body{
 font-family:var(--body-font);
-background:
-linear-gradient(to bottom,rgba(0,0,0,.96),rgba(0,0,0,var(--overlay-opacity)) 45%,rgba(0,0,0,.78) 75%,rgba(0,0,0,.88)),
-url("abyss-home-bg.jpeg");
-background-size:cover,cover;
-background-position:center top,center top;
-background-repeat:no-repeat;
-background-attachment:fixed;
-background-color:var(--site-bg);
-color:var(--site-text);
+background:linear-gradient(to bottom,rgba(0,0,0,.96),rgba(0,0,0,var(--overlay-opacity)) 45%,rgba(0,0,0,.78) 75%,rgba(0,0,0,.88)),url("abyss-home-bg.jpeg");
+background-size:cover,cover;background-position:center top,center top;
+background-repeat:no-repeat;background-attachment:fixed;
+background-color:var(--site-bg);color:var(--site-text);
 }
-
-/* AMBIENT GLOW */
 #ambientGlow{
 position:fixed;inset:-30%;z-index:0;pointer-events:none;
-background:
-radial-gradient(ellipse at 20% 30%,rgba(255,90,0,.13),transparent 35%),
-radial-gradient(ellipse at 80% 65%,rgba(255,160,0,.10),transparent 35%);
+background:radial-gradient(ellipse at 20% 30%,rgba(255,90,0,.13),transparent 35%),radial-gradient(ellipse at 80% 65%,rgba(255,160,0,.10),transparent 35%);
 animation:ambientMove 13s ease-in-out infinite alternate;
 }
-@keyframes ambientMove{
-0%{transform:translate(-4%,-2%) scale(1)}
-100%{transform:translate(5%,4%) scale(1.12)}
-}
-
-/* PARTICLES */
-#particleLayer{
-position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none;
-}
+@keyframes ambientMove{0%{transform:translate(-4%,-2%) scale(1)}100%{transform:translate(5%,4%) scale(1.12)}}
+#particleLayer{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}
 .particle{
 position:absolute;bottom:-15px;width:3px;height:3px;border-radius:50%;
 background:#ff8a24;box-shadow:0 0 9px 2px rgba(255,110,0,.55);
@@ -61,19 +38,16 @@ opacity:0;animation:floatParticle linear infinite;
 }
 @keyframes floatParticle{
 0%{transform:translate3d(0,0,0) scale(.5);opacity:0}
-15%{opacity:.8}
-80%{opacity:.55}
+15%{opacity:.8}80%{opacity:.55}
 100%{transform:translate3d(35px,-110vh,0) scale(1.4);opacity:0}
 }
-
 #website{position:relative;z-index:2;min-height:100vh;overflow:hidden}
 
 /* NAVBAR */
 .navbar{
-position:sticky;top:8px;z-index:1000;
-width:calc(100% - 35px);max-width:1250px;min-height:74px;
-margin:15px auto;padding:8px 20px;border-radius:50px;
-background:linear-gradient(100deg,#ff4b00 0%,var(--orange) 48%,#ffb000 100%);
+position:sticky;top:8px;z-index:1000;width:calc(100% - 35px);
+max-width:1250px;min-height:74px;margin:15px auto;padding:8px 20px;
+border-radius:50px;background:linear-gradient(100deg,#ff4b00 0%,var(--orange) 48%,#ffb000 100%);
 display:flex;justify-content:space-between;align-items:center;
 box-shadow:0 5px 25px rgba(255,100,0,.18);
 }
@@ -89,8 +63,6 @@ padding:5px;animation:logoGlow 2.8s ease-in-out infinite;flex-shrink:0;
 .brand-text{display:flex;flex-direction:column;line-height:1.1}
 .brand-text strong{font-family:var(--heading-font);font-size:19px;font-weight:900;letter-spacing:.5px}
 .brand-text small{font-size:8px;font-weight:800;letter-spacing:.5px}
-
-/* DESKTOP NAV */
 .nav-links{position:relative;display:flex;align-items:center;gap:3px}
 .nav-indicator{
 position:absolute;top:0;left:0;height:100%;width:0;border-radius:25px;
@@ -99,10 +71,9 @@ pointer-events:none;opacity:0;
 transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),opacity .25s ease;
 }
 .nav-links button{
-position:relative;z-index:2;padding:9px;
-background:transparent;border:1px solid transparent;border-radius:25px;
-color:white;font-size:10px;font-weight:800;font-family:inherit;
-cursor:pointer;white-space:nowrap;
+position:relative;z-index:2;padding:9px;background:transparent;
+border:1px solid transparent;border-radius:25px;color:white;
+font-size:10px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;
 transition:color .3s,text-shadow .3s,transform .3s,box-shadow .3s,border-color .3s;
 }
 .nav-links button::before{
@@ -121,12 +92,7 @@ box-shadow:0 0 8px rgba(255,120,0,.5),0 0 17px rgba(255,120,0,.25);
 border-color:rgba(255,180,71,.45);
 }
 .nav-links button.active{color:white;text-shadow:0 0 9px white;animation:navPulse 2s ease-in-out infinite}
-@keyframes navPulse{
-0%,100%{text-shadow:0 0 2px rgba(255,255,255,.2)}
-50%{text-shadow:0 0 10px white}
-}
-
-/* MOBILE MENU BUTTON */
+@keyframes navPulse{0%,100%{text-shadow:0 0 2px rgba(255,255,255,.2)}50%{text-shadow:0 0 10px white}}
 .menu-btn{
 display:none;background:transparent;border:none;width:42px;height:42px;
 cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;
@@ -139,306 +105,122 @@ cursor:pointer;flex-direction:column;align-items:center;justify-content:center;g
 /* PAGES */
 .page{display:none;min-height:80vh;padding:65px 20px;background:transparent}
 .page.active{display:block;animation:pageReveal var(--animation-speed) cubic-bezier(.2,.7,.2,1) both}
-@keyframes pageReveal{
-from{opacity:0;transform:translateY(22px);filter:blur(7px)}
-to{opacity:1;transform:translateY(0);filter:blur(0)}
-}
+@keyframes pageReveal{from{opacity:0;transform:translateY(22px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .container{width:100%;max-width:1050px;margin:auto}
 
 /* HOME */
 #homePage{min-height:1150px;padding:25px 20px 0}
-.home-content{
-width:100%;max-width:850px;margin:auto;display:flex;flex-direction:column;
-align-items:center;text-align:center;
-}
-.home-logo{
-width:1000px;max-width:185%;height:300px;object-fit:contain;
-margin:0 auto 22px;filter:drop-shadow(0 0 22px rgba(255,100,0,.3));
-}
-.home-tagline{
-color:var(--orange);font-family:var(--heading-font);font-size:var(--heading-size);
-font-weight:900;letter-spacing:1px;margin-bottom:20px;line-height:1.5;
-}
-.home-description{
-max-width:750px;color:#eee;font-size:clamp(12px,2vw,17px);
-line-height:1.8;margin-bottom:18px;
-}
+.home-content{width:100%;max-width:850px;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.home-logo{width:1000px;max-width:185%;height:300px;object-fit:contain;margin:0 auto 22px;filter:drop-shadow(0 0 22px rgba(255,100,0,.3))}
+.home-tagline{color:var(--orange);font-family:var(--heading-font);font-size:var(--heading-size);font-weight:900;letter-spacing:1px;margin-bottom:20px;line-height:1.5}
+.home-description{max-width:750px;color:#eee;font-size:clamp(12px,2vw,17px);line-height:1.8;margin-bottom:18px}
 .home-description strong{color:white;font-weight:800}
-.home-slogan{
-color:var(--orange);font-family:var(--heading-font);
-font-size:clamp(15px,3vw,22px);font-weight:800;margin-top:35px;letter-spacing:1px;
-}
+.home-slogan{color:var(--orange);font-family:var(--heading-font);font-size:clamp(15px,3vw,22px);font-weight:800;margin-top:35px;letter-spacing:1px}
 .explore-area{margin-top:145px;margin-bottom:100px}
 .explore-btn{
-display:inline-block;min-width:250px;padding:13px 28px;background:white;
-color:#080808;border:none;border-radius:var(--button-radius);
-font-family:var(--body-font);font-size:15px;font-weight:800;
-letter-spacing:.5px;cursor:pointer;transition:.3s;
+display:inline-block;min-width:250px;padding:13px 28px;background:white;color:#080808;
+border:none;border-radius:var(--button-radius);font-family:var(--body-font);
+font-size:15px;font-weight:800;letter-spacing:.5px;cursor:pointer;transition:.3s;
 }
-.explore-btn:hover{
-background:var(--orange);color:white;transform:translateY(-4px);
-box-shadow:0 0 25px rgba(255,110,0,.5);
-}
+.explore-btn:hover{background:var(--orange);color:white;transform:translateY(-4px);box-shadow:0 0 25px rgba(255,110,0,.5)}
 
-/* SQUAD PAGE */
+/* SQUAD */
 .squad-page{min-height:850px;padding:75px 20px 90px}
 .squad-container{width:100%;max-width:850px;margin:auto;text-align:center}
-.squad-heading{
-font-family:var(--heading-font);font-size:clamp(23px,4vw,36px);
-line-height:1.35;font-weight:900;color:white;letter-spacing:1px;
-text-transform:uppercase;margin-bottom:12px;
-}
+.squad-heading{font-family:var(--heading-font);font-size:clamp(23px,4vw,36px);line-height:1.35;font-weight:900;color:white;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
 .squad-heading span{color:var(--orange)}
-.squad-intro{
-font-size:clamp(10px,1.5vw,13px);color:#ddd;margin-bottom:45px;line-height:1.7;
-}
-
-/* QUALIFICATIONS */
+.squad-intro{font-size:clamp(10px,1.5vw,13px);color:#ddd;margin-bottom:45px;line-height:1.7}
 .qualification-list{display:grid;gap:25px;text-align:left;margin-bottom:35px}
 .qualification-card{
 padding:32px 35px;background:rgba(15,12,9,.86);
-border:1px solid rgba(255,140,0,.35);border-radius:25px;
-backdrop-filter:blur(5px);transition:.3s;
+border:1px solid rgba(255,140,0,.35);border-radius:25px;backdrop-filter:blur(5px);transition:.3s;
 }
-.qualification-card:hover{
-border-color:#ffb347;transform:translateY(-3px);
-box-shadow:0 0 20px rgba(255,120,0,.15);
-}
-.qualification-number{
-font-family:var(--heading-font);font-size:15px;font-weight:900;
-color:#a95b12;margin-bottom:22px;
-}
-.qualification-card h3{
-font-family:var(--heading-font);font-size:clamp(16px,3vw,21px);
-color:var(--orange);margin-bottom:15px;
-}
+.qualification-card:hover{border-color:#ffb347;transform:translateY(-3px);box-shadow:0 0 20px rgba(255,120,0,.15)}
+.qualification-number{font-family:var(--heading-font);font-size:15px;font-weight:900;color:#a95b12;margin-bottom:22px}
+.qualification-card h3{font-family:var(--heading-font);font-size:clamp(16px,3vw,21px);color:var(--orange);margin-bottom:15px}
 .qualification-card p{color:#ccc;font-size:14px;line-height:1.9}
-
-/* MINIMUM REQUIREMENT */
-.minimum-card{
-margin:30px 0 65px;padding:35px 25px;
-background:rgba(20,13,5,.88);
-border:1px solid rgba(255,150,0,.4);border-radius:25px;
-text-align:center;backdrop-filter:blur(5px);
-}
-.minimum-label{
-font-family:var(--heading-font);font-size:15px;
-font-weight:900;color:#a96b18;margin-bottom:25px;
-}
-.minimum-card h2{
-font-family:var(--heading-font);font-size:clamp(18px,3vw,24px);
-color:var(--orange);margin-bottom:18px;
-}
+.minimum-card{margin:30px 0 65px;padding:35px 25px;background:rgba(20,13,5,.88);border:1px solid rgba(255,150,0,.4);border-radius:25px;text-align:center;backdrop-filter:blur(5px)}
+.minimum-label{font-family:var(--heading-font);font-size:15px;font-weight:900;color:#a96b18;margin-bottom:25px}
+.minimum-card h2{font-family:var(--heading-font);font-size:clamp(18px,3vw,24px);color:var(--orange);margin-bottom:18px}
 .minimum-card p{font-size:14px;line-height:1.9;color:#ccc}
 
 /* APPLICATION */
-.application-heading{
-font-family:var(--heading-font);font-size:clamp(22px,4vw,34px);
-font-weight:900;text-transform:uppercase;margin-bottom:15px;
-}
+.application-heading{font-family:var(--heading-font);font-size:clamp(22px,4vw,34px);font-weight:900;text-transform:uppercase;margin-bottom:15px}
 .application-heading span{color:var(--orange)}
 .application-subtitle{font-size:13px;color:#aaa;margin-bottom:55px}
-.application-form{
-width:100%;padding:38px;background:rgba(12,12,12,.92);
-border:1px solid rgba(255,140,0,.5);border-radius:30px;
-text-align:left;box-shadow:0 0 30px rgba(255,100,0,.08);
-}
+.application-form{width:100%;padding:38px;background:rgba(12,12,12,.92);border:1px solid rgba(255,140,0,.5);border-radius:30px;text-align:left;box-shadow:0 0 30px rgba(255,100,0,.08)}
 .form-group{margin-bottom:32px}
-.form-group label{
-display:block;font-family:var(--heading-font);font-size:15px;
-font-weight:800;color:#eee;margin-bottom:18px;
-}
-.form-group input,.form-group select{
-width:100%;min-height:75px;padding:18px 25px;
-background:#080808;border:2px solid rgba(255,140,0,.4);
-border-radius:20px;color:white;font-family:var(--body-font);
-font-size:16px;outline:none;transition:.3s;
-}
-.form-group input:focus,.form-group select:focus{
-border-color:var(--orange);box-shadow:0 0 15px rgba(255,120,0,.15);
-}
+.form-group label{display:block;font-family:var(--heading-font);font-size:15px;font-weight:800;color:#eee;margin-bottom:18px}
+.form-group input,.form-group select{width:100%;min-height:75px;padding:18px 25px;background:#080808;border:2px solid rgba(255,140,0,.4);border-radius:20px;color:white;font-family:var(--body-font);font-size:16px;outline:none;transition:.3s}
+.form-group input:focus,.form-group select:focus{border-color:var(--orange);box-shadow:0 0 15px rgba(255,120,0,.15)}
 .form-group input::placeholder{color:#999}
 .form-group select{appearance:auto;color:#eee}
 .form-group select option{background:#111;color:white}
-
-/* SCREENSHOT UPLOAD */
-.upload-box{
-padding:28px 25px;background:rgba(255,120,0,.045);
-border:2px dashed rgba(255,140,0,.6);border-radius:20px;
-}
-.upload-box input{
-width:100%;min-height:auto;padding:10px 0;border:0;
-background:transparent;border-radius:0;font-size:14px;
-}
+.upload-box{padding:28px 25px;background:rgba(255,120,0,.045);border:2px dashed rgba(255,140,0,.6);border-radius:20px}
+.upload-box input{width:100%;min-height:auto;padding:10px 0;border:0;background:transparent;border-radius:0;font-size:14px}
 .upload-box p{font-size:13px;line-height:1.9;color:#999;margin-top:22px}
 .file-status{color:#ffb347!important;margin-top:18px!important}
-.submit-btn{
-width:100%;min-height:82px;padding:18px;
-border:0;border-radius:50px;
-background:linear-gradient(90deg,#ff4b00,#ff7800,#ffb347);
-color:#080808;font-family:var(--heading-font);
-font-size:clamp(15px,3vw,22px);font-weight:900;
-letter-spacing:1px;cursor:pointer;transition:.3s;
-}
-.submit-btn:hover{
-transform:translateY(-3px);
-box-shadow:0 0 25px rgba(255,120,0,.4);
-}
+.submit-btn{width:100%;min-height:82px;padding:18px;border:0;border-radius:50px;background:linear-gradient(90deg,#ff4b00,#ff7800,#ffb347);color:#080808;font-family:var(--heading-font);font-size:clamp(15px,3vw,22px);font-weight:900;letter-spacing:1px;cursor:pointer;transition:.3s}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(255,120,0,.4)}
 .submit-btn:disabled{opacity:.6;cursor:wait;transform:none}
 .form-note{color:#888;font-size:11px;line-height:1.7;margin-top:18px;text-align:center}
 
-/* APPLICATION STATUS */
-.status-page{
-width:100%;max-width:760px;margin:auto;text-align:center;
-}
-.status-title{
-font-family:var(--heading-font);
-font-size:clamp(25px,5vw,42px);
-font-weight:900;color:white;letter-spacing:1px;
-}
+/* STATUS */
+.status-page{width:100%;max-width:760px;margin:auto;text-align:center}
+.status-title{font-family:var(--heading-font);font-size:clamp(25px,5vw,42px);font-weight:900;color:white;letter-spacing:1px}
 .status-title span{color:var(--orange)}
-.status-subtitle{
-color:#aaa;font-size:13px;margin:15px 0 40px;
-}
-.status-form{
-padding:35px;background:rgba(12,12,12,.92);
-border:1px solid rgba(255,140,0,.45);
-border-radius:25px;text-align:left;
-box-shadow:0 0 30px rgba(255,100,0,.08);
-}
-.status-form label{
-display:block;font-family:var(--heading-font);
-font-size:14px;font-weight:800;color:#eee;
-margin-bottom:15px;
-}
-.status-form input{
-width:100%;min-height:65px;padding:16px 20px;
-background:#080808;border:2px solid rgba(255,140,0,.4);
-border-radius:17px;color:white;font-family:var(--body-font);
-font-size:15px;outline:none;
-}
-.status-form input:focus{
-border-color:var(--orange);
-box-shadow:0 0 15px rgba(255,120,0,.15);
-}
-.status-check-btn{
-width:100%;min-height:65px;margin-top:20px;
-border:0;border-radius:40px;
-background:linear-gradient(90deg,#ff4b00,#ff7800,#ffb347);
-color:#080808;font-family:var(--heading-font);
-font-weight:900;font-size:15px;letter-spacing:1px;
-cursor:pointer;transition:.3s;
-}
-.status-check-btn:hover{
-transform:translateY(-3px);
-box-shadow:0 0 25px rgba(255,120,0,.35);
-}
-.status-result{
-display:none;margin-top:25px;padding:25px;
-background:rgba(20,20,20,.9);
-border:1px solid rgba(255,140,0,.3);
-border-radius:20px;text-align:left;
-}
+.status-subtitle{color:#aaa;font-size:13px;margin:15px 0 40px}
+.status-form{padding:35px;background:rgba(12,12,12,.92);border:1px solid rgba(255,140,0,.45);border-radius:25px;text-align:left;box-shadow:0 0 30px rgba(255,100,0,.08)}
+.status-form label{display:block;font-family:var(--heading-font);font-size:14px;font-weight:800;color:#eee;margin-bottom:15px}
+.status-form input{width:100%;min-height:65px;padding:16px 20px;background:#080808;border:2px solid rgba(255,140,0,.4);border-radius:17px;color:white;font-family:var(--body-font);font-size:15px;outline:none}
+.status-form input:focus{border-color:var(--orange);box-shadow:0 0 15px rgba(255,120,0,.15)}
+.status-check-btn{width:100%;min-height:65px;margin-top:20px;border:0;border-radius:40px;background:linear-gradient(90deg,#ff4b00,#ff7800,#ffb347);color:#080808;font-family:var(--heading-font);font-weight:900;font-size:15px;letter-spacing:1px;cursor:pointer;transition:.3s}
+.status-check-btn:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(255,120,0,.35)}
+.status-check-btn:disabled{opacity:.6;cursor:wait}
+.status-result{display:none;margin-top:25px;padding:25px;background:rgba(20,20,20,.9);border:1px solid rgba(255,140,0,.3);border-radius:20px;text-align:left}
 .status-result.show{display:block;animation:pageReveal .4s ease both}
-.status-result h3{
-font-family:var(--heading-font);font-size:17px;
-color:var(--orange);margin-bottom:20px;
-}
-.status-detail{
-display:flex;justify-content:space-between;gap:15px;
-padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);
-font-size:13px;
-}
+.status-result h3{font-family:var(--heading-font);font-size:17px;color:var(--orange);margin-bottom:20px}
+.status-detail{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
 .status-detail span:first-child{color:#999}
-.status-detail span:last-child{
-color:white;font-weight:700;text-align:right;overflow-wrap:anywhere;
-}
-.status-badge{
-display:inline-block;margin:20px 0 10px;padding:9px 18px;
-border-radius:30px;font-family:var(--heading-font);
-font-size:12px;font-weight:900;letter-spacing:1px;
-}
+.status-detail span:last-child{color:white;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.status-badge{display:inline-block;margin:20px 0 10px;padding:9px 18px;border-radius:30px;font-family:var(--heading-font);font-size:12px;font-weight:900;letter-spacing:1px}
 .status-badge.pending{background:rgba(255,180,0,.15);color:#ffc04d;border:1px solid #ffc04d}
 .status-badge.approved{background:rgba(0,200,100,.13);color:#48e59b;border:1px solid #48e59b}
 .status-badge.rejected{background:rgba(255,50,50,.13);color:#ff7777;border:1px solid #ff7777}
-.status-message{
-font-size:12px;line-height:1.8;color:#bbb;margin-top:10px;
-}
-.status-warning{
-font-size:11px;line-height:1.8;color:#888;
-text-align:center;margin-top:25px;
-}
+.status-message{font-size:12px;line-height:1.8;color:#bbb;margin-top:10px}
+.status-warning{font-size:11px;line-height:1.8;color:#888;text-align:center;margin-top:25px}
 
 /* RULES */
-.section-title{
-text-align:center;color:var(--orange);font-family:var(--heading-font);
-font-size:clamp(25px,4vw,38px);letter-spacing:3px;
-}
+.section-title{text-align:center;color:var(--orange);font-family:var(--heading-font);font-size:clamp(25px,4vw,38px);letter-spacing:3px}
 .section-subtitle{text-align:center;color:#aaa;font-size:12px;margin:12px 0 40px}
 .rules-list{max-width:800px;margin:auto;display:grid;gap:13px}
-.rule{
-padding:18px 20px;background:rgba(20,20,20,.82);
-border:1px solid rgba(255,140,0,.2);border-radius:11px;
-color:#ddd;font-size:13px;backdrop-filter:blur(4px);transition:.3s;
-}
-.rule:hover{
-border-color:rgba(255,140,0,.7);transform:translateX(5px);
-box-shadow:0 0 16px rgba(255,110,0,.12);
-}
+.rule{padding:18px 20px;background:rgba(20,20,20,.82);border:1px solid rgba(255,140,0,.2);border-radius:11px;color:#ddd;font-size:13px;backdrop-filter:blur(4px);transition:.3s}
+.rule:hover{border-color:rgba(255,140,0,.7);transform:translateX(5px);box-shadow:0 0 16px rgba(255,110,0,.12)}
 .rule span{color:var(--orange);font-weight:800;margin-right:10px}
 
-/* JOIN PAGE */
+/* JOIN */
 #joinPage{min-height:80vh}
-.discord-grid{
-max-width:850px;margin:auto;
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;
-}
-.discord-grid .join-card{
-width:100%;max-width:none;min-height:280px;margin:0;padding:35px 25px;
-display:flex;flex-direction:column;align-items:center;
-justify-content:space-between;gap:18px;
-background:rgba(20,20,20,.82);
-border:1px solid rgba(255,140,0,.3);border-radius:17px;
-text-align:center;backdrop-filter:blur(4px);transition:.3s;
-}
-.join-card:hover{
-border-color:rgba(255,140,0,.7);
-box-shadow:0 0 25px rgba(255,110,0,.12);
-transform:translateY(-4px);
-}
+.discord-grid{max-width:850px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.discord-grid .join-card{width:100%;max-width:none;min-height:280px;margin:0;padding:35px 25px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;background:rgba(20,20,20,.82);border:1px solid rgba(255,140,0,.3);border-radius:17px;text-align:center;backdrop-filter:blur(4px);transition:.3s}
+.join-card:hover{border-color:rgba(255,140,0,.7);box-shadow:0 0 25px rgba(255,110,0,.12);transform:translateY(-4px)}
 .join-card h2{color:var(--orange);font-family:var(--heading-font);font-size:19px}
 .join-card p{color:#bbb;font-size:13px;line-height:1.9;margin:0}
-.main-btn{
-display:inline-block;padding:13px 25px;
-background:linear-gradient(90deg,var(--orange),var(--gold));
-border:none;border-radius:30px;color:black;
-font-family:var(--heading-font);font-weight:900;
-font-size:11px;cursor:pointer;text-decoration:none;transition:.3s;
-}
+.main-btn{display:inline-block;padding:13px 25px;background:linear-gradient(90deg,var(--orange),var(--gold));border:none;border-radius:30px;color:black;font-family:var(--heading-font);font-weight:900;font-size:11px;cursor:pointer;text-decoration:none;transition:.3s}
 .main-btn:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(255,120,0,.4)}
-
-/* FOOTER */
 footer{padding:25px 15px;text-align:center;color:#eee;font-size:14px;background:transparent}
 
 /* EFFECT SETTINGS */
 body.no-gradient{background-image:url("abyss-home-bg.jpeg")}
 body.no-gradient #ambientGlow{display:none}
-body.no-hover .qualification-card:hover,
-body.no-hover .explore-btn:hover,
-body.no-hover .main-btn:hover{transform:none;box-shadow:none}
+body.no-hover .qualification-card:hover,body.no-hover .explore-btn:hover,body.no-hover .main-btn:hover{transform:none;box-shadow:none}
 body.no-glow .nav-brand img{animation:none;filter:none;box-shadow:none}
 body.no-glow .home-logo{filter:none}
-body.no-hover-glow .qualification-card:hover,
-body.no-hover-glow .join-card:hover{box-shadow:none}
-body.button-outline .explore-btn,
-body.button-outline .main-btn{background:transparent;border:2px solid var(--orange);color:var(--orange)}
-body.button-glow .explore-btn,
-body.button-glow .main-btn{box-shadow:0 0 20px rgba(255,120,0,.55)}
-body.logo-rotate .nav-brand img,
-body.logo-rotate .home-logo{animation:logoRotate 5s linear infinite}
+body.no-hover-glow .qualification-card:hover,body.no-hover-glow .join-card:hover{box-shadow:none}
+body.button-outline .explore-btn,body.button-outline .main-btn{background:transparent;border:2px solid var(--orange);color:var(--orange)}
+body.button-glow .explore-btn,body.button-glow .main-btn{box-shadow:0 0 20px rgba(255,120,0,.55)}
+body.logo-rotate .nav-brand img,body.logo-rotate .home-logo{animation:logoRotate 5s linear infinite}
 @keyframes logoRotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-body.logo-bounce .nav-brand img,
-body.logo-bounce .home-logo{animation:logoBounce 2s ease-in-out infinite}
+body.logo-bounce .nav-brand img,body.logo-bounce .home-logo{animation:logoBounce 2s ease-in-out infinite}
 @keyframes logoBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 body.page-slide .page.active{animation:pageSlide var(--animation-speed) ease both}
 @keyframes pageSlide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
@@ -448,56 +230,35 @@ body.page-none .page.active{animation:none}
 body.no-ambient #ambientGlow{display:none}
 body.no-particles #particleLayer{display:none}
 
-/* DESKTOP */
-@media(min-width:1100px){
-.home-content{max-width:900px}
-.squad-page{padding-top:90px}
-}
-
-/* MOBILE */
+@media(min-width:1100px){.home-content{max-width:900px}.squad-page{padding-top:90px}}
 @media(max-width:750px){
 .navbar{width:calc(100% - 35px);min-height:74px;padding:8px 18px}
 .nav-brand img{width:46px;height:46px}
-.brand-text strong{font-size:17px}
-.brand-text small{font-size:7px}
+.brand-text strong{font-size:17px}.brand-text small{font-size:7px}
 .menu-btn{display:flex}
-
 .nav-links{
 display:none;position:absolute;top:84px;left:0;right:0;padding:35px 22px;
-background:radial-gradient(ellipse at center,rgba(255,110,0,.10),transparent 75%),
-linear-gradient(145deg,#160d06,#050505 65%,#120900);
-border:2px solid #ff7800;border-radius:35px;
-flex-direction:column;align-items:center;gap:25px;
+background:radial-gradient(ellipse at center,rgba(255,110,0,.10),transparent 75%),linear-gradient(145deg,#160d06,#050505 65%,#120900);
+border:2px solid #ff7800;border-radius:35px;flex-direction:column;align-items:center;gap:25px;
 box-shadow:0 0 12px rgba(255,110,0,.7),0 0 30px rgba(255,110,0,.25),inset 0 0 25px rgba(255,100,0,.08);
 }
 .nav-links.open{display:flex;animation:menuReveal .35s ease both}
 @keyframes menuReveal{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 .nav-indicator{display:none}
 .nav-links button{
-width:100%;min-height:74px;padding:12px 22px;
-display:grid;grid-template-columns:35px minmax(0,1fr) 35px;
-align-items:center;border:1.5px solid #ff7800;border-radius:50px;
+width:100%;min-height:74px;padding:12px 22px;display:grid;
+grid-template-columns:35px minmax(0,1fr) 35px;align-items:center;
+border:1.5px solid #ff7800;border-radius:50px;
 background:linear-gradient(110deg,rgba(255,100,0,.07),rgba(10,7,5,.95),rgba(255,100,0,.07));
-color:white;font-family:var(--heading-font);
-font-size:clamp(12px,3.5vw,17px);font-weight:800;letter-spacing:1px;
-box-shadow:0 0 10px rgba(255,120,0,.35),inset 0 0 12px rgba(255,120,0,.08);
-transition:.3s ease;
+color:white;font-family:var(--heading-font);font-size:clamp(12px,3.5vw,17px);
+font-weight:800;letter-spacing:1px;box-shadow:0 0 10px rgba(255,120,0,.35),inset 0 0 12px rgba(255,120,0,.08);transition:.3s ease;
 }
-.nav-left,.nav-right{
-display:block;color:#ff9a32;font-family:var(--heading-font);
-font-size:22px;font-weight:900;text-shadow:0 0 10px #ff7800;
-transform:rotate(-12deg);white-space:nowrap;
-}
-.nav-left{text-align:left}
-.nav-right{text-align:right}
+.nav-left,.nav-right{display:block;color:#ff9a32;font-family:var(--heading-font);font-size:22px;font-weight:900;text-shadow:0 0 10px #ff7800;transform:rotate(-12deg);white-space:nowrap}
+.nav-left{text-align:left}.nav-right{text-align:right}
 .nav-label{display:block;width:100%;text-align:center;white-space:nowrap;color:#fff}
-.nav-links button.active{
-border-color:#ffc05c;
-box-shadow:0 0 12px rgba(255,180,60,.8),0 0 25px rgba(255,120,0,.35),inset 0 0 15px rgba(255,150,0,.13);
-}
+.nav-links button.active{border-color:#ffc05c;box-shadow:0 0 12px rgba(255,180,60,.8),0 0 25px rgba(255,120,0,.35),inset 0 0 15px rgba(255,150,0,.13)}
 .nav-links button.active .nav-left,.nav-links button.active .nav-right{color:#ffc05c}
 .nav-links button:hover{transform:scale(1.02);border-color:#ffc05c}
-
 #homePage{min-height:1100px;padding:15px 17px 0}
 .home-logo{width:min(75%,290px);height:250px;margin:0 auto 20px}
 .home-tagline{font-size:15px;line-height:1.6;margin-bottom:20px}
@@ -505,7 +266,6 @@ box-shadow:0 0 12px rgba(255,180,60,.8),0 0 25px rgba(255,120,0,.35),inset 0 0 1
 .home-slogan{font-size:16px;margin-top:30px}
 .explore-area{margin-top:140px;margin-bottom:100px}
 .explore-btn{min-width:240px;font-size:14px}
-
 .squad-page{padding:55px 17px 75px;min-height:750px}
 .squad-intro{margin-bottom:35px}
 .qualification-list{gap:22px}
@@ -521,56 +281,39 @@ box-shadow:0 0 12px rgba(255,180,60,.8),0 0 25px rgba(255,120,0,.35),inset 0 0 1
 .upload-box p{font-size:12px}
 .submit-btn{min-height:72px;font-size:16px}
 .page:not(#homePage){padding-top:50px}
-
-/* STATUS MOBILE */
 .status-form{padding:25px 20px}
 .status-result{padding:20px}
 .status-detail{font-size:12px}
-
-/* DISCORD CARDS ON MOBILE */
 .discord-grid{grid-template-columns:1fr;gap:20px;max-width:500px}
 .discord-grid .join-card{min-height:250px;padding:30px 18px}
 }
-
-/* REDUCED MOTION */
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{
-animation-duration:.01ms!important;animation-iteration-count:1!important;
-scroll-behavior:auto!important;transition-duration:.01ms!important;
-}
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
-
 <div id="ambientGlow"></div>
 <div id="particleLayer"></div>
 
 <div id="website">
-
 <nav class="navbar">
 <div class="nav-brand">
 <img src="VXD.png" alt="VXD Logo">
-<div class="brand-text">
-<strong>VEXORA DYNASTY</strong>
-<small>GIANTASTIC • EST. 2026</small>
-</div>
+<div class="brand-text"><strong>VEXORA DYNASTY</strong><small>GIANTASTIC • EST. 2026</small></div>
 </div>
 
-<button class="menu-btn" id="menuBtn" type="button"
-aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">
 <span></span><span></span><span></span>
 </button>
 
 <div class="nav-links" id="navLinks">
 <span class="nav-indicator" id="navIndicator"></span>
 
-<!-- APPLICATION STATUS IS NOW FIRST -->
 <button type="button" onclick="showPage('statusPage',this)">
 <span class="nav-left">\\</span><span class="nav-label">APPLICATION STATUS</span><span class="nav-right">//</span>
 </button>
-
 <button type="button" class="active" onclick="showPage('homePage',this)">
 <span class="nav-left">\\</span><span class="nav-label">HOME</span><span class="nav-right">//</span>
 </button>
@@ -595,31 +338,18 @@ aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">
 </div>
 </nav>
 
-<!-- APPLICATION STATUS PAGE -->
+<!-- APPLICATION STATUS -->
 <section class="page" id="statusPage">
 <div class="status-page">
-
 <h1 class="status-title">APPLICATION <span>STATUS</span></h1>
 <p class="status-subtitle">CHECK THE STATUS OF YOUR VEXORA DYNASTY APPLICATION</p>
-
 <form class="status-form" id="statusForm">
 <label for="statusReilmId">ENTER YOUR REILM ID</label>
-<input
-type="text"
-id="statusReilmId"
-placeholder="Enter the REILM ID you used when applying"
-required
->
-<button type="submit" class="status-check-btn">CHECK STATUS</button>
-
+<input type="text" id="statusReilmId" placeholder="Enter the REILM ID you used when applying" required>
+<button type="submit" class="status-check-btn" id="statusCheckBtn">CHECK STATUS</button>
 <div class="status-result" id="statusResult"></div>
 </form>
-
-<p class="status-warning">
-Use the same REILM ID you entered in your application form.
-Your application status will appear here when a matching record is available.
-</p>
-
+<p class="status-warning">Use the same REILM ID you entered in your application form. Your application status will appear here when a matching record is available.</p>
 </div>
 </section>
 
@@ -628,23 +358,14 @@ Your application status will appear here when a matching record is available.
 <div class="home-content">
 <img src="VXD.png" class="home-logo" alt="VXD Main Logo">
 <h1 class="home-tagline">JOIN VEXORA DYNASTY!!</h1>
-
 <p class="home-description">
 Are you ready to be part of something greater? VXD is looking for dedicated, active, and competitive players who are willing to learn, improve, and fight as one.
-
 We’re looking for players with teamwork, discipline, loyalty, and the passion to compete. Whether you’re a skilled player or someone willing to prove your potential, there’s a place for you.
 </p>
-
-<p class="home-description">
-Think you have what it takes? Join us and become part of the dynasty.
-</p>
-
+<p class="home-description">Think you have what it takes? Join us and become part of the dynasty.</p>
 <h2 class="home-slogan">YOUR SKILL. OUR UNITY. ONE DYNASTY.</h2>
-
 <div class="explore-area">
-<button class="explore-btn" type="button" onclick="showPage('joinPage')">
-JOIN OUR DISCORDS
-</button>
+<button class="explore-btn" type="button" onclick="showPage('joinPage')">JOIN OUR DISCORDS</button>
 </div>
 </div>
 <footer>© 2026 MERRY CHRISTMAS.</footer>
@@ -677,247 +398,202 @@ JOIN OUR DISCORDS
 <!-- JOIN PAGE -->
 <section class="page" id="joinPage">
 <div class="container">
-
 <h1 class="section-title">TAP TO JOIN</h1>
 <p class="section-subtitle">CONNECT • PLAY • COMPETE</p>
-
 <div class="discord-grid">
-
 <div class="join-card">
 <h2>REILM DISCORD</h2>
-<p>
-Looking for fellow REILM players? Join the REILM Discord
-server to meet other players, find teammates, share
-game-related discussions, and stay updated.
-</p>
-<a class="main-btn"
-href="https://discord.gg/reilm"
-target="_blank"
-rel="noopener noreferrer">
-JOIN REILM SERVER
-</a>
+<p>Looking for fellow REILM players? Join the REILM Discord server to meet other players, find teammates, share game-related discussions, and stay updated.</p>
+<a class="main-btn" href="https://discord.gg/reilm" target="_blank" rel="noopener noreferrer">JOIN REILM SERVER</a>
 </div>
-
 <div class="join-card">
 <h2>VXD DISCORD</h2>
-<p>
-Become part of VEXORA DYNASTY! Join our official
-squad Discord to connect with members, communicate
-with teammates, and be part of the dynasty.
-</p>
-<a class="main-btn"
-href="https://discord.gg/ZGsFxv74Wh"
-target="_blank"
-rel="noopener noreferrer">
-JOIN VXD SERVER
-</a>
+<p>Become part of VEXORA DYNASTY! Join our official squad Discord to connect with members, communicate with teammates, and be part of the dynasty.</p>
+<a class="main-btn" href="https://discord.gg/ZGsFxv74Wh" target="_blank" rel="noopener noreferrer">JOIN VXD SERVER</a>
 </div>
-
 </div>
 </div>
 </section>
-
 </div>
 
 <script>
-/* ==================================
-   APPLICATION CONFIGURATION
-================================== */
+/* ==========================================
+   VXD BACKEND CONFIGURATION
+========================================== */
 
-const FORMSUBMIT_EMAIL = "YOUR_EMAIL@gmail.com";
+const API_URL = "https://script.google.com/macros/s/AKfycbwmgW2CPwxqOaTCsrZf7-jQ3Df9LZ3T8EAE3QcMUGCeXVurDHM3DprOhmU3wyPKWjPcPw/exec";
 
-const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUDINARY_CLOUD_NAME";
-const CLOUDINARY_UPLOAD_PRESET = "YOUR_UNSIGNED_UPLOAD_PRESET";
+const CLOUDINARY_CLOUD_NAME = "l2pncg1a";
+const CLOUDINARY_UPLOAD_PRESET = "vxd_upload";
 
-/* ==================================
-   LOCAL APPLICATION STATUS STORAGE
-================================== */
-
-function getSavedApplications(){
-try{
-return JSON.parse(localStorage.getItem("vxdApplications") || "[]");
-}catch(error){
-return [];
-}
-
-}
-
-function saveApplicationRecord(record){
-const applications = getSavedApplications();
-
-applications.push(record);
-
-localStorage.setItem(
-"vxdApplications",
-JSON.stringify(applications)
-);
-}
+/* ==========================================
+   HELPERS
+========================================== */
 
 function escapeHTML(value){
 return String(value ?? "").replace(/[&<>"']/g,function(character){
-return {
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-}[character];
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[character];
 });
 }
 
-/* STATUS CHECKER */
-document.getElementById("statusForm").addEventListener("submit",function(event){
+function jsonp(url){
+return new Promise((resolve,reject)=>{
+const callbackName = "vxdJsonp_" + Date.now() + "_" + Math.floor(Math.random()*100000);
+const script = document.createElement("script");
+const timeout = setTimeout(()=>{
+cleanup();
+reject(new Error("Request timed out. Please try again."));
+},15000);
+
+function cleanup(){
+clearTimeout(timeout);
+delete window[callbackName];
+script.remove();
+}
+
+window[callbackName] = data=>{
+cleanup();
+resolve(data);
+};
+
+script.onerror = ()=>{
+cleanup();
+reject(new Error("Unable to connect to the application database."));
+};
+
+script.src = url + (url.includes("?") ? "&" : "?") +
+"callback=" + callbackName + "&_=" + Date.now();
+
+document.body.appendChild(script);
+});
+}
+
+function normalizeApplication(item){
+return {
+id:String(item.id ?? item.ApplicationID ?? ""),
+ign:item.ign ?? item.IGN ?? "",
+reilmId:String(item.gameId ?? item.ReiLM_ID ?? item.reilmId ?? ""),
+rank:item.rank ?? item.Rank ?? "",
+squad:item.squad ?? item.Squad ?? "",
+screenshot:item.screenshot ?? item.Screenshot ?? "",
+status:item.status ?? item.Status ?? "Pending",
+date:item.date ?? item.DateApplied ?? ""
+};
+}
+
+function getApplicationFromResponse(data){
+if(!data)return null;
+if(data.application)return normalizeApplication(data.application);
+if(data.data && !Array.isArray(data.data))return normalizeApplication(data.data);
+if(Array.isArray(data.applications) && data.applications.length)return normalizeApplication(data.applications[0]);
+if(Array.isArray(data.data) && data.data.length)return normalizeApplication(data.data[0]);
+if(Array.isArray(data) && data.length)return normalizeApplication(data[0]);
+if(data.id || data.ApplicationID || data.ign || data.IGN)return normalizeApplication(data);
+return null;
+}
+
+/* ==========================================
+   APPLICATION STATUS CHECKER
+========================================== */
+
+document.getElementById("statusForm").addEventListener("submit",async function(event){
 event.preventDefault();
 
 const reilmId = document.getElementById("statusReilmId").value.trim();
 const result = document.getElementById("statusResult");
+const button = document.getElementById("statusCheckBtn");
 
 if(!reilmId){
 alert("Please enter your REILM ID.");
 return;
 }
 
-const applications = getSavedApplications();
-
-const matched = applications
-.filter(application =>
-String(application.reilmId).trim().toLowerCase() === reilmId.toLowerCase()
-)
-.sort((a,b)=>new Date(b.date)-new Date(a.date));
-
+button.disabled = true;
+button.textContent = "CHECKING...";
 result.classList.add("show");
+result.innerHTML = '<p class="status-message">Searching for your application...</p>';
 
-if(matched.length === 0){
+try{
+const data = await jsonp(
+API_URL + "?action=status&gameId=" + encodeURIComponent(reilmId)
+);
+
+if(data && data.success === false){
+throw new Error(data.message || "Could not check application status.");
+}
+
+const application = getApplicationFromResponse(data);
+
+if(!application){
 result.innerHTML = `
 <h3>APPLICATION NOT FOUND</h3>
-<p class="status-message">
-We couldn't find an application using this REILM ID in this browser.
-Please double-check your REILM ID.
-</p>
+<p class="status-message">We couldn't find an application using this REILM ID. Please double-check your ID or contact the VXD team.</p>
 `;
 return;
 }
 
-const application = matched[0];
-const status = application.status || "Pending";
+const status = String(application.status || "Pending");
 const statusClass = status.toLowerCase();
 
 let message = "Your application is currently waiting for review. Please wait for an update.";
 
-if(status === "Approved"){
+if(status.toLowerCase() === "approved"){
 message = "Congratulations! Your application has been approved. Please check your squad's Discord server for the next steps.";
-}else if(status === "Rejected"){
+}else if(status.toLowerCase() === "rejected"){
 message = "Unfortunately, your application was not accepted. Thank you for your interest in VEXORA DYNASTY.";
 }
 
 result.innerHTML = `
 <h3>APPLICATION FOUND</h3>
-
-<div class="status-detail">
-<span>IGN</span>
-<span>${escapeHTML(application.ign)}</span>
-</div>
-
-<div class="status-detail">
-<span>REILM ID</span>
-<span>${escapeHTML(application.reilmId)}</span>
-</div>
-
-<div class="status-detail">
-<span>SQUAD</span>
-<span>${escapeHTML(application.squad)}</span>
-</div>
-
-<div class="status-detail">
-<span>DATE SUBMITTED</span>
-<span>${escapeHTML(new Date(application.date).toLocaleDateString())}</span>
-</div>
-
-<div class="status-badge ${statusClass}">
-${escapeHTML(status.toUpperCase())}
-</div>
-
+<div class="status-detail"><span>IGN</span><span>${escapeHTML(application.ign)}</span></div>
+<div class="status-detail"><span>REILM ID</span><span>${escapeHTML(application.reilmId)}</span></div>
+<div class="status-detail"><span>RANK</span><span>${escapeHTML(application.rank)}</span></div>
+<div class="status-detail"><span>SQUAD</span><span>${escapeHTML(application.squad)}</span></div>
+<div class="status-detail"><span>DATE SUBMITTED</span><span>${escapeHTML(application.date ? new Date(application.date).toLocaleDateString() : "Not available")}</span></div>
+<div class="status-badge ${escapeHTML(statusClass)}">${escapeHTML(status.toUpperCase())}</div>
 <p class="status-message">${escapeHTML(message)}</p>
 `;
+
+}catch(error){
+console.error(error);
+result.innerHTML = `
+<h3>STATUS CHECK UNAVAILABLE</h3>
+<p class="status-message">${escapeHTML(error.message)} Please try again in a moment.</p>
+`;
+}finally{
+button.disabled = false;
+button.textContent = "CHECK STATUS";
+}
 });
 
-/* ==================================
+/* ==========================================
    SQUAD APPLICATION PAGE GENERATOR
-================================== */
+========================================== */
 
 const squadPages = [
-{
-id:"vxdMainPage",
-title:"VEXORA DYNASTY",
-subtitle:"VXD MAIN",
-intro:"THE MAIN ROSTER OF VEXORA DYNASTY."
-},
-{
-id:"vxdV2Page",
-title:"VEXORA DYNASTY",
-subtitle:"VXD V2",
-intro:"THE SECOND ROSTER OF VEXORA DYNASTY."
-},
-{
-id:"tnsMainPage",
-title:"THE NEXT SQUAD",
-subtitle:"TNS MAIN",
-intro:"THE MAIN ROSTER OF TNS."
-},
-{
-id:"tnsV2Page",
-title:"THE NEXT SQUAD",
-subtitle:"TNS V2",
-intro:"THE SECOND ROSTER OF TNS."
-},
-{
-id:"customSquadPage",
-title:"VEXORA DYNASTY",
-subtitle:"CUSTOM SQUAD",
-intro:"THE CUSTOM SQUAD SECTION."
-}
+{id:"vxdMainPage",title:"VEXORA DYNASTY",subtitle:"VXD MAIN - MPL BADGE",intro:"THE MAIN ROSTER OF VEXORA DYNASTY."},
+{id:"vxdV2Page",title:"VEXORA DYNASTY",subtitle:"VXD V2 - VERIFIED BADGE ",intro:"THE SECOND ROSTER OF VEXORA DYNASTY."},
+{id:"tnsMainPage",title:"TITAN SYNDICATE",subtitle:"TNS MAIN - MPL BADGE",intro:"THE MAIN ROSTER OF TNS."},
+{id:"tnsV2Page",title:"TITAN SYNDICATE",subtitle:"TNS V2 - VERIFIED BADGE",intro:"THE SECOND ROSTER OF TNS."},
+{id:"customSquadPage",title:"VEXORA DYNASTY",subtitle:"CUSTOM SQUAD",intro:"THE CUSTOM SQUAD SECTION."}
 ];
 
 const qualifications = [
-{
-number:"01 / ACTIVITY",
-title:"ACTIVE PLAYER",
-description:"Be active and participate in squad activities, matches, and scheduled events."
-},
-{
-number:"02 / ATTITUDE",
-title:"GOOD ATTITUDE",
-description:"Show respect, discipline, and sportsmanship toward every squad member."
-},
-{
-number:"03 / TEAMWORK",
-title:"TEAM PLAYER",
-description:"Communicate properly, cooperate with teammates, and be willing to learn."
-},
-{
-number:"04 / COMMITMENT",
-title:"DEDICATION",
-description:"Be committed to improving your skills and helping the squad grow."
-}
+{number:"01 / ACTIVITY",title:"ACTIVE PLAYER",description:"Be active and participate in squad activities, matches, and scheduled events."},
+{number:"02 / ATTITUDE",title:"GOOD ATTITUDE",description:"Show respect, discipline, and sportsmanship toward every squad member."},
+{number:"03 / TEAMWORK",title:"TEAM PLAYER",description:"Communicate properly, cooperate with teammates, and be willing to learn."},
+{number:"04 / COMMITMENT",title:"DEDICATION",description:"Be committed to improving your skills and helping the squad grow."}
 ];
 
 const rankOptions = [
-"Warrior",
-"Elite",
-"Master",
-"Grandmaster",
-"Epic",
-"Legend",
-"Mythic",
-"Mythical Honor",
-"Mythical Glory",
-"Mythical Immortal"
+"Warrior","Elite","Master","Grandmaster","Epic","Legend",
+"Mythic","Mythical Honor","Mythical Glory","Mythical Immortal"
 ];
 
 function createSquadPage(squad){
 const page = document.getElementById(squad.id);
 
-const qualificationHTML = qualifications.map(item => `
+const qualificationHTML = qualifications.map(item=>`
 <div class="qualification-card">
 <div class="qualification-number">${item.number}</div>
 <h3>${item.title}</h3>
@@ -925,61 +601,38 @@ const qualificationHTML = qualifications.map(item => `
 </div>
 `).join("");
 
-const rankHTML = rankOptions.map(rank =>
-`<option value="${rank}">${rank}</option>`
-).join("");
+const rankHTML = rankOptions.map(rank=>`<option value="${rank}">${rank}</option>`).join("");
 
 page.innerHTML = `
 <div class="squad-container">
-
-<h1 class="squad-heading">
-${squad.title}<br><span>${squad.subtitle}</span>
-</h1>
-
+<h1 class="squad-heading">${squad.title}<br><span>${squad.subtitle}</span></h1>
 <p class="squad-intro">${squad.intro}</p>
 
-<div class="qualification-list">
-${qualificationHTML}
-</div>
+<div class="qualification-list">${qualificationHTML}</div>
 
 <div class="minimum-card">
 <div class="minimum-label">MINIMUM REQUIREMENT</div>
 <h2>MINIMUM RANK</h2>
-<p>
-Rank requirement: To be determined by squad management.
-Applicants should submit their current REILM rank for evaluation.
-</p>
+<p>Rank requirement: To be determined by squad management. Applicants should submit their current REILM rank for evaluation.</p>
 </div>
 
-<h2 class="application-heading">
-${squad.subtitle} <span>APPLICATION</span>
-</h2>
+<h2 class="application-heading">${squad.subtitle} <span>APPLICATION</span></h2>
 <p class="application-subtitle">COMPLETE THE FORM BELOW TO APPLY</p>
 
-<form class="application-form squad-application-form"
-action="https://formsubmit.co/${FORMSUBMIT_EMAIL}"
-method="POST"
-data-squad="${squad.subtitle}">
-
-<input type="hidden" name="_subject" value="New VEXORA DYNASTY Squad Application">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="Squad Applied For" value="${squad.subtitle}">
-<input type="hidden" name="Account Screenshot URL" class="screenshot-url">
-
+<form class="application-form squad-application-form" data-squad="${squad.subtitle}">
 <div class="form-group">
 <label>REILM IGN</label>
-<input type="text" name="REILM IGN" placeholder="Enter your in-game name" required>
+<input type="text" name="ign" placeholder="Enter your in-game name" maxlength="60" required>
 </div>
 
 <div class="form-group">
 <label>REILM ID</label>
-<input type="text" name="REILM ID" placeholder="Enter your REILM ID" required>
+<input type="text" name="gameId" placeholder="Enter your REILM ID" maxlength="40" required>
 </div>
 
 <div class="form-group">
 <label>CURRENT RANK</label>
-<select name="Current Rank" required>
+<select name="rank" required>
 <option value="" disabled selected>Select your current rank</option>
 ${rankHTML}
 </select>
@@ -988,55 +641,47 @@ ${rankHTML}
 <div class="form-group">
 <label>UPLOAD REILM ACCOUNT SCREENSHOT</label>
 <div class="upload-box">
-<input
-type="file"
-class="account-screenshot"
-accept="image/png,image/jpeg,image/webp"
-required
->
-<p>
-Upload a clear screenshot showing your REILM account details.
-Accepted formats: JPG, PNG, and WEBP. Maximum file size: 5MB.
-</p>
+<input type="file" class="account-screenshot" accept="image/png,image/jpeg,image/webp" required>
+<p>Upload a clear screenshot showing your REILM account details. Accepted formats: JPG, PNG, and WEBP. Maximum file size: 5MB.</p>
 <p class="file-status">No screenshot selected.</p>
 </div>
 </div>
 
 <button type="submit" class="submit-btn">SUBMIT APPLICATION</button>
-<p class="form-note">
-Please make sure your IGN, REILM ID, rank, and screenshot are correct before submitting.
-</p>
+<p class="form-note">Please make sure your IGN, REILM ID, rank, and screenshot are correct before submitting.</p>
 </form>
-
 </div>
 `;
 
 const form = page.querySelector(".squad-application-form");
 const fileInput = form.querySelector(".account-screenshot");
-const status = form.querySelector(".file-status");
+const fileStatus = form.querySelector(".file-status");
 const submitButton = form.querySelector(".submit-btn");
 
 fileInput.addEventListener("change",()=>{
 const file = fileInput.files[0];
 
 if(!file){
-status.textContent = "No screenshot selected.";
+fileStatus.textContent = "No screenshot selected.";
 return;
 }
 
 if(file.size > 5 * 1024 * 1024){
 fileInput.value = "";
-status.textContent = "File is too large. Maximum size is 5MB.";
+fileStatus.textContent = "File is too large. Maximum size is 5MB.";
 return;
 }
 
-status.textContent = "Selected: " + file.name;
+fileStatus.textContent = "Selected: " + file.name;
 });
 
 form.addEventListener("submit",async(event)=>{
 event.preventDefault();
 
 const file = fileInput.files[0];
+const ign = form.elements.ign.value.trim();
+const gameId = form.elements.gameId.value.trim();
+const rank = form.elements.rank.value;
 
 if(!file){
 alert("Please upload your REILM account screenshot.");
@@ -1048,72 +693,141 @@ alert("Your screenshot must not exceed 5MB.");
 return;
 }
 
-if(
-FORMSUBMIT_EMAIL === "YOUR_EMAIL@gmail.com" ||
-CLOUDINARY_CLOUD_NAME === "YOUR_CLOUDINARY_CLOUD_NAME" ||
-CLOUDINARY_UPLOAD_PRESET === "YOUR_UNSIGNED_UPLOAD_PRESET"
-){
-alert("Please configure your FormSubmit email and Cloudinary settings first.");
+if(!ign || !gameId || !rank){
+alert("Please complete all application fields.");
+return;
+}
+
+if(!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET || !API_URL){
+alert("Application settings are incomplete. Please contact the website administrator.");
 return;
 }
 
 submitButton.disabled = true;
 submitButton.textContent = "UPLOADING SCREENSHOT...";
-status.textContent = "Uploading your screenshot. Please wait...";
+fileStatus.textContent = "Uploading your screenshot. Please wait...";
 
 try{
+
+/* STEP 1: UPLOAD SCREENSHOT TO CLOUDINARY */
 const uploadData = new FormData();
 uploadData.append("file",file);
 uploadData.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+uploadData.append("folder","vxd-applications");
 
 const uploadResponse = await fetch(
 `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-{
-method:"POST",
-body:uploadData
-}
+{method:"POST",body:uploadData}
 );
-
-if(!uploadResponse.ok){
-throw new Error("Screenshot upload failed.");
-}
 
 const uploadedImage = await uploadResponse.json();
 
-form.querySelector(".screenshot-url").value = uploadedImage.secure_url;
+if(!uploadResponse.ok || !uploadedImage.secure_url){
+throw new Error(uploadedImage.error?.message || "Screenshot upload failed.");
+}
 
-status.textContent = "Screenshot uploaded successfully!";
+const screenshotURL = uploadedImage.secure_url;
+fileStatus.textContent = "Screenshot uploaded successfully!";
 
-/* SAVE PENDING STATUS LOCALLY */
-const applicantRecord = {
-ign:form.querySelector('[name="REILM IGN"]').value.trim(),
-reilmId:form.querySelector('[name="REILM ID"]').value.trim(),
-rank:form.querySelector('[name="Current Rank"]').value,
+/* STEP 2: SEND APPLICATION TO GOOGLE SHEETS */
+submitButton.textContent = "SUBMITTING APPLICATION...";
+
+const applicationData = {
+action:"submit",
+ign:ign,
+gameId:gameId,
+rank:rank,
 squad:squad.subtitle,
-status:"Pending",
-date:new Date().toISOString()
+screenshot:screenshotURL
 };
 
-saveApplicationRecord(applicantRecord);
+/*
+  text/plain is used to avoid a browser CORS preflight.
+  Apps Script receives this JSON in doPost(e).
+  The no-cors response cannot be read by the browser.
+*/
+await fetch(API_URL,{
+method:"POST",
+mode:"no-cors",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify(applicationData)
+});
 
-submitButton.textContent = "SENDING APPLICATION...";
+/* STEP 3: VERIFY THAT GOOGLE SHEETS RECEIVED IT */
+submitButton.textContent = "VERIFYING APPLICATION...";
+fileStatus.textContent = "Saving your application to the database...";
 
-/* SEND APPLICATION TO FORMSUBMIT */
-form.submit();
+await new Promise(resolve=>setTimeout(resolve,2200));
+
+let confirmed = false;
+
+try{
+const checkData = await jsonp(
+API_URL + "?action=status&gameId=" + encodeURIComponent(gameId)
+);
+const savedApplication = getApplicationFromResponse(checkData);
+
+if(savedApplication &&
+String(savedApplication.reilmId).trim().toLowerCase() === gameId.toLowerCase() &&
+String(savedApplication.ign).trim().toLowerCase() === ign.toLowerCase() &&
+String(savedApplication.squad).trim().toUpperCase() === squad.subtitle.toUpperCase()){
+confirmed = true;
+}
+}catch(verifyError){
+console.warn("Could not verify submission immediately:",verifyError);
+}
+
+/* SUCCESS MESSAGE */
+if(confirmed){
+form.innerHTML = `
+<div style="text-align:center;padding:25px 10px">
+<h2 style="font-family:var(--heading-font);color:#ffb347;font-size:23px;margin-bottom:18px">APPLICATION SUBMITTED!</h2>
+<p style="color:#ddd;font-size:14px;line-height:1.9">
+Your application has been successfully recorded.
+</p>
+<p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:15px">
+Your current status is <strong style="color:#ffb347">PENDING</strong>.
+You can check your application status using your REILM ID on the Application Status page.
+</p>
+<button type="button" class="submit-btn" style="margin-top:25px" onclick="showPage('statusPage')">CHECK APPLICATION STATUS</button>
+</div>
+`;
+}else{
+/*
+  A no-cors POST response is unreadable. If the verification
+  request has not returned a matching row yet, do not tell the
+  applicant that the application definitely failed.
+*/
+form.innerHTML = `
+<div style="text-align:center;padding:25px 10px">
+<h2 style="font-family:var(--heading-font);color:#ffb347;font-size:22px;margin-bottom:18px">APPLICATION SENT</h2>
+<p style="color:#ddd;font-size:13px;line-height:1.9">
+Your submission request was sent. The database has not confirmed it yet.
+</p>
+<p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:15px">
+Please check your application status using your REILM ID. If no application appears, contact the VXD administrators before submitting again.
+</p>
+<button type="button" class="submit-btn" style="margin-top:25px" onclick="showPage('statusPage')">CHECK APPLICATION STATUS</button>
+</div>
+`;
+}
 
 }catch(error){
 console.error(error);
-alert("Upload failed. Please check your internet connection and Cloudinary settings, then try again.");
+alert("Submission failed: " + error.message + ". Please try again.");
 submitButton.disabled = false;
 submitButton.textContent = "SUBMIT APPLICATION";
-status.textContent = "Upload failed. Please try again.";
+fileStatus.textContent = "Something went wrong. Please try again.";
 }
 });
 }
 
 squadPages.forEach(createSquadPage);
 
-/* CLICK SOUND */
+/* ==========================================
+   CLICK SOUND
+========================================== */
+
 const clickAudio = new Audio("Soundeffect.mp3");
 clickAudio.preload = "auto";
 clickAudio.volume = 0.5;
@@ -1133,9 +847,7 @@ fadeInFrame = null;
 }
 
 clickAudio.pause();
-
 try{clickAudio.currentTime = 0}catch(error){}
-
 clickAudio.playbackRate = 1;
 clickAudio.volume = 0;
 
@@ -1156,7 +868,6 @@ clickAudio.volume = SOUND_MAX_VOLUME;
 fadeInFrame = null;
 }
 }
-
 fadeInFrame = requestAnimationFrame(fadeIn);
 }).catch(()=>{});
 }
@@ -1164,25 +875,22 @@ fadeInFrame = requestAnimationFrame(fadeIn);
 
 clickAudio.addEventListener("timeupdate",function(){
 if(!clickAudio.duration || !isFinite(clickAudio.duration))return;
-
 const remaining = clickAudio.duration-clickAudio.currentTime;
-
 if(remaining <= FADE_OUT_TIME/1000 && remaining > 0){
 const progress = remaining/(FADE_OUT_TIME/1000);
 clickAudio.volume = SOUND_MAX_VOLUME*Math.max(0,progress);
 }
 });
-
-clickAudio.addEventListener("ended",function(){
-clickAudio.volume = SOUND_MAX_VOLUME;
-});
+clickAudio.addEventListener("ended",()=>{clickAudio.volume = SOUND_MAX_VOLUME});
 
 document.addEventListener("click",function(event){
-const clickable = event.target.closest("button,a");
-if(clickable)playClickSound();
+if(event.target.closest("button,a"))playClickSound();
 });
 
-/* FLOATING PARTICLES */
+/* ==========================================
+   FLOATING PARTICLES
+========================================== */
+
 const particleLayer = document.getElementById("particleLayer");
 
 for(let i=0;i<25;i++){
@@ -1191,34 +899,29 @@ particle.className = "particle";
 particle.style.left = Math.random()*100+"%";
 particle.style.animationDuration = (8+Math.random()*13)+"s";
 particle.style.animationDelay = (Math.random()*15)+"s";
-
 const size = (2+Math.random()*3)+"px";
 particle.style.width = size;
 particle.style.height = size;
-
 particleLayer.appendChild(particle);
 }
 
-/* NAVIGATION */
+/* ==========================================
+   NAVIGATION
+========================================== */
+
 function updateNavIndicator(button){
 const indicator = document.getElementById("navIndicator");
-
 if(!button || window.innerWidth <= 750)return;
-
 indicator.style.width = button.offsetWidth+"px";
 indicator.style.height = button.offsetHeight+"px";
-indicator.style.transform =
-`translate(${button.offsetLeft}px,${button.offsetTop}px)`;
+indicator.style.transform = `translate(${button.offsetLeft}px,${button.offsetTop}px)`;
 indicator.style.opacity = "1";
 }
 
 function showPage(pageId,clickedButton){
-const pages = document.querySelectorAll(".page");
-
-pages.forEach(page=>page.classList.remove("active"));
+document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
 
 const target = document.getElementById(pageId);
-
 if(target){
 target.classList.remove("active");
 void target.offsetWidth;
@@ -1235,7 +938,6 @@ updateNavIndicator(clickedButton);
 const matchingButton = Array.from(buttons).find(
 button=>button.getAttribute("onclick")?.includes(pageId)
 );
-
 if(matchingButton){
 matchingButton.classList.add("active");
 updateNavIndicator(matchingButton);
@@ -1250,7 +952,6 @@ window.scrollTo({top:0,behavior:"smooth"});
 function toggleMenu(){
 const nav = document.getElementById("navLinks");
 const btn = document.getElementById("menuBtn");
-
 nav.classList.toggle("open");
 btn.classList.toggle("open");
 btn.setAttribute("aria-expanded",nav.classList.contains("open"));
@@ -1264,15 +965,12 @@ document.getElementById("menuBtn").setAttribute("aria-expanded","false");
 
 /* INITIALIZE NAVIGATION */
 window.addEventListener("load",function(){
-const activeButton = document.querySelector(".nav-links button.active");
-updateNavIndicator(activeButton);
+updateNavIndicator(document.querySelector(".nav-links button.active"));
 });
 
 window.addEventListener("resize",function(){
-const activeButton = document.querySelector(".nav-links button.active");
-updateNavIndicator(activeButton);
+updateNavIndicator(document.querySelector(".nav-links button.active"));
 });
 </script>
-
 </body>
 </html>
