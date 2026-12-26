@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -333,7 +331,6 @@ font-weight:800;letter-spacing:1px;box-shadow:0 0 10px rgba(255,120,0,.35),inset
 </div>
 </nav>
 
-<!-- APPLICATION STATUS -->
 <section class="page" id="statusPage">
 <div class="status-page">
 <h1 class="status-title">APPLICATION <span>STATUS</span></h1>
@@ -348,7 +345,6 @@ font-weight:800;letter-spacing:1px;box-shadow:0 0 10px rgba(255,120,0,.35),inset
 </div>
 </section>
 
-<!-- HOME -->
 <section class="page active" id="homePage">
 <div class="home-content">
 <img src="VXD.png" class="home-logo" alt="VXD Main Logo">
@@ -366,14 +362,12 @@ We’re looking for players with teamwork, discipline, loyalty, and the passion 
 <footer>© 2026 MERRY CHRISTMAS.</footer>
 </section>
 
-<!-- SQUAD PAGES -->
 <section class="page squad-page" id="vxdMainPage"></section>
 <section class="page squad-page" id="vxdV2Page"></section>
 <section class="page squad-page" id="tnsMainPage"></section>
 <section class="page squad-page" id="tnsV2Page"></section>
 <section class="page squad-page" id="customSquadPage"></section>
 
-<!-- RULES -->
 <section class="page" id="rulesPage">
 <div class="container">
 <h1 class="section-title">CLAN RULES</h1>
@@ -390,7 +384,6 @@ We’re looking for players with teamwork, discipline, loyalty, and the passion 
 </div>
 </section>
 
-<!-- JOIN PAGE -->
 <section class="page" id="joinPage">
 <div class="container">
 <h1 class="section-title">TAP TO JOIN</h1>
@@ -416,149 +409,209 @@ We’re looking for players with teamwork, discipline, loyalty, and the passion 
    VXD BACKEND CONFIGURATION
 ========================================== */
 
-const API_URL = "https://script.google.com/macros/s/AKfycbw_p-4UQLs6y9bH-CvPr8E4PR7aZq3bazH7aQQYU11j2SkyByg2yjenm-eZE1HSAeao-w/exec";
+// Existing Vercel API proxy. Do not put the Google Apps Script URL here.
+const API_URL = "/api/applications";
+
+/* ==========================================
+   API REQUEST HELPER
+========================================== */
+
+async function apiRequest(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+      ...(options.headers || {})
+    }
+  });
+
+  const responseText = await response.text();
+  let data;
+
+  try {
+    data = JSON.parse(responseText);
+  } catch {
+    throw new Error(
+      "The API returned an invalid response. HTTP " + response.status
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data.message || "API request failed. HTTP " + response.status
+    );
+  }
+
+  if (data && data.success === false) {
+    throw new Error(data.message || "The API request was unsuccessful.");
+  }
+
+  return data;
+}
 
 /* ==========================================
    HELPERS
 ========================================== */
 
 function escapeHTML(value){
-return String(value ?? "").replace(/[&<>"']/g,function(character){
-return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[character];
-});
-}
-
-function jsonp(url){
-return new Promise((resolve,reject)=>{
-const callbackName = "vxdJsonp_" + Date.now() + "_" + Math.floor(Math.random()*100000);
-const script = document.createElement("script");
-let finished = false;
-
-const timeout = setTimeout(()=>{
-cleanup();
-reject(new Error("Request timed out. Please try again."));
-},15000);
-
-function cleanup(){
-if(finished)return;
-finished = true;
-clearTimeout(timeout);
-delete window[callbackName];
-script.remove();
-}
-
-window[callbackName] = data=>{
-cleanup();
-resolve(data);
-};
-
-script.onerror = ()=>{
-cleanup();
-reject(new Error("Unable to connect to the application database."));
-};
-
-script.src = url + (url.includes("?") ? "&" : "?") +
-"callback=" + callbackName + "&_=" + Date.now();
-
-document.body.appendChild(script);
-});
+  return String(value ?? "").replace(/[&<>"']/g,function(character){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[character];
+  });
 }
 
 function normalizeApplication(item){
-return {
-id:String(item.id ?? item.ApplicationID ?? ""),
-ign:item.ign ?? item.IGN ?? "",
-reilmId:String(item.gameId ?? item.ReiLM_ID ?? item.reilmId ?? ""),
-rank:item.rank ?? item.Rank ?? "",
-squad:item.squad ?? item.Squad ?? "",
-status:item.status ?? item.Status ?? "Pending",
-date:item.date ?? item.DateApplied ?? ""
-};
+  if(!item || typeof item !== "object") return null;
+
+  return {
+    id:String(item.id ?? item.ApplicationID ?? ""),
+    ign:item.ign ?? item.IGN ?? "",
+    reilmId:String(item.gameId ?? item.ReiLM_ID ?? item.reilmId ?? ""),
+    rank:item.rank ?? item.Rank ?? "",
+    squad:item.squad ?? item.Squad ?? "",
+    status:item.status ?? item.Status ?? "Pending",
+    date:item.date ?? item.DateApplied ?? ""
+  };
 }
 
-function getApplicationFromResponse(data){
-if(!data)return null;
-if(data.application)return normalizeApplication(data.application);
-if(data.data && !Array.isArray(data.data))return normalizeApplication(data.data);
-if(Array.isArray(data.applications) && data.applications.length)return normalizeApplication(data.applications[0]);
-if(Array.isArray(data.data) && data.data.length)return normalizeApplication(data.data[0]);
-if(Array.isArray(data) && data.length)return normalizeApplication(data[0]);
-if(data.id || data.ApplicationID || data.ign || data.IGN)return normalizeApplication(data);
-return null;
+function getApplicationFromResponse(data, requestedGameId = ""){
+  if(!data) return null;
+
+  const candidates = [];
+
+  if(data.application && typeof data.application === "object"){
+    candidates.push(data.application);
+  }
+
+  if(data.data && !Array.isArray(data.data) && typeof data.data === "object"){
+    candidates.push(data.data);
+  }
+
+  if(Array.isArray(data.applications)){
+    candidates.push(...data.applications);
+  }
+
+  if(Array.isArray(data.data)){
+    candidates.push(...data.data);
+  }
+
+  if(Array.isArray(data)){
+    candidates.push(...data);
+  }
+
+  if(data.id || data.ApplicationID || data.ign || data.IGN){
+    candidates.push(data);
+  }
+
+  const applications = candidates
+    .map(normalizeApplication)
+    .filter(Boolean);
+
+  if(requestedGameId){
+    const requested = String(requestedGameId).trim().toLowerCase();
+
+    return applications.find(application =>
+      String(application.reilmId).trim().toLowerCase() === requested
+    ) || null;
+  }
+
+  return applications[0] || null;
 }
 
 /* ==========================================
    APPLICATION STATUS CHECKER
 ========================================== */
 
-document.getElementById("statusForm").addEventListener("submit",async function(event){
-event.preventDefault();
+document.getElementById("statusForm").addEventListener("submit", async function(event){
+  event.preventDefault();
 
-const reilmId = document.getElementById("statusReilmId").value.trim();
-const result = document.getElementById("statusResult");
-const button = document.getElementById("statusCheckBtn");
+  const reilmId = document.getElementById("statusReilmId").value.trim();
+  const result = document.getElementById("statusResult");
+  const button = document.getElementById("statusCheckBtn");
 
-if(!reilmId){
-alert("Please enter your REILM ID.");
-return;
-}
+  if(!reilmId){
+    alert("Please enter your REILM ID.");
+    return;
+  }
 
-button.disabled = true;
-button.textContent = "CHECKING...";
-result.classList.add("show");
-result.innerHTML = '<p class="status-message">Searching for your application...</p>';
+  button.disabled = true;
+  button.textContent = "CHECKING...";
+  result.classList.add("show");
+  result.innerHTML = '<p class="status-message">Searching for your application...</p>';
 
-try{
-const data = await jsonp(
-API_URL + "?action=status&gameId=" + encodeURIComponent(reilmId)
-);
+  try{
+    const data = await apiRequest(
+      API_URL + "?action=status&gameId=" + encodeURIComponent(reilmId)
+    );
 
-if(data && data.success === false){
-throw new Error(data.message || "Could not check application status.");
-}
+    const application = getApplicationFromResponse(data, reilmId);
 
-const application = getApplicationFromResponse(data);
+    if(!application){
+      result.innerHTML = `
+        <h3>APPLICATION NOT FOUND</h3>
+        <p class="status-message">
+          We couldn't find an application using this REILM ID.
+          Please double-check your ID or contact the VXD team.
+        </p>
+      `;
+      return;
+    }
 
-if(!application){
-result.innerHTML = `
-<h3>APPLICATION NOT FOUND</h3>
-<p class="status-message">We couldn't find an application using this REILM ID. Please double-check your ID or contact the VXD team.</p>
-`;
-return;
-}
+    const status = String(application.status || "Pending");
+    const statusClass = status.toLowerCase();
 
-const status = String(application.status || "Pending");
-const statusClass = status.toLowerCase();
+    let message = "Your application is currently waiting for review. Please wait for an update.";
 
-let message = "Your application is currently waiting for review. Please wait for an update.";
+    if(statusClass === "approved"){
+      message = "Congratulations! Your application has been approved. Please check your squad's Discord server for the next steps.";
+    }else if(statusClass === "rejected"){
+      message = "Unfortunately, your application was not accepted. Thank you for your interest in VEXORA DYNASTY.";
+    }
 
-if(status.toLowerCase() === "approved"){
-message = "Congratulations! Your application has been approved. Please check your squad's Discord server for the next steps.";
-}else if(status.toLowerCase() === "rejected"){
-message = "Unfortunately, your application was not accepted. Thank you for your interest in VEXORA DYNASTY.";
-}
+    let formattedDate = "Not available";
 
-result.innerHTML = `
-<h3>APPLICATION FOUND</h3>
-<div class="status-detail"><span>IGN</span><span>${escapeHTML(application.ign)}</span></div>
-<div class="status-detail"><span>REILM ID</span><span>${escapeHTML(application.reilmId)}</span></div>
-<div class="status-detail"><span>RANK</span><span>${escapeHTML(application.rank)}</span></div>
-<div class="status-detail"><span>SQUAD</span><span>${escapeHTML(application.squad)}</span></div>
-<div class="status-detail"><span>DATE SUBMITTED</span><span>${escapeHTML(application.date ? new Date(application.date).toLocaleDateString() : "Not available")}</span></div>
-<div class="status-badge ${escapeHTML(statusClass)}">${escapeHTML(status.toUpperCase())}</div>
-<p class="status-message">${escapeHTML(message)}</p>
-`;
+    if(application.date){
+      const parsedDate = new Date(application.date);
 
-}catch(error){
-console.error(error);
-result.innerHTML = `
-<h3>STATUS CHECK UNAVAILABLE</h3>
-<p class="status-message">${escapeHTML(error.message)} Please try again in a moment.</p>
-`;
-}finally{
-button.disabled = false;
-button.textContent = "CHECK STATUS";
-}
+      if(!isNaN(parsedDate.getTime())){
+        formattedDate = parsedDate.toLocaleDateString();
+      }else{
+        formattedDate = String(application.date);
+      }
+    }
+
+    result.innerHTML = `
+      <h3>APPLICATION FOUND</h3>
+      <div class="status-detail"><span>IGN</span><span>${escapeHTML(application.ign)}</span></div>
+      <div class="status-detail"><span>REILM ID</span><span>${escapeHTML(application.reilmId)}</span></div>
+      <div class="status-detail"><span>RANK</span><span>${escapeHTML(application.rank)}</span></div>
+      <div class="status-detail"><span>SQUAD</span><span>${escapeHTML(application.squad)}</span></div>
+      <div class="status-detail"><span>DATE SUBMITTED</span><span>${escapeHTML(formattedDate)}</span></div>
+      <div class="status-badge ${escapeHTML(statusClass)}">${escapeHTML(status.toUpperCase())}</div>
+      <p class="status-message">${escapeHTML(message)}</p>
+    `;
+
+  }catch(error){
+    console.error("Status check error:", error);
+
+    result.innerHTML = `
+      <h3>STATUS CHECK UNAVAILABLE</h3>
+      <p class="status-message">
+        ${escapeHTML(error.message)}
+        Please try again in a moment.
+      </p>
+    `;
+
+  }finally{
+    button.disabled = false;
+    button.textContent = "CHECK STATUS";
+  }
 });
 
 /* ==========================================
@@ -566,186 +619,270 @@ button.textContent = "CHECK STATUS";
 ========================================== */
 
 const squadPages = [
-{id:"vxdMainPage",title:"VEXORA DYNASTY",subtitle:"VXD MAIN - MPL BADGE",intro:"THE MAIN ROSTER OF VEXORA DYNASTY."},
-{id:"vxdV2Page",title:"VEXORA DYNASTY",subtitle:"VXD V2 - VERIFIED BADGE ",intro:"THE SECOND ROSTER OF VEXORA DYNASTY."},
-{id:"tnsMainPage",title:"TITAN SYNDICATE",subtitle:"TNS MAIN - MPL BADGE",intro:"THE MAIN ROSTER OF TNS."},
-{id:"tnsV2Page",title:"TITAN SYNDICATE",subtitle:"TNS V2 - VERIFIED BADGE",intro:"THE SECOND ROSTER OF TNS."},
-{id:"customSquadPage",title:"VEXORA DYNASTY",subtitle:"CUSTOM SQUAD",intro:"THE CUSTOM SQUAD SECTION."}
+  {
+    id:"vxdMainPage",
+    title:"VEXORA DYNASTY",
+    subtitle:"VXD MAIN - MPL BADGE",
+    intro:"THE MAIN ROSTER OF VEXORA DYNASTY."
+  },
+  {
+    id:"vxdV2Page",
+    title:"VEXORA DYNASTY",
+    subtitle:"VXD V2 - VERIFIED BADGE ",
+    intro:"THE SECOND ROSTER OF VEXORA DYNASTY."
+  },
+  {
+    id:"tnsMainPage",
+    title:"TITAN SYNDICATE",
+    subtitle:"TNS MAIN - MPL BADGE",
+    intro:"THE MAIN ROSTER OF TNS."
+  },
+  {
+    id:"tnsV2Page",
+    title:"TITAN SYNDICATE",
+    subtitle:"TNS V2 - VERIFIED BADGE",
+    intro:"THE SECOND ROSTER OF TNS."
+  },
+  {
+    id:"customSquadPage",
+    title:"VEXORA DYNASTY",
+    subtitle:"CUSTOM SQUAD",
+    intro:"THE CUSTOM SQUAD SECTION."
+  }
 ];
 
 const qualifications = [
-{number:"01 / ACTIVITY",title:"ACTIVE PLAYER",description:"Be active and participate in squad activities, matches, and scheduled events."},
-{number:"02 / ATTITUDE",title:"GOOD ATTITUDE",description:"Show respect, discipline, and sportsmanship toward every squad member."},
-{number:"03 / TEAMWORK",title:"TEAM PLAYER",description:"Communicate properly, cooperate with teammates, and be willing to learn."},
-{number:"04 / COMMITMENT",title:"DEDICATION",description:"Be committed to improving your skills and helping the squad grow."}
+  {
+    number:"01 / ACTIVITY",
+    title:"ACTIVE PLAYER",
+    description:"Be active and participate in squad activities, matches, and scheduled events."
+  },
+  {
+    number:"02 / ATTITUDE",
+    title:"GOOD ATTITUDE",
+    description:"Show respect, discipline, and sportsmanship toward every squad member."
+  },
+  {
+    number:"03 / TEAMWORK",
+    title:"TEAM PLAYER",
+    description:"Communicate properly, cooperate with teammates, and be willing to learn."
+  },
+  {
+    number:"04 / COMMITMENT",
+    title:"DEDICATION",
+    description:"Be committed to improving your skills and helping the squad grow."
+  }
 ];
 
 const rankOptions = [
-"Warrior","Elite","Master","Grandmaster","Epic","Legend",
-"Mythic","Mythical Honor","Mythical Glory","Mythical Immortal"
+  "Warrior",
+  "Elite",
+  "Master",
+  "Grandmaster",
+  "Epic",
+  "Legend",
+  "Mythic",
+  "Mythical Honor",
+  "Mythical Glory",
+  "Mythical Immortal"
 ];
 
 function createSquadPage(squad){
-const page = document.getElementById(squad.id);
+  const page = document.getElementById(squad.id);
 
-const qualificationHTML = qualifications.map(item=>`
-<div class="qualification-card">
-<div class="qualification-number">${item.number}</div>
-<h3>${item.title}</h3>
-<p>${item.description}</p>
-</div>
-`).join("");
+  const qualificationHTML = qualifications.map(item=>`
+    <div class="qualification-card">
+      <div class="qualification-number">${item.number}</div>
+      <h3>${item.title}</h3>
+      <p>${item.description}</p>
+    </div>
+  `).join("");
 
-const rankHTML = rankOptions.map(rank=>`<option value="${rank}">${rank}</option>`).join("");
+  const rankHTML = rankOptions.map(rank=>
+    `<option value="${escapeHTML(rank)}">${escapeHTML(rank)}</option>`
+  ).join("");
 
-page.innerHTML = `
-<div class="squad-container">
-<h1 class="squad-heading">${squad.title}<br><span>${squad.subtitle}</span></h1>
-<p class="squad-intro">${squad.intro}</p>
+  page.innerHTML = `
+    <div class="squad-container">
+      <h1 class="squad-heading">
+        ${squad.title}<br><span>${squad.subtitle}</span>
+      </h1>
 
-<div class="qualification-list">${qualificationHTML}</div>
+      <p class="squad-intro">${squad.intro}</p>
 
-<div class="minimum-card">
-<div class="minimum-label">MINIMUM REQUIREMENT</div>
-<h2>MINIMUM RANK</h2>
-<p>Rank requirement: To be determined by squad management. Applicants should submit their current REILM rank for evaluation.</p>
-</div>
+      <div class="qualification-list">${qualificationHTML}</div>
 
-<h2 class="application-heading">${squad.subtitle} <span>APPLICATION</span></h2>
-<p class="application-subtitle">COMPLETE THE FORM BELOW TO APPLY</p>
+      <div class="minimum-card">
+        <div class="minimum-label">MINIMUM REQUIREMENT</div>
+        <h2>MINIMUM RANK</h2>
+        <p>
+          Rank requirement: To be determined by squad management.
+          Applicants should submit their current REILM rank for evaluation.
+        </p>
+      </div>
 
-<form class="application-form squad-application-form" data-squad="${squad.subtitle}">
-<div class="form-group">
-<label>REILM IGN</label>
-<input type="text" name="ign" placeholder="Enter your in-game name" maxlength="60" required>
-</div>
+      <h2 class="application-heading">
+        ${squad.subtitle} <span>APPLICATION</span>
+      </h2>
 
-<div class="form-group">
-<label>REILM ID</label>
-<input type="text" name="gameId" placeholder="Enter your REILM ID" maxlength="40" required>
-</div>
+      <p class="application-subtitle">COMPLETE THE FORM BELOW TO APPLY</p>
 
-<div class="form-group">
-<label>CURRENT RANK</label>
-<select name="rank" required>
-<option value="" disabled selected>Select your current rank</option>
-${rankHTML}
-</select>
-</div>
+      <form class="application-form squad-application-form" data-squad="${escapeHTML(squad.subtitle)}">
+        <div class="form-group">
+          <label>REILM IGN</label>
+          <input type="text" name="ign" placeholder="Enter your in-game name" maxlength="60" required>
+        </div>
 
-<button type="submit" class="submit-btn">SUBMIT APPLICATION</button>
-<p class="form-note">Please make sure your IGN, REILM ID, and rank are correct before submitting.</p>
-</form>
-</div>
-`;
+        <div class="form-group">
+          <label>REILM ID</label>
+          <input type="text" name="gameId" placeholder="Enter your REILM ID" maxlength="40" required>
+        </div>
 
-const form = page.querySelector(".squad-application-form");
-const submitButton = form.querySelector(".submit-btn");
+        <div class="form-group">
+          <label>CURRENT RANK</label>
+          <select name="rank" required>
+            <option value="" disabled selected>Select your current rank</option>
+            ${rankHTML}
+          </select>
+        </div>
 
-form.addEventListener("submit",async(event)=>{
-event.preventDefault();
+        <button type="submit" class="submit-btn">SUBMIT APPLICATION</button>
 
-const ign = form.elements.ign.value.trim();
-const gameId = form.elements.gameId.value.trim();
-const rank = form.elements.rank.value;
+        <p class="form-note">
+          Please make sure your IGN, REILM ID, and rank are correct before submitting.
+        </p>
+      </form>
+    </div>
+  `;
 
-if(!ign || !gameId || !rank){
-alert("Please complete all application fields.");
-return;
-}
+  const form = page.querySelector(".squad-application-form");
+  const submitButton = form.querySelector(".submit-btn");
 
-if(!API_URL){
-alert("Application settings are incomplete. Please contact the website administrator.");
-return;
-}
+  form.addEventListener("submit", async function(event){
+    event.preventDefault();
 
-submitButton.disabled = true;
-submitButton.textContent = "SUBMITTING APPLICATION...";
+    const ign = form.elements.ign.value.trim();
+    const gameId = form.elements.gameId.value.trim();
+    const rank = form.elements.rank.value;
 
-try{
+    if(!ign || !gameId || !rank){
+      alert("Please complete all application fields.");
+      return;
+    }
 
-/* SEND APPLICATION TO GOOGLE SHEETS */
-const applicationData = {
-action:"submit",
-ign:ign,
-gameId:gameId,
-rank:rank,
-squad:squad.subtitle
-};
+    submitButton.disabled = true;
+    submitButton.textContent = "SUBMITTING APPLICATION...";
 
-/*
-  text/plain avoids a browser CORS preflight.
-  The Apps Script doPost(e) receives this JSON.
-  The no-cors response cannot be read by the browser.
-*/
-await fetch(API_URL,{
-method:"POST",
-mode:"no-cors",
-headers:{"Content-Type":"text/plain;charset=utf-8"},
-body:JSON.stringify(applicationData)
-});
+    try{
+      const applicationData = {
+        action:"submit",
+        ign:ign,
+        gameId:gameId,
+        rank:rank,
+        squad:squad.subtitle.trim()
+      };
 
-/* VERIFY THAT GOOGLE SHEETS RECEIVED THE APPLICATION */
-submitButton.textContent = "VERIFYING APPLICATION...";
+      // Submit through the existing Vercel API.
+      const submitResponse = await apiRequest(API_URL, {
+        method:"POST",
+        headers:{
+          "Content-Type":"text/plain;charset=utf-8"
+        },
+        body:JSON.stringify(applicationData)
+      });
 
-await new Promise(resolve=>setTimeout(resolve,2200));
+      if(submitResponse && submitResponse.success === false){
+        throw new Error(submitResponse.message || "Application submission failed.");
+      }
 
-let confirmed = false;
+      submitButton.textContent = "VERIFYING APPLICATION...";
 
-try{
-const checkData = await jsonp(
-API_URL + "?action=status&gameId=" + encodeURIComponent(gameId)
-);
+      // Verify that the application is available through the status endpoint.
+      let confirmedApplication = null;
 
-const savedApplication = getApplicationFromResponse(checkData);
+      for(let attempt = 0; attempt < 3; attempt++){
+        if(attempt > 0){
+          await new Promise(resolve=>setTimeout(resolve,1500));
+        }
 
-if(savedApplication &&
-String(savedApplication.reilmId).trim().toLowerCase() === gameId.toLowerCase() &&
-String(savedApplication.ign).trim().toLowerCase() === ign.toLowerCase() &&
-String(savedApplication.squad).trim().toUpperCase() === squad.subtitle.toUpperCase()){
-confirmed = true;
-}
-}catch(verifyError){
-console.warn("Could not verify submission immediately:",verifyError);
-}
+        try{
+          const checkData = await apiRequest(
+            API_URL + "?action=status&gameId=" + encodeURIComponent(gameId)
+          );
 
-/* SUCCESS MESSAGE */
-if(confirmed){
-form.innerHTML = `
-<div style="text-align:center;padding:25px 10px">
-<h2 style="font-family:var(--heading-font);color:#ffb347;font-size:23px;margin-bottom:18px">APPLICATION SUBMITTED!</h2>
-<p style="color:#ddd;font-size:14px;line-height:1.9">
-Your application has been successfully recorded.
-</p>
-<p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:15px">
-Your current status is <strong style="color:#ffb347">PENDING</strong>.
-You can check your application status using your REILM ID on the Application Status page.
-</p>
-<button type="button" class="submit-btn" style="margin-top:25px" onclick="showPage('statusPage')">CHECK APPLICATION STATUS</button>
-</div>
-`;
-}else{
-form.innerHTML = `
-<div style="text-align:center;padding:25px 10px">
-<h2 style="font-family:var(--heading-font);color:#ffb347;font-size:22px;margin-bottom:18px">APPLICATION SENT</h2>
-<p style="color:#ddd;font-size:13px;line-height:1.9">
-Your submission request was sent. The database has not confirmed it yet.
-</p>
-<p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:15px">
-Please check your application status using your REILM ID. If no application appears, contact the VXD administrators before submitting again.
-</p>
-<button type="button" class="submit-btn" style="margin-top:25px" onclick="showPage('statusPage')">CHECK APPLICATION STATUS</button>
-</div>
-`;
-}
+          const savedApplication = getApplicationFromResponse(checkData, gameId);
 
-}catch(error){
-console.error(error);
-alert("Submission failed: " + error.message + ". Please try again.");
-submitButton.disabled = false;
-submitButton.textContent = "SUBMIT APPLICATION";
-}
-});
+          if(
+            savedApplication &&
+            String(savedApplication.reilmId).trim().toLowerCase() === gameId.toLowerCase() &&
+            String(savedApplication.ign).trim().toLowerCase() === ign.toLowerCase() &&
+            String(savedApplication.squad).trim().toUpperCase() === squad.subtitle.trim().toUpperCase()
+          ){
+            confirmedApplication = savedApplication;
+            break;
+          }
+
+        }catch(verifyError){
+          console.warn("Verification attempt failed:", verifyError);
+        }
+      }
+
+      if(confirmedApplication){
+        form.innerHTML = `
+          <div style="text-align:center;padding:25px 10px">
+            <h2 style="font-family:var(--heading-font);color:#ffb347;font-size:23px;margin-bottom:18px">
+              APPLICATION SUBMITTED!
+            </h2>
+
+            <p style="color:#ddd;font-size:14px;line-height:1.9">
+              Your application has been successfully recorded.
+            </p>
+
+            <p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:15px">
+              Your current status is
+              <strong style="color:#ffb347">PENDING</strong>.
+              You can check your application status using your REILM ID on the Application Status page.
+            </p>
+
+            <button type="button" class="submit-btn" style="margin-top:25px"
+              onclick="showPage('statusPage')">
+              CHECK APPLICATION STATUS
+            </button>
+          </div>
+        `;
+      }else{
+        form.innerHTML = `
+          <div style="text-align:center;padding:25px 10px">
+            <h2 style="font-family:var(--heading-font);color:#ffb347;font-size:22px;margin-bottom:18px">
+              SUBMISSION RECEIVED
+            </h2>
+
+            <p style="color:#ddd;font-size:13px;line-height:1.9">
+              The API accepted your submission request, but the application could not be verified yet.
+            </p>
+
+            <p style="color:#aaa;font-size:12px;line-height:1.8;margin-top:15px">
+              Please check your application status using your REILM ID.
+              If no application appears, contact the VXD administrators before submitting again.
+            </p>
+
+            <button type="button" class="submit-btn" style="margin-top:25px"
+              onclick="showPage('statusPage')">
+              CHECK APPLICATION STATUS
+            </button>
+          </div>
+        `;
+      }
+
+    }catch(error){
+      console.error("Application submission error:", error);
+
+      alert("Submission failed: " + error.message + ". Please try again.");
+
+      submitButton.disabled = false;
+      submitButton.textContent = "SUBMIT APPLICATION";
+    }
+  });
 }
 
 squadPages.forEach(createSquadPage);
@@ -765,52 +902,62 @@ const FADE_OUT_TIME = 180;
 let fadeInFrame = null;
 
 function playClickSound(){
-if(window.abyssClickSound === false)return;
+  if(window.abyssClickSound === false)return;
 
-if(fadeInFrame){
-cancelAnimationFrame(fadeInFrame);
-fadeInFrame = null;
-}
+  if(fadeInFrame){
+    cancelAnimationFrame(fadeInFrame);
+    fadeInFrame = null;
+  }
 
-clickAudio.pause();
-try{clickAudio.currentTime = 0}catch(error){}
-clickAudio.playbackRate = 1;
-clickAudio.volume = 0;
+  clickAudio.pause();
 
-const playPromise = clickAudio.play();
+  try{
+    clickAudio.currentTime = 0;
+  }catch(error){}
 
-if(playPromise){
-playPromise.then(()=>{
-const startTime = performance.now();
+  clickAudio.playbackRate = 1;
+  clickAudio.volume = 0;
 
-function fadeIn(now){
-const progress = Math.min((now-startTime)/FADE_IN_TIME,1);
-clickAudio.volume = SOUND_MAX_VOLUME*progress;
+  const playPromise = clickAudio.play();
 
-if(progress < 1){
-fadeInFrame = requestAnimationFrame(fadeIn);
-}else{
-clickAudio.volume = SOUND_MAX_VOLUME;
-fadeInFrame = null;
-}
-}
-fadeInFrame = requestAnimationFrame(fadeIn);
-}).catch(()=>{});
-}
+  if(playPromise){
+    playPromise.then(()=>{
+      const startTime = performance.now();
+
+      function fadeIn(now){
+        const progress = Math.min((now-startTime)/FADE_IN_TIME,1);
+        clickAudio.volume = SOUND_MAX_VOLUME*progress;
+
+        if(progress < 1){
+          fadeInFrame = requestAnimationFrame(fadeIn);
+        }else{
+          clickAudio.volume = SOUND_MAX_VOLUME;
+          fadeInFrame = null;
+        }
+      }
+
+      fadeInFrame = requestAnimationFrame(fadeIn);
+    }).catch(()=>{});
+  }
 }
 
 clickAudio.addEventListener("timeupdate",function(){
-if(!clickAudio.duration || !isFinite(clickAudio.duration))return;
-const remaining = clickAudio.duration-clickAudio.currentTime;
-if(remaining <= FADE_OUT_TIME/1000 && remaining > 0){
-const progress = remaining/(FADE_OUT_TIME/1000);
-clickAudio.volume = SOUND_MAX_VOLUME*Math.max(0,progress);
-}
+  if(!clickAudio.duration || !isFinite(clickAudio.duration))return;
+
+  const remaining = clickAudio.duration-clickAudio.currentTime;
+
+  if(remaining <= FADE_OUT_TIME/1000 && remaining > 0){
+    const progress = remaining/(FADE_OUT_TIME/1000);
+    clickAudio.volume = SOUND_MAX_VOLUME*Math.max(0,progress);
+  }
 });
-clickAudio.addEventListener("ended",()=>{clickAudio.volume = SOUND_MAX_VOLUME});
+
+clickAudio.addEventListener("ended",()=>{
+  clickAudio.volume = SOUND_MAX_VOLUME;
+});
 
 document.addEventListener("click",function(event){
-if(event.target.closest("button,a"))playClickSound();
+  if(event.target.closest("button,a"))playClickSound();
 });
 
 /* ==========================================
@@ -820,15 +967,17 @@ if(event.target.closest("button,a"))playClickSound();
 const particleLayer = document.getElementById("particleLayer");
 
 for(let i=0;i<25;i++){
-const particle = document.createElement("span");
-particle.className = "particle";
-particle.style.left = Math.random()*100+"%";
-particle.style.animationDuration = (8+Math.random()*13)+"s";
-particle.style.animationDelay = (Math.random()*15)+"s";
-const size = (2+Math.random()*3)+"px";
-particle.style.width = size;
-particle.style.height = size;
-particleLayer.appendChild(particle);
+  const particle = document.createElement("span");
+  particle.className = "particle";
+  particle.style.left = Math.random()*100+"%";
+  particle.style.animationDuration = (8+Math.random()*13)+"s";
+  particle.style.animationDelay = (Math.random()*15)+"s";
+
+  const size = (2+Math.random()*3)+"px";
+  particle.style.width = size;
+  particle.style.height = size;
+
+  particleLayer.appendChild(particle);
 }
 
 /* ==========================================
@@ -836,66 +985,76 @@ particleLayer.appendChild(particle);
 ========================================== */
 
 function updateNavIndicator(button){
-const indicator = document.getElementById("navIndicator");
-if(!button || window.innerWidth <= 750)return;
-indicator.style.width = button.offsetWidth+"px";
-indicator.style.height = button.offsetHeight+"px";
-indicator.style.transform = `translate(${button.offsetLeft}px,${button.offsetTop}px)`;
-indicator.style.opacity = "1";
+  const indicator = document.getElementById("navIndicator");
+
+  if(!button || window.innerWidth <= 750)return;
+
+  indicator.style.width = button.offsetWidth+"px";
+  indicator.style.height = button.offsetHeight+"px";
+  indicator.style.transform = `translate(${button.offsetLeft}px,${button.offsetTop}px)`;
+  indicator.style.opacity = "1";
 }
 
 function showPage(pageId,clickedButton){
-document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
 
-const target = document.getElementById(pageId);
-if(target){
-target.classList.remove("active");
-void target.offsetWidth;
-target.classList.add("active");
-}
+  const target = document.getElementById(pageId);
 
-const buttons = document.querySelectorAll(".nav-links button");
-buttons.forEach(button=>button.classList.remove("active"));
+  if(target){
+    target.classList.remove("active");
+    void target.offsetWidth;
+    target.classList.add("active");
+  }
 
-if(clickedButton){
-clickedButton.classList.add("active");
-updateNavIndicator(clickedButton);
-}else{
-const matchingButton = Array.from(buttons).find(
-button=>button.getAttribute("onclick")?.includes(pageId)
-);
-if(matchingButton){
-matchingButton.classList.add("active");
-updateNavIndicator(matchingButton);
-}
-}
+  const buttons = document.querySelectorAll(".nav-links button");
+  buttons.forEach(button=>button.classList.remove("active"));
 
-closeMenu();
-window.scrollTo({top:0,behavior:"smooth"});
+  if(clickedButton){
+    clickedButton.classList.add("active");
+    updateNavIndicator(clickedButton);
+  }else{
+    const matchingButton = Array.from(buttons).find(
+      button=>button.getAttribute("onclick")?.includes(pageId)
+    );
+
+    if(matchingButton){
+      matchingButton.classList.add("active");
+      updateNavIndicator(matchingButton);
+    }
+  }
+
+  closeMenu();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* MOBILE MENU */
+
 function toggleMenu(){
-const nav = document.getElementById("navLinks");
-const btn = document.getElementById("menuBtn");
-nav.classList.toggle("open");
-btn.classList.toggle("open");
-btn.setAttribute("aria-expanded",nav.classList.contains("open"));
+  const nav = document.getElementById("navLinks");
+  const btn = document.getElementById("menuBtn");
+
+  nav.classList.toggle("open");
+  btn.classList.toggle("open");
+
+  btn.setAttribute("aria-expanded",nav.classList.contains("open"));
 }
 
 function closeMenu(){
-document.getElementById("navLinks").classList.remove("open");
-document.getElementById("menuBtn").classList.remove("open");
-document.getElementById("menuBtn").setAttribute("aria-expanded","false");
+  document.getElementById("navLinks").classList.remove("open");
+  document.getElementById("menuBtn").classList.remove("open");
+  document.getElementById("menuBtn").setAttribute("aria-expanded","false");
 }
 
 /* INITIALIZE NAVIGATION */
+
 window.addEventListener("load",function(){
-updateNavIndicator(document.querySelector(".nav-links button.active"));
+  updateNavIndicator(document.querySelector(".nav-links button.active"));
 });
 
 window.addEventListener("resize",function(){
-updateNavIndicator(document.querySelector(".nav-links button.active"));
+  updateNavIndicator(document.querySelector(".nav-links button.active"));
 });
 </script>
 </body>
