@@ -20,9 +20,9 @@ module.exports = async (req, res) => {
 
     const options = {
       method: req.method,
-      redirect: "manual",
+      redirect: "follow",
       headers: {
-        Accept: "application/json"
+        Accept: "applications/json"
       }
     };
 
