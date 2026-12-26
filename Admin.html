@@ -142,10 +142,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .detail-row{padding:11px 0;border-bottom:1px solid var(--border)}
 .detail-row small{display:block;color:#888;font-size:9px;margin-bottom:5px}
 .detail-row strong{font-size:12px;overflow-wrap:anywhere}
-.screenshot{
-  width:100%;max-height:350px;object-fit:contain;background:#080808;
-  border-radius:10px;margin-top:13px;border:1px solid var(--border);cursor:pointer;
-}
 .actions{display:flex;gap:8px;margin-top:17px}
 .actions button{flex:1;border-radius:9px;padding:11px 5px;font-size:10px;font-weight:800}
 .approve{background:#153b27;color:#51e28b;border:1px solid #246b43}
@@ -294,6 +290,19 @@ function normalizeStatus(value){
   return "Pending";
 }
 
+/* Handles both short squad names and the longer names sent by index.html */
+function normalizeSquad(value){
+  const name = String(value || "").trim().toUpperCase();
+
+  if(name.includes("VXD MAIN")) return "VXD MAIN";
+  if(name.includes("VXD V2")) return "VXD V2";
+  if(name.includes("TNS MAIN")) return "TNS MAIN";
+  if(name.includes("TNS V2")) return "TNS V2";
+  if(name.includes("CUSTOM SQUAD")) return "CUSTOM SQUAD";
+
+  return name;
+}
+
 function formatDate(value){
   if(!value) return "Not available";
   const date = new Date(value);
@@ -354,8 +363,7 @@ function normalizeApplications(data){
     ign:String(item.ign ?? item.IGN ?? ""),
     gameId:String(item.gameId ?? item.ReiLM_ID ?? ""),
     rank:String(item.rank ?? item.Rank ?? ""),
-    squad:String(item.squad ?? item.Squad ?? ""),
-    screenshot:String(item.screenshot ?? item.Screenshot ?? ""),
+    squad:normalizeSquad(item.squad ?? item.Squad ?? ""),
     status:normalizeStatus(item.status ?? item.Status),
     date:item.date ?? item.DateApplied ?? ""
   })).filter(item => item.id);
@@ -423,7 +431,7 @@ function renderSquads(){
 
   container.innerHTML = squadNames.map(squad => {
     const count = applications.filter(
-      app => app.squad.trim().toLowerCase() === squad.toLowerCase()
+      app => app.squad === squad
     ).length;
 
     return `
@@ -447,6 +455,7 @@ function selectSquad(squad){
   document.getElementById("listTitle").textContent = squad + " APPLICATIONS";
   document.getElementById("searchInput").value = "";
 
+  setActiveNav("navApplications");
   updateFilterButtons();
   renderSquads();
   renderApplicants();
@@ -471,7 +480,7 @@ function renderApplicants(){
 
   const filtered = applications.filter(app => {
     const matchesSquad = selectedSquad === "ALL" ||
-      app.squad.trim().toLowerCase() === selectedSquad.toLowerCase();
+      app.squad === selectedSquad;
 
     const matchesStatus = selectedFilter === "All" || app.status === selectedFilter;
     const matchesSearch = app.ign.toLowerCase().includes(search) ||
@@ -510,18 +519,6 @@ function viewApplicant(id){
   selectedApplicant = app.id;
   renderApplicants();
 
-  const screenshot = app.screenshot
-    ? `
-      <a href="${escapeHTML(app.screenshot)}" target="_blank" rel="noopener noreferrer">
-        <img class="screenshot"
-             src="${escapeHTML(app.screenshot)}"
-             alt="Player account screenshot"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-      </a>
-      <p class="message" style="display:none">Screenshot could not be loaded.</p>
-    `
-    : '<p class="message">No screenshot uploaded.</p>';
-
   document.getElementById("details").innerHTML = `
     <h2 class="detail-title">APPLICANT DETAILS</h2>
 
@@ -532,7 +529,6 @@ function viewApplicant(id){
     <div class="detail-row"><small>SQUAD APPLIED FOR</small><strong>${escapeHTML(app.squad)}</strong></div>
     <div class="detail-row"><small>APPLICATION STATUS</small><span class="status ${app.status}">${app.status}</span></div>
     <div class="detail-row"><small>DATE APPLIED</small><strong>${escapeHTML(formatDate(app.date))}</strong></div>
-    <div class="detail-row"><small>ACCOUNT SCREENSHOT</small>${screenshot}</div>
 
     <div class="actions">
       <button class="approve"
